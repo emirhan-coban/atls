@@ -15,7 +15,9 @@ export interface Silhouette {
 
 interface Box { minX: number; minY: number; maxX: number; maxY: number }
 
-const byId = new Map(worldMapFeatures.map((f) => [f.id, f.d]));
+// some countries come as several features (Australia and its reefs), so the pieces are joined
+const byId = new Map<string, string>();
+for (const f of worldMapFeatures) byId.set(f.id, (byId.get(f.id) ?? '') + f.d);
 const cache = new Map<string, Silhouette | null>();
 
 function boxOf(subpath: string): Box | null {
@@ -35,7 +37,7 @@ function boxOf(subpath: string): Box | null {
 
 const area = (b: Box) => (b.maxX - b.minX) * (b.maxY - b.minY);
 
-/** The outline of a country, or null when the map has no shape for it. Cached. */
+/** The outline of a country, or null when the map has no shape for it or only a point. Cached. */
 export function silhouetteFor(id: string): Silhouette | null {
   const key = id.toUpperCase();
   if (cache.has(key)) return cache.get(key)!;
@@ -56,7 +58,8 @@ export function silhouetteFor(id: string): Silhouette | null {
       const width = all.maxX - all.minX;
       const height = all.maxY - all.minY;
       const pad = Math.max(width, height) * 0.06;
-      result = {
+      // the Vatican is a single point on this map: an empty view box makes the native SVG view crash with NaN
+      if (width > 0 && height > 0) result = {
         d: near.map((p) => p.d).join(''),
         viewBox: `${(all.minX - pad).toFixed(2)} ${(all.minY - pad).toFixed(2)} ${(width + pad * 2).toFixed(2)} ${(height + pad * 2).toFixed(2)}`,
         width,

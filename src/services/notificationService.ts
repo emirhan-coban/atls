@@ -39,7 +39,7 @@ export const notificationService = {
         await Notifications.setNotificationChannelAsync('default', {
           name: 'default',
           importance: Notifications.AndroidImportance.MAX,
-          lightColor: '#E5A93C',
+          lightColor: '#0E6A6C',
         });
       }
       return true;

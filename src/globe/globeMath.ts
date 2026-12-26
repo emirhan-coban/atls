@@ -102,11 +102,11 @@ export interface GlobeView {
   radius: number;
 }
 
-/** Screen point of a lon/lat (radians), and whether it is on the visible hemisphere. */
-export function lonLatToScreen(lon: number, lat: number, view: GlobeView): { x: number; y: number; visible: boolean } {
+/** Screen point of a lon/lat (radians), whether it is on the visible hemisphere, and how far it faces the viewer (depth, 1 = centre). */
+export function lonLatToScreen(lon: number, lat: number, view: GlobeView): { x: number; y: number; visible: boolean; depth: number } {
   'worklet';
   const w = mulVec(modelMatrix(view.spinY, view.tiltX), lonLatToDir(lon, lat));
-  return { x: view.cx + w[0] * view.radius, y: view.cy - w[1] * view.radius, visible: w[2] > 0 };
+  return { x: view.cx + w[0] * view.radius, y: view.cy - w[1] * view.radius, visible: w[2] > 0, depth: w[2] };
 }
 
 /** Local direction under a screen point, or null outside the disc. */

@@ -1,6 +1,5 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { BlurView } from 'expo-blur';
 import { Gesture, GestureDetector, ScrollView } from 'react-native-gesture-handler';
 import Animated, {
   createAnimatedComponent,
@@ -11,7 +10,7 @@ import Animated, {
   withSpring,
   type SharedValue,
 } from 'react-native-reanimated';
-import { darkColors } from '../theme/colors';
+import { makeStyles } from '../theme/ThemeContext';
 import { clamp } from './globeMath';
 
 const AnimatedScrollView = createAnimatedComponent(ScrollView);
@@ -30,8 +29,6 @@ interface Props {
   dock?: number;
   /** Bump to re-attach the gesture handlers (a tab that was hidden with display: none loses its native views). */
   epoch?: number;
-  /** Always-visible first row (summary). */
-  peek: React.ReactNode;
   children: React.ReactNode;
   /** Visible height of the sheet in px, shared so the globe can keep clear of it. */
   visible: SharedValue<number>;
@@ -39,19 +36,28 @@ interface Props {
 }
 
 const HEADER_H = 84;
+
+/** Heights of the two lower snap points, without the strip under the tab bar. */
+export function sheetSnaps(usable: number) {
+  const room = Math.max(usable, 0);
+  return { peek: Math.max(210, Math.round(room * 0.42)), half: Math.max(330, Math.round(room * 0.58)) };
+}
+
 const FLICK_DOWN = 1200; // px/s
 const SPRING = { damping: 28, stiffness: 260, mass: 0.9, overshootClamping: true };
 
 /**
- * Three snap points (peek ~16%, half ~55%, full). Gesture ownership:
+ * Three snap points (peek ~42%, half ~58%, full). Gesture ownership:
  *  - the pan covers the whole sheet; it moves the sheet unless the sheet is full and the content is scrolled,
  *    or the sheet is full and the finger moves up (then the content scrolls);
  *  - the inner ScrollView only scrolls once the sheet is at full, so below that every vertical drag moves the sheet.
  */
-const HomeSheet = forwardRef<SheetHandle, Props>(function HomeSheet({ areaHeight, dock = 0, epoch = 0, peek, children, visible, onSnapChange }, ref) {
+const HomeSheet = forwardRef<SheetHandle, Props>(function HomeSheet({ areaHeight, dock = 0, epoch = 0, children, visible, onSnapChange }, ref) {
+  const styles = useStyles();
   const usable = areaHeight - dock;
-  const peekH = Math.max(112, Math.round(usable * 0.16)) + dock;
-  const halfH = Math.round(usable * 0.55) + dock;
+  const low = sheetSnaps(usable);
+  const peekH = low.peek + dock;
+  const halfH = low.half + dock;
   const fullH = areaHeight;
   const snaps = useMemo(() => ({ peek: peekH, half: halfH, full: fullH }), [peekH, halfH, fullH]);
 
@@ -142,14 +148,9 @@ const HomeSheet = forwardRef<SheetHandle, Props>(function HomeSheet({ areaHeight
 
   return (
     <Animated.View style={[styles.sheet, style]} pointerEvents="box-none">
-      <BlurView intensity={darkColors.glass.blur} tint="dark" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, styles.scrim]} />
       <GestureDetector key={epoch} gesture={pan}>
         <View style={styles.flex}>
-          <View style={styles.peekWrap}>
-            <View style={styles.handle} />
-            {peek}
-          </View>
+          <View style={styles.handle} />
           <GestureDetector gesture={native}>
           <AnimatedScrollView
             style={styles.flex}
@@ -169,7 +170,7 @@ const HomeSheet = forwardRef<SheetHandle, Props>(function HomeSheet({ areaHeight
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   sheet: {
     position: 'absolute',
     left: 0,
@@ -177,16 +178,19 @@ const styles = StyleSheet.create({
     top: 0,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    overflow: 'hidden',
+    backgroundColor: colors.canvas.surface,
     borderWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: 0,
-    borderColor: darkColors.glass.border,
+    borderColor: colors.glass.hairline,
+    shadowColor: '#0F2E30',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 16,
+    elevation: 12,
   },
-  scrim: { backgroundColor: darkColors.glass.tint },
   flex: { flex: 1 },
-  peekWrap: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 14 },
-  handle: { alignSelf: 'center', width: 38, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.3)', marginBottom: 12 },
-  content: { paddingHorizontal: 20, paddingBottom: 28, gap: 14 },
-});
+  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.glass.borderStrong, marginTop: 10, marginBottom: 14 },
+  content: { paddingHorizontal: 20, paddingTop: 2 },
+}));
 
 export default HomeSheet;

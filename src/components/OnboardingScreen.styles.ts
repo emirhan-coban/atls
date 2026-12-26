@@ -35,14 +35,14 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'baseline',
   },
   logoText: {
-    fontSize: 30,
+    fontSize: 25,
     color: colors.text.primary,
     letterSpacing: -0.8,
     fontFamily: fonts.displayHeavy,
   },
   logoDot: {
-    fontSize: 30,
-    color: colors.gold.base,
+    fontSize: 25,
+    color: colors.accent.base,
     fontFamily: fonts.displayHeavy,
   },
   stepProgressTrack: {
@@ -55,7 +55,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   },
   stepProgressBar: {
     height: '100%',
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     borderRadius: 3,
   },
   langPill: {
@@ -72,7 +72,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   langPillText: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
 
   // ─── Step 1: Hook ───
@@ -111,26 +111,25 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
   },
   hookBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: colors.gold.base,
-    letterSpacing: 0.8,
+    color: colors.accent.base,
   },
   hookMainTitle: {
-    fontSize: 40,
+    fontSize: 33,
     color: colors.text.primary,
     textAlign: 'center',
     letterSpacing: -0.9,
-    lineHeight: 48,
+    lineHeight: 43,
     marginBottom: 12,
     fontFamily: fonts.display,
   },
@@ -150,12 +149,12 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   primaryActionButton: {
     height: 56,
     borderRadius: 24,
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    shadowColor: colors.gold.base,
+    shadowColor: colors.accent.base,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.35,
     shadowRadius: 16,
@@ -187,7 +186,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 16,
   },
   stepTitle: {
-    fontSize: 30,
+    fontSize: 25,
     color: colors.text.primary,
     letterSpacing: -0.5,
     marginBottom: 6,
@@ -253,10 +252,9 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 16,
   },
   sectionLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.muted,
-    letterSpacing: 0.8,
     marginBottom: 8,
   },
   chipsWrap: {
@@ -276,8 +274,8 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     borderRadius: 16,
   },
   countryChipActive: {
-    backgroundColor: colors.gold.tint,
-    borderColor: colors.gold.base,
+    backgroundColor: colors.accent.tint,
+    borderColor: colors.accent.base,
   },
   chipFlag: {
     fontSize: 15,
@@ -288,7 +286,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.secondary,
   },
   chipNameActive: {
-    color: colors.gold.base,
+    color: colors.accent.base,
     fontWeight: '800',
   },
   countryListCol: {
@@ -364,10 +362,9 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 6,
   },
   visitedStepBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.status.visited.bright,
-    letterSpacing: 0.8,
   },
   visitedMapCard: {
     width: '100%',
@@ -399,14 +396,14 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.primary,
   },
   statPillHighlight: {
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     borderWidth: 1,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
   },
   statPillHighlightText: {
     fontSize: 11,
     fontWeight: '900',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   filterSection: {
     paddingVertical: 4,
@@ -441,7 +438,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     backgroundColor: colors.glass.borderSoft,
   },
   continentChipActive: {
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
   },
   continentChipText: {
     fontSize: 11,
@@ -465,7 +462,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   gridSelectedCountHint: {
     fontSize: 11,
     fontWeight: '700',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   flagGrid: {
     flexDirection: 'row',
@@ -498,8 +495,8 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     backgroundColor: colors.status.lived.light,
   },
   flagGridCardWishlist: {
-    borderColor: colors.gold.base,
-    backgroundColor: colors.gold.tint,
+    borderColor: colors.accent.base,
+    backgroundColor: colors.accent.tint,
   },
   flagGridEmoji: {
     fontSize: 22,
@@ -511,11 +508,11 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.primary,
   },
   flagGridTitleActive: {
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontWeight: '800',
   },
   flagGridTitleWishlist: {
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontWeight: '800',
   },
   flagGridCheck: {
@@ -538,22 +535,21 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
   },
   celebrationBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: colors.gold.base,
-    letterSpacing: 0.8,
+    color: colors.accent.base,
   },
   payoffTitle: {
-    fontSize: 32,
+    fontSize: 26,
     color: colors.text.primary,
     textAlign: 'center',
     letterSpacing: -0.6,
@@ -576,17 +572,16 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     elevation: 5,
   },
   statHeroPercent: {
-    fontSize: 84,
+    fontSize: 69,
     fontFamily: fonts.display,
-    color: colors.gold.base,
-    lineHeight: 96,
+    color: colors.accent.base,
+    lineHeight: 86,
     paddingTop: 6,
   },
   statHeroLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.secondary,
-    letterSpacing: 1.2,
     marginTop: 4,
   },
   statDivider: {
@@ -609,18 +604,17 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.primary,
   },
   statTrioLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.secondary,
-    letterSpacing: 0.8,
     marginTop: 2,
   },
   badgeUnlockCard: {
     width: '100%',
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: colors.gold.border,
+    borderColor: colors.accent.border,
     padding: 20,
     alignItems: 'center',
     marginBottom: 24,
@@ -632,21 +626,20 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 14,
   },
   badgeUnlockSub: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: colors.gold.light,
-    letterSpacing: 1,
+    color: colors.accent.light,
   },
   badgeMedalIcon: {
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: colors.gold.border,
+    borderColor: colors.accent.border,
   },
   badgeNameText: {
     fontSize: 20,
@@ -656,7 +649,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   },
   badgeDescText: {
     fontSize: 12,
-    color: colors.gold.light,
+    color: colors.accent.light,
     textAlign: 'center',
     lineHeight: 18,
     paddingHorizontal: 12,
@@ -698,7 +691,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
@@ -708,11 +701,11 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   passportChipText: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   savePassportTitle: {
-    fontSize: 34,
-    lineHeight: 38,
+    fontSize: 28,
+    lineHeight: 34,
     fontFamily: fonts.display,
     color: colors.text.primary,
     letterSpacing: -0.6,
@@ -765,7 +758,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     borderColor: colors.glass.hairline,
   },
   inputBoxFocused: {
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
     backgroundColor: colors.panel.raised,
   },
   input: {
@@ -873,7 +866,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     justifyContent: 'center',
   },
   guestBtnText: {
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -899,12 +892,12 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
     borderWidth: 1.5,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
   },
   otpBoxesRow: {
     flexDirection: 'row',
@@ -923,7 +916,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'center',
   },
   otpBoxFilled: {
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
     backgroundColor: colors.panel.raised,
   },
   otpInput: {

@@ -142,7 +142,7 @@ describe('trip widget', () => {
   });
 
   it('speaks English', () => {
-    expect(tripProps(input([plan()], { lang: 'en' }), NOW)).toMatchObject({ eyebrow: 'NEXT TRIP', unit: 'days', dateLine: '14 December · 14 days' });
+    expect(tripProps(input([plan()], { lang: 'en' }), NOW)).toMatchObject({ eyebrow: 'Next trip', unit: 'days', dateLine: '14 December · 14 days' });
   });
 
   it('timeline counts down one day per midnight', () => {

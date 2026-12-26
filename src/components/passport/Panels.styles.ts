@@ -1,0 +1,133 @@
+import { StyleSheet } from 'react-native';
+import { makeStyles } from '../../theme/ThemeContext';
+import { fonts } from '../../theme/typography';
+import { layout } from '../../theme/spacing';
+
+/** The petrol card at the top. Fixed colours, the same in both themes, so white text always reads on it. */
+export const HERO = {
+  card: '#0E6A6C',
+  text: '#FFFFFF',
+  soft: '#D3E8E5',
+  land: '#3A8C8D',
+  want: '#6FB0AF',
+  button: '#22797B',
+} as const;
+
+/** Styles of the passport header, tabs, postcards and the map / trips panels. */
+export const usePanelStyles = makeStyles((colors) => StyleSheet.create({
+  hero: { marginTop: 4, padding: 16, borderRadius: 26, backgroundColor: HERO.card, overflow: 'hidden' },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: HERO.text, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { fontFamily: fonts.display, fontSize: 19, lineHeight: 24, color: HERO.card },
+  avatarEdit: {
+    position: 'absolute',
+    right: -4,
+    bottom: -4,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: HERO.card,
+    backgroundColor: HERO.soft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerText: { flex: 1, minWidth: 0, marginLeft: 4 },
+  headerName: { fontFamily: fonts.display, fontSize: 23, lineHeight: 29, color: HERO.text },
+  headerSub: { fontSize: 13, color: HERO.soft },
+  iconButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: HERO.button, alignItems: 'center', justifyContent: 'center' },
+  heroMap: { marginTop: 14, marginHorizontal: -6 },
+  numbers: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  number: { flex: 1, minWidth: 0 },
+  numberValue: { fontFamily: fonts.display, fontSize: 25, lineHeight: 31, color: HERO.text },
+  numberLabel: { fontSize: 13, color: HERO.soft },
+  level: { marginTop: 14, gap: 7 },
+  levelRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
+  levelName: { fontSize: 13, fontWeight: '700', color: HERO.text },
+  levelNext: { flexShrink: 1, fontSize: 13, color: HERO.soft },
+  levelTrack: { height: 6, borderRadius: 3, backgroundColor: HERO.land, overflow: 'hidden' },
+  levelFill: { height: 6, borderRadius: 3, backgroundColor: HERO.text },
+  segmentBar: { flexDirection: 'row', gap: 22, marginTop: 18, borderBottomWidth: 1, borderBottomColor: colors.glass.hairline },
+  segment: { minHeight: 46, justifyContent: 'center', borderBottomWidth: 2.5, borderBottomColor: 'transparent', marginBottom: -1 },
+  segmentActive: { borderBottomColor: colors.accent.base },
+  segmentText: { fontSize: 15, fontWeight: '500', color: colors.text.secondary },
+  segmentTextActive: { fontWeight: '700', color: colors.text.primary },
+
+  // postcards
+  pile: { marginTop: 20 },
+  postcard: {
+    flexDirection: 'row',
+    height: 166,
+    padding: 9,
+    borderRadius: 20,
+    backgroundColor: colors.canvas.surface,
+    borderWidth: 1,
+    borderColor: colors.glass.borderSoft,
+    shadowColor: '#0F2E30',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 9,
+    elevation: 3,
+  },
+  postcardOver: { marginTop: -10 },
+  postcardArt: { width: '51%', borderRadius: 13 },
+  postcardBody: { flex: 1, paddingLeft: 16, paddingRight: 8, paddingTop: 12 },
+  postcardName: { fontFamily: fonts.display, fontSize: 21, lineHeight: 26, color: colors.text.primary },
+  postcardLine: { fontSize: 14, lineHeight: 19, color: colors.text.secondary, marginTop: 3 },
+  postcardFlag: { position: 'absolute', right: 12, bottom: 16 },
+
+  // country filter chips
+  filterRow: { flexDirection: 'row', gap: 6, marginTop: layout.section },
+  filterChip: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.glass.hairline,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  filterChipActive: { backgroundColor: colors.accent.base, borderColor: colors.accent.base },
+  filterChipText: { fontSize: 12, fontWeight: '500', color: colors.text.secondary },
+  filterChipTextActive: { fontWeight: '700', color: colors.accent.onAccent },
+
+  // stats panel
+  mapCard: { marginTop: 18, borderRadius: 20, padding: 14, backgroundColor: colors.map.ocean },
+  mapCaption: { fontSize: 13, color: colors.text.primary, marginTop: 8 },
+  tileGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  tile: {
+    flex: 1,
+    borderRadius: 18,
+    padding: 16,
+    backgroundColor: colors.glass.fill,
+  },
+  tileNumber: { fontFamily: fonts.display, fontSize: 25, lineHeight: 29, color: colors.text.primary },
+  tileLabel: { fontSize: 13, color: colors.text.secondary, marginTop: 2 },
+
+  sectionLabel: { fontFamily: fonts.display, fontSize: 18, lineHeight: 23, color: colors.text.primary, marginTop: 24, marginBottom: 4 },
+  tripRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 60,
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.glass.hairline,
+  },
+  tripFlag: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: colors.glass.fillStrong,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tripFlagText: { fontSize: 20 },
+  tripBody: { flex: 1, minWidth: 0 },
+  tripTitle: { fontSize: 15, color: colors.text.primary },
+  tripMeta: { fontSize: 12, color: colors.text.muted, marginTop: 1 },
+  emptyText: { fontSize: 13, lineHeight: 19, color: colors.text.secondary, marginTop: 10 },
+  actionRow: { flexDirection: 'row', gap: 10, marginTop: 14 },
+  buttonTop: { marginTop: 14 },
+}));

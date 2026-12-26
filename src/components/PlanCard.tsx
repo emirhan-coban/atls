@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { CalendarClock, ChevronRight } from 'lucide-react-native';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
@@ -23,11 +24,11 @@ export default function PlanCard({ currentLang, onPress }: PlanCardProps) {
   const country = next ? availableCatalog.find((c: any) => c.id.toUpperCase() === next.countryId.toUpperCase()) : null;
 
   let headline = lt('planCardCta', currentLang);
-  let eyebrow = lt('planCardTitle', currentLang).toUpperCase();
+  let eyebrow = lt('planCardTitle', currentLang);
   if (next && country) {
     const phase = planPhase(next);
     const days = daysUntil(next.startDate) ?? 0;
-    eyebrow = `${country.flag} ${getLocalizedCountryName(country, currentLang)}`.toUpperCase();
+    eyebrow = `${country.flag} ${getLocalizedCountryName(country, currentLang)}`;
     headline =
       phase === 'ongoing'
         ? lt('ongoing', currentLang)
@@ -50,7 +51,7 @@ export default function PlanCard({ currentLang, onPress }: PlanCardProps) {
       accessibilityLabel={lt('title', currentLang)}
     >
       <View style={styles.iconBox}>
-        <CalendarClock size={22} color={colors.gold.base} />
+        <CalendarClock size={22} color={colors.accent.base} />
       </View>
       <View style={styles.body}>
         <Text style={styles.eyebrow}>{eyebrow}</Text>
@@ -69,11 +70,11 @@ const useStyles = makeStyles((colors) =>
     },
     iconBox: {
       width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border,
+      backgroundColor: colors.accent.tint, borderWidth: 1, borderColor: colors.accent.border,
     },
     body: { flex: 1, gap: 4 },
-    eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.gold.base },
-    countdown: { fontSize: 28, color: colors.text.primary, fontFamily: fonts.display },
+    eyebrow: { fontSize: 12, fontWeight: '800', color: colors.accent.base },
+    countdown: { fontSize: 23, color: colors.text.primary, fontFamily: fonts.display },
     cta: { fontSize: 14, fontWeight: '700', color: colors.text.primary },
   })
 );

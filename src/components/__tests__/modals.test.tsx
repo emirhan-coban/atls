@@ -52,7 +52,7 @@ describe('CompareModal', () => {
   it('offers to send your passport and to paste a friend\'s code', async () => {
     await open();
     expect(screen.getByText('Send my passport')).toBeTruthy();
-    expect(screen.getByText('GOT ONE FROM A FRIEND?')).toBeTruthy();
+    expect(screen.getByText('Got one from a friend?')).toBeTruthy();
   });
 
   it('says so when the pasted text is not a passport code', async () => {
@@ -76,9 +76,9 @@ describe('CompareModal', () => {
     await fireEvent.changeText(screen.getByLabelText('Paste the message, link or code here'), `link?c=${code}&n=Bo`);
     await fireEvent.press(screen.getByText('Compare'));
     expect(screen.getByText('Passport match with Bo')).toBeTruthy();
-    expect(screen.getByText('YOU BOTH WENT · 1')).toBeTruthy();
-    expect(screen.getByText('ONLY YOU · 1')).toBeTruthy();
-    expect(screen.getByText('ONLY BO · 1')).toBeTruthy();
+    expect(screen.getByText('You both went · 1')).toBeTruthy();
+    expect(screen.getByText('Only you · 1')).toBeTruthy();
+    expect(screen.getByText('Only Bo · 1')).toBeTruthy();
   });
 });
 
@@ -87,8 +87,8 @@ describe('DailyGameModal', () => {
 
   it('starts with the first clue open and the rest locked', async () => {
     await wrap(<DailyGameModal visible onClose={() => {}} currentLang="en" />);
-    expect(screen.getByText("Today's secret country")).toBeTruthy();
-    expect(screen.getByText('Clue 2 opens after a wrong guess')).toBeTruthy();
+    expect(screen.getByText('Where are we today?')).toBeTruthy();
+    expect(screen.getAllByText('Opens after a wrong guess')).toHaveLength(5);
     expect(screen.getByText('6 guesses left')).toBeTruthy();
   });
 
@@ -100,15 +100,15 @@ describe('DailyGameModal', () => {
     });
     await wrap(<DailyGameModal visible onClose={() => {}} currentLang="en" />);
     expect(screen.getByText('Found in 3!')).toBeTruthy();
-    expect(screen.getByText('GUESSES TO SOLVE')).toBeTruthy();
+    expect(screen.getByText('Guesses to solve')).toBeTruthy();
     expect(screen.getByText('Missed: 1')).toBeTruthy();
     expect(screen.getByText('Streak 2 · Best 2 · Won 3/4')).toBeTruthy();
   });
 
   it('speaks Turkish', async () => {
     await wrap(<DailyGameModal visible onClose={() => {}} currentLang="tr" />);
-    expect(screen.getByText('Bugünün gizli ülkesi')).toBeTruthy();
-    expect(screen.getByText('2. ipucu yanlış tahminle açılır')).toBeTruthy();
+    expect(screen.getByText('Bugün neredeyiz?')).toBeTruthy();
+    expect(screen.getAllByText('Yanlış tahminde açılır')).toHaveLength(5);
   });
 });
 
@@ -142,9 +142,8 @@ describe('DailyGameModal bonus modes', () => {
     await fireEvent.press(screen.getByText('Flag'));
     expect(screen.getByLabelText("Today's flag")).toBeTruthy(); // never the country's name
     expect(screen.getByText('4 guesses left')).toBeTruthy();
-    expect(screen.getByText('Clue 1 opens after a wrong guess')).toBeTruthy();
-    expect(screen.queryByText('Clue 2 opens after a wrong guess')).toBeNull(); // only the next locked clue is hinted
-    expect(screen.getByText(/BONUS · FLAG/)).toBeTruthy();
+    expect(screen.getAllByText('Opens after a wrong guess')).toHaveLength(1); // only the next locked clue is hinted
+    expect(screen.getByText(/^Flag, /)).toBeTruthy();
   });
 
   it('silhouette mode draws the outline and shows a bonus result without touching the streak', async () => {

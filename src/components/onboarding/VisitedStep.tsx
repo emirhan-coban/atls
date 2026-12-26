@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, TextInput, ScrollView } from 'react-native';
+import { View, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Globe2, Compass, ArrowRight, Check, Search, MapPin } from 'lucide-react-native';
@@ -23,7 +24,7 @@ export function VisitedStep({ ctx }: { ctx: OnboardingCtx }) {
             {/* Prominent Step 3 Title & Purpose */}
             <View style={styles.visitedTitleSection}>
               <View style={styles.visitedStepBadge}>
-                <Compass size={12} color={colors.gold.light} strokeWidth={2.5} />
+                <Compass size={12} color={colors.accent.light} strokeWidth={2.5} />
                 <Text style={styles.visitedStepBadgeText}>
                   {tOnboardingScreen('travel_footprint', currentLang)}
                 </Text>
@@ -53,7 +54,7 @@ export function VisitedStep({ ctx }: { ctx: OnboardingCtx }) {
             {/* Live Stats Pill */}
             <View style={styles.visitedStatsRow}>
               <View style={styles.statPill}>
-                <Globe2 size={13} color={colors.gold.base} />
+                <Globe2 size={13} color={colors.accent.base} />
                 <Text style={styles.statPillText}>
                   {totalCount} {tOnboardingScreen('countries_marked', currentLang)}
                 </Text>

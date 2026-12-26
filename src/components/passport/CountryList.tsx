@@ -1,5 +1,6 @@
 import EmptyState from '../EmptyState';
-import { View, Text, TouchableOpacity, Alert } from 'react-native';
+import { View, TouchableOpacity, Alert } from 'react-native';
+import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import { Edit3, Trash2, Sparkles, Plus } from 'lucide-react-native';
 import { getLocalizedCountryName, formatCountryDate } from '../../data/travelData';
@@ -26,7 +27,7 @@ export function CountryList({ ctx }: { ctx: PassportCtx }) {
               style={[styles.editPillButton, isEditing && styles.editPillButtonActive]}
               activeOpacity={0.7}
             >
-              <Edit3 size={11} color={isEditing ? colors.gold.base : colors.text.muted} strokeWidth={2.2} />
+              <Edit3 size={11} color={isEditing ? colors.accent.base : colors.text.muted} strokeWidth={2.2} />
               <Text style={[styles.editPillText, isEditing && styles.editPillTextActive]}>
                 {isEditing ? (t.done || 'Bitti') : (t.edit || 'Düzenle')}
               </Text>
@@ -40,7 +41,7 @@ export function CountryList({ ctx }: { ctx: PassportCtx }) {
               style={styles.addPillButton}
               activeOpacity={0.7}
             >
-              <Plus size={11} color={colors.gold.base} strokeWidth={2.5} />
+              <Plus size={11} color={colors.accent.base} strokeWidth={2.5} />
               <Text style={styles.addPillText}>{t.add || '+ Ekle'}</Text>
             </TouchableOpacity>
           </View>
@@ -132,7 +133,7 @@ export function CountryList({ ctx }: { ctx: PassportCtx }) {
                       activeOpacity={0.7}
                       style={styles.stampNowBtn}
                     >
-                      <Sparkles size={11} color={colors.gold.base} />
+                      <Sparkles size={11} color={colors.accent.base} />
                       <Text style={styles.stampNowText}>
                         {t.stampNow || (tPassportScreen('visited', currentLang))}
                       </Text>

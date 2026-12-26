@@ -119,3 +119,16 @@ export function transformForView(from: MapView, to: MapView, size: Size): LiveTr
     ty: scaleTo * (a.y - b.y) - (size.height / 2) * (1 - s),
   };
 }
+
+/**
+ * Where a longitude/latitude (radians) falls on the map artwork. The artwork is drawn with the Natural Earth projection
+ * (scripts/build-world-map.mjs); scale and offsets were fitted to it and mapView.test.ts checks them against every country.
+ */
+export function lonLatToMap(lon: number, lat: number): Point {
+  const a = lat * lat;
+  const b = a * a;
+  return {
+    x: 500 + 184.8 * lon * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b))),
+    y: 254.85 - 184.8 * lat * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b))),
+  };
+}

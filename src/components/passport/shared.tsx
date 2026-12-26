@@ -18,6 +18,9 @@ export interface PassportScreenProps {
   currentLang: 'tr' | 'en';
   onToggleLang: () => void;
   isAccountModalOpen?: boolean;
+  onOpenAccountModal?: () => void;
   onCloseAccountModal?: () => void;
   [key: string]: any;
 }
+
+export type PassportSegment = 'postcards' | 'map' | 'countries' | 'trips';

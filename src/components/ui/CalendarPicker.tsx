@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './Text';
 import * as Haptics from 'expo-haptics';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import MonthYearPicker from './MonthYearPicker';
@@ -133,10 +134,10 @@ const useStyles = makeStyles((colors) =>
     cell: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 2 },
     weekday: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: colors.text.muted, paddingVertical: spacing.xs },
     day: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
-    daySelected: { backgroundColor: colors.gold.base },
-    dayToday: { borderWidth: 1.5, borderColor: colors.gold.base },
+    daySelected: { backgroundColor: colors.accent.base },
+    dayToday: { borderWidth: 1.5, borderColor: colors.accent.base },
     dayText: { fontSize: 16, fontWeight: '600', color: colors.text.primary, fontVariant: ['tabular-nums'] },
-    dayTextSelected: { color: colors.gold.onGold, fontWeight: '800' },
+    dayTextSelected: { color: colors.accent.onAccent, fontWeight: '800' },
     disabled: { opacity: 0.3 },
   })
 );

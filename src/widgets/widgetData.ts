@@ -72,10 +72,10 @@ export function passportProps(countries: PassportCountry[], tripCount: number, l
     percent,
     // the store keeps the newest first
     flags: marked.map((c) => c.flag ?? '').filter(Boolean).slice(0, 6),
-    eyebrow: tr ? 'ZİYARET EDİLEN' : 'VISITED',
+    eyebrow: tr ? 'Dünyam' : 'My world',
     unit: tr ? 'ülke' : count === 1 ? 'country' : 'countries',
     worldLine: tr ? `Dünyanın %${percent} kadarı` : `${percent}% of the world`,
-    recentLabel: tr ? 'SON EKLENENLER' : 'RECENT',
+    recentLabel: tr ? 'Son eklenenler' : 'Recent',
     metaLine: tr
       ? `${continents} kıta · ${tripCount} gezi`
       : `${continents} ${continents === 1 ? 'continent' : 'continents'} · ${tripCount} ${tripCount === 1 ? 'trip' : 'trips'}`,
@@ -129,7 +129,7 @@ export function gameProps(input: GameInput, at: Date): GameProps {
   if (done) state = record!.won ? 'won' : 'lost';
   else state = streak > 0 && at.getHours() >= RISK_HOUR ? 'risk' : 'unplayed';
 
-  const eyebrow = (tr ? 'GİZLİ ÜLKE' : 'SECRET COUNTRY') + ` #${number}`;
+  const eyebrow = (tr ? 'Gizli Ülke' : 'Secret Country') + ` #${number}`;
   const title = tr ? `Gizli Ülke #${number}` : `Secret Country #${number}`;
   const score = state === 'won' ? `${record!.guesses.length}/${MAX_GUESSES}` : '';
   const streakWord = tr ? `Seri ${streak}` : `Streak ${streak}`;
@@ -272,7 +272,7 @@ export function tripProps(input: TripInput, now: Date): TripProps {
     return {
       ...base,
       kind: 'empty',
-      eyebrow: tr ? 'SONRAKİ GEZİ' : 'NEXT TRIP',
+      eyebrow: tr ? 'Sonraki gezi' : 'Next trip',
       flag: '',
       country: '',
       days: 0,
@@ -311,7 +311,7 @@ export function tripProps(input: TripInput, now: Date): TripProps {
     return {
       ...common,
       kind: 'ongoing',
-      eyebrow: tr ? 'ŞU AN GEZİDESİN' : 'ON YOUR TRIP',
+      eyebrow: tr ? 'Şu an gezidesin' : 'On your trip',
       days: day,
       unit: tr ? '. gün' : day === 1 ? 'st day' : 'th day',
       headline: tr ? `Gezinin ${day}. günü` : `Day ${day} of your trip`,
@@ -321,7 +321,7 @@ export function tripProps(input: TripInput, now: Date): TripProps {
     return {
       ...common,
       kind: 'today',
-      eyebrow: tr ? 'BUGÜN' : 'TODAY',
+      eyebrow: tr ? 'Bugün' : 'Today',
       days: 0,
       unit: '',
       headline: tr ? 'Yola çıkış günü' : 'Departure day',
@@ -331,7 +331,7 @@ export function tripProps(input: TripInput, now: Date): TripProps {
   return {
     ...common,
     kind: 'upcoming',
-    eyebrow: tr ? 'SONRAKİ GEZİ' : 'NEXT TRIP',
+    eyebrow: tr ? 'Sonraki gezi' : 'Next trip',
     days: toStart,
     unit: tr ? 'gün' : toStart === 1 ? 'day' : 'days',
     headline: p.name,

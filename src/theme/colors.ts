@@ -1,100 +1,106 @@
 // ==============================================================================
-// ATLS DESIGN SYSTEM: 60-30-10 COLOR ARCHITECTURE
-// 60% Canvas   — graphite surfaces (#090B0E → #18202C)
-// 30% Glass    — frosted translucent layers + 1px hairline borders
-// 10% Accent   — one signature: Passport Gold (#E5A93C). Cobalt = "visited" ink only.
+// ATLS DESIGN SYSTEM — petrol on warm paper (light) and on deep sea (dark)
+// Canvas   — off-white paper / near-black petrol
+// Surfaces — plain cards and hairlines; `glass` is kept for floating layers
+// Accent   — petrol: main actions, visited countries, links
+// Flag     — orange, only for the flag planted on the newest country (and the brand mark)
 // ==============================================================================
 
 export const darkColors = {
-  // 60% DOMINANT CANVAS
   canvas: {
-    base: '#090B0E',        // App background
-    raised: '#0E1218',      // Secondary surface
-    surface: '#131922',     // Card backdrop
-    elevated: '#18202C',    // Sheets, popovers
+    base: '#0B1718',        // App background
+    raised: '#0F1E20',      // Secondary surface
+    surface: '#142628',     // Card backdrop
+    elevated: '#1A2F31',    // Sheets, popovers
   },
 
-  // 30% FROSTED GLASS (use with BlurView for floating layers)
   glass: {
-    fill: 'rgba(255, 255, 255, 0.05)',
-    fillStrong: 'rgba(255, 255, 255, 0.09)',
-    fillActive: 'rgba(255, 255, 255, 0.14)',
-    border: 'rgba(255, 255, 255, 0.16)',
-    borderSoft: 'rgba(255, 255, 255, 0.06)',
-    hairline: 'rgba(255, 255, 255, 0.11)',      // default 1px divider / card outline
-    borderStrong: 'rgba(255, 255, 255, 0.22)',
-    tint: 'rgba(9, 11, 14, 0.38)',   // dark scrim laid over BlurView
-    scrimRgb: '9, 11, 14',            // rgb of the scrim GlassCard lays over the blur
-    scrimOpacity: 0.38,               // how strongly that scrim covers the blur
+    fill: 'rgba(226, 244, 240, 0.06)',
+    fillStrong: 'rgba(226, 244, 240, 0.10)',
+    fillActive: 'rgba(226, 244, 240, 0.15)',
+    border: 'rgba(226, 244, 240, 0.14)',
+    borderSoft: 'rgba(226, 244, 240, 0.06)',
+    hairline: 'rgba(226, 244, 240, 0.10)',      // default 1px divider / card outline
+    borderStrong: 'rgba(226, 244, 240, 0.22)',
+    tint: 'rgba(15, 30, 32, 0.94)',   // scrim laid over BlurView
+    scrimRgb: '18, 35, 37',            // rgb of the scrim GlassCard lays over the blur
+    scrimOpacity: 0.9,                // how strongly that scrim covers the blur
     blurTint: 'dark' as 'dark' | 'light',
-    blur: 55,                         // default BlurView intensity
+    blur: 40,                         // default BlurView intensity
   },
 
-  // 10% SIGNATURE ACCENT — Passport Gold
-  gold: {
-    base: '#E5A93C',
-    light: '#F3C766',
-    deep: '#B45309',
-    glow: 'rgba(229, 169, 60, 0.25)',
-    tint: 'rgba(229, 169, 60, 0.12)',
-    border: 'rgba(229, 169, 60, 0.35)',
-    onGold: '#090B0E',      // text/icons placed on solid gold (white fails contrast)
+  accent: {
+    base: '#5CC2BC',
+    light: '#86D8D2',       // text-safe tone of the accent
+    deep: '#2E8D88',
+    glow: 'rgba(92, 194, 188, 0.25)',
+    tint: 'rgba(92, 194, 188, 0.12)',
+    border: 'rgba(92, 194, 188, 0.35)',
+    onAccent: '#06201F',    // text/icons placed on solid accent
   },
+
+  /** The flag on the newest country, and nothing else. */
+  flag: '#FF7A42',
 
   // TEXT
   text: {
-    primary: '#FFFFFF',
-    soft: '#E2E8F0',
-    secondary: '#94A3B8',
-    muted: '#8794AA',
-    faint: '#7A889E',     // placeholders and hints: kept at WCAG AA (4.5:1) on every dark surface
+    primary: '#F4F1EA',
+    soft: '#DDE5E3',
+    secondary: '#A3B8B7',
+    muted: '#97ACAB',
+    faint: '#8CA2A1',     // placeholders and hints: kept at WCAG AA (4.5:1) on every dark surface
   },
 
-  // Dark translucent panels that sit above content without blur
+  // Translucent panels that sit above content without blur
   panel: {
-    base: 'rgba(15, 20, 32, 0.88)',
-    raised: 'rgba(20, 26, 40, 0.95)',
+    base: 'rgba(15, 30, 32, 0.92)',
+    raised: 'rgba(26, 47, 49, 0.96)',
   },
 
-  // STATUS — real passport-stamp inks (single source of truth)
+  // STATUS — one petrol family; the globe has its own copy below
   status: {
     visited: {
-      color: '#10B981',              // Visited: emerald, "done"
-      bright: '#34D399',
-      deep: '#059669',
-      light: 'rgba(16, 185, 129, 0.12)',
-      border: 'rgba(16, 185, 129, 0.30)',
+      color: '#5CC2BC',
+      bright: '#86D8D2',
+      deep: '#2E8D88',
+      light: 'rgba(92, 194, 188, 0.12)',
+      border: 'rgba(92, 194, 188, 0.30)',
     },
     lived: {
-      color: '#3B82F6',              // Lived: blue, "home"
-      bright: '#60A5FA',
-      light: 'rgba(59, 130, 246, 0.12)',
-      border: 'rgba(59, 130, 246, 0.30)',
+      color: '#F4F1EA',              // Lived: ink, the strongest tone of the theme
+      bright: '#FFFFFF',
+      light: 'rgba(244, 241, 234, 0.12)',
+      border: 'rgba(244, 241, 234, 0.30)',
     },
     want: {
-      color: '#E5A93C',              // Wishlist gold
-      light: 'rgba(229, 169, 60, 0.12)',
-      border: 'rgba(229, 169, 60, 0.35)',
+      color: '#A3B8B7',              // Wishlist: quiet, "not yet"
+      light: 'rgba(163, 184, 183, 0.10)',
+      border: 'rgba(163, 184, 183, 0.32)',
     },
   },
 
-  danger: '#EF4444',
-  dangerDeep: '#DC2626',
-  dangerTint: 'rgba(239, 68, 68, 0.12)',
-  dangerBorder: 'rgba(239, 68, 68, 0.30)',
+  danger: '#F1736B',
+  dangerDeep: '#D2453D',
+  dangerTint: 'rgba(241, 115, 107, 0.12)',
+  dangerBorder: 'rgba(241, 115, 107, 0.30)',
 
   // Scrim behind modals and sheets
   overlay: 'rgba(0, 0, 0, 0.55)',
 
-  // World map land, dimmed land and borders
+  /** Two-tone globe and flat maps: sea, land, and the three statuses on top. */
   map: {
-    ocean: '#0B111A',
-    land: '#223047',
-    landDim: '#161F2E',
-    border: '#3A4B66',
+    ocean: '#17383B',
+    oceanEdge: '#0F282A',
+    land: '#2F6265',
+    landDim: '#234B4E',
+    border: '#1D474A',
+    visited: '#74D6CF',
+    lived: '#F4F1EA',
+    want: '#0B1718',       // wishlist is a hole in the land, in the page colour
+    wantEdge: '#74D6CF',
   },
 
-  // Continents — kept distinct from gold/blue/green status roles where possible
+  // Continents — kept distinct from the petrol status roles where possible
   continents: {
     europe: {
       name: 'Europe',
@@ -106,11 +112,11 @@ export const darkColors = {
     },
     asia: {
       name: 'Asia',
-      primary: '#E5A93C',
-      gradient: ['#F3C766', '#D97706'],
-      bg: 'rgba(229, 169, 60, 0.10)',
-      text: '#F3C766',
-      border: 'rgba(229, 169, 60, 0.25)',
+      primary: '#C98A2B',
+      gradient: ['#E2AE5C', '#B87514'],
+      bg: 'rgba(201, 138, 43, 0.10)',
+      text: '#E2B566',
+      border: 'rgba(201, 138, 43, 0.25)',
     },
     americas: {
       name: 'Americas',
@@ -147,9 +153,9 @@ export const darkColors = {
   },
 
   gradients: {
-    canvas: ['#090B0E', '#0E1218', '#131922'],
-    gold: ['#E5A93C', '#B45309'],
-    glassCard: ['rgba(255, 255, 255, 0.07)', 'rgba(255, 255, 255, 0.02)'],
+    canvas: ['#0B1718', '#0F1E20', '#142628'],
+    accent: ['#5CC2BC', '#2E8D88'],
+    glassCard: ['rgba(226, 244, 240, 0.07)', 'rgba(226, 244, 240, 0.02)'],
   },
 
   white: '#FFFFFF',
@@ -161,87 +167,93 @@ export type ColorsType = typeof darkColors;
 
 // ==============================================================================
 // LIGHT THEME — warm paper canvas, same roles as the dark palette.
-// Gold is deepened so it stays readable as text on a light background.
 // ==============================================================================
 export const lightColors: ColorsType = {
   canvas: {
-    base: '#F5F1E8',
-    raised: '#FBF9F4',
+    base: '#FAF8F3',
+    raised: '#FDFCF9',
     surface: '#FFFFFF',
     elevated: '#FFFFFF',
   },
 
   glass: {
-    fill: 'rgba(20, 24, 31, 0.05)',
-    fillStrong: 'rgba(20, 24, 31, 0.08)',
-    fillActive: 'rgba(20, 24, 31, 0.12)',
-    border: 'rgba(20, 24, 31, 0.16)',
-    borderSoft: 'rgba(20, 24, 31, 0.06)',
-    hairline: 'rgba(20, 24, 31, 0.10)',
-    borderStrong: 'rgba(20, 24, 31, 0.20)',
-    tint: 'rgba(255, 255, 255, 0.62)',
+    fill: 'rgba(92, 78, 44, 0.06)',
+    fillStrong: 'rgba(92, 78, 44, 0.09)',
+    fillActive: 'rgba(92, 78, 44, 0.14)',
+    border: 'rgba(15, 46, 48, 0.12)',
+    borderSoft: 'rgba(15, 46, 48, 0.06)',
+    hairline: 'rgba(15, 46, 48, 0.09)',
+    borderStrong: 'rgba(15, 46, 48, 0.20)',
+    tint: 'rgba(255, 255, 255, 0.96)',
     scrimRgb: '255, 255, 255',
-    scrimOpacity: 0.8,                // light glass needs a near-opaque scrim or text reads poorly over the blur
+    scrimOpacity: 0.94,
     blurTint: 'light',
-    blur: 55,
+    blur: 40,
   },
 
-  gold: {
-    base: '#B7791F',
-    light: '#9A6208', // in the light theme "light" is the text-safe tone (the dark theme's is a bright tint)
-    deep: '#8A5A12',
-    glow: 'rgba(183, 121, 31, 0.22)',
-    tint: 'rgba(183, 121, 31, 0.12)',
-    border: 'rgba(183, 121, 31, 0.40)',
-    onGold: '#14181F',   // dark ink on amber: white on this gold is only 3.6:1
+  accent: {
+    base: '#0E6A6C',
+    light: '#0E6A6C',
+    deep: '#0A4F51',
+    glow: 'rgba(14, 106, 108, 0.20)',
+    tint: 'rgba(14, 106, 108, 0.09)',
+    border: 'rgba(14, 106, 108, 0.32)',
+    onAccent: '#FFFFFF',
   },
+
+  flag: '#F26B35',
 
   text: {
-    primary: '#14181F',
-    soft: '#2A3140',
-    secondary: '#454D5E',
-    muted: '#5A6275',
-    faint: '#656D7F',     // AA (4.5:1) on every light surface
+    primary: '#0F2E30',
+    soft: '#1F4143',
+    secondary: '#4B5F61',
+    muted: '#566A6C',
+    faint: '#5E7173',     // AA (4.5:1) on every light surface
   },
 
   panel: {
-    base: 'rgba(255, 255, 255, 0.88)',
-    raised: 'rgba(255, 255, 255, 0.96)',
+    base: 'rgba(255, 255, 255, 0.92)',
+    raised: 'rgba(255, 255, 255, 0.97)',
   },
 
   status: {
     visited: {
-      color: '#059669',
-      bright: '#047857',
-      deep: '#065F46',
-      light: 'rgba(5, 150, 105, 0.10)',
-      border: 'rgba(5, 150, 105, 0.30)',
+      color: '#0E6A6C',
+      bright: '#0B5759',
+      deep: '#0A4F51',
+      light: 'rgba(14, 106, 108, 0.09)',
+      border: 'rgba(14, 106, 108, 0.30)',
     },
     lived: {
-      color: '#2563EB',
-      bright: '#1D4ED8',
-      light: 'rgba(37, 99, 235, 0.10)',
-      border: 'rgba(37, 99, 235, 0.30)',
+      color: '#0F2E30',
+      bright: '#0F2E30',
+      light: 'rgba(15, 46, 48, 0.09)',
+      border: 'rgba(15, 46, 48, 0.30)',
     },
     want: {
-      color: '#B7791F',
-      light: 'rgba(183, 121, 31, 0.12)',
-      border: 'rgba(183, 121, 31, 0.35)',
+      color: '#4F7475',
+      light: 'rgba(79, 116, 117, 0.09)',
+      border: 'rgba(79, 116, 117, 0.32)',
     },
   },
 
-  danger: '#C81E1E',   // AA on the paper canvas (#DC2626 was 4.3:1)
-  dangerDeep: '#B91C1C',
-  dangerTint: 'rgba(220, 38, 38, 0.10)',
-  dangerBorder: 'rgba(220, 38, 38, 0.30)',
+  danger: '#B83228',
+  dangerDeep: '#9C271F',
+  dangerTint: 'rgba(184, 50, 40, 0.09)',
+  dangerBorder: 'rgba(184, 50, 40, 0.28)',
 
-  overlay: 'rgba(20, 24, 31, 0.38)',
+  overlay: 'rgba(15, 30, 32, 0.42)',
 
   map: {
-    ocean: '#DCE7EB',
-    land: '#F7F3EA',
-    landDim: '#E9E5DA',
-    border: '#B5AC96',
+    ocean: '#DFEFEC',
+    oceanEdge: '#C9E1DD',
+    land: '#9CCAC4',
+    landDim: '#BEDDD8',
+    border: '#BEDDD8',
+    visited: '#0E6A6C',
+    lived: '#0F2E30',
+    want: '#FFFFFF',
+    wantEdge: '#0E6A6C',
   },
 
   continents: {
@@ -254,9 +266,9 @@ export const lightColors: ColorsType = {
   },
 
   gradients: {
-    canvas: ['#F5F1E8', '#FBF9F4', '#FFFFFF'],
-    gold: ['#D49A1E', '#8A5A12'],
-    glassCard: ['rgba(255, 255, 255, 0.85)', 'rgba(255, 255, 255, 0.55)'],
+    canvas: ['#FAF8F3', '#FDFCF9', '#FFFFFF'],
+    accent: ['#1B8486', '#0A4F51'],
+    glassCard: ['rgba(255, 255, 255, 0.95)', 'rgba(255, 255, 255, 0.75)'],
   },
 
   white: '#FFFFFF',

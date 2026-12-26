@@ -3,7 +3,6 @@ import { Country, Trip, TripType } from './types';
 import { storageService } from '../services/storageService';
 import { useCountryStore } from './useCountryStore';
 import { deriveLegacyTrips } from '../utils/stats';
-import { useCelebrationStore } from './useCelebrationStore';
 
 export interface TripInput {
   countryId: string;
@@ -25,7 +24,7 @@ interface TripState {
   setTrips: (trips: Trip[], seeded?: string[]) => void;
   /** Creates a trip, and marks the country as visited when it was not yet. */
   addTrip: (input: TripInput) => Promise<Trip>;
-  /** Adds trips from a backup as they are: no confetti and no changes to the countries. */
+  /** Adds trips from a backup as they are, with no changes to the countries. */
   importTrips: (trips: Trip[]) => Promise<void>;
   updateTrip: (id: string, changes: Partial<TripInput>) => Promise<void>;
   removeTrip: (id: string) => Promise<void>;
@@ -76,7 +75,6 @@ export const useTripStore = create<TripState>((set, get) => ({
       } as Country);
     }
     await storageService.saveTrip(trip);
-    useCelebrationStore.getState().burstConfetti();
     return trip;
   },
 

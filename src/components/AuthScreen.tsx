@@ -1,8 +1,8 @@
-import { View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, ActivityIndicator } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Mail, Lock, User, ArrowRight, Eye, EyeOff, Languages, ShieldCheck } from 'lucide-react-native';
-import GlowSphere from './GlowSphere';
 import Heading from './ui/Heading';
 import { tAuthScreen } from '../localization/screens/AuthScreen';
 import { useAuthScreen } from './auth/useAuthScreen';
@@ -25,18 +25,6 @@ export default function AuthScreen({
   // Standard Login / Register View
   return (
     <View style={styles.outerWrapper}>
-      <GlowSphere
-        size={320}
-        colors={[colors.gold.base, 'transparent']}
-        opacity={0.16}
-        style={{ position: 'absolute', top: -70, right: -80, pointerEvents: 'none' }}
-      />
-      <GlowSphere
-        size={280}
-        colors={[colors.status.visited.color, 'transparent']}
-        opacity={0.14}
-        style={{ position: 'absolute', top: 380, left: -90, pointerEvents: 'none' }}
-      />
       <SafeAreaView style={styles.container}>
         {/* Top Header */}
         <View style={styles.topBar}>
@@ -54,7 +42,7 @@ export default function AuthScreen({
               activeOpacity={0.7}
               style={styles.langPill}
             >
-              <Languages size={13} color={colors.gold.base} />
+              <Languages size={13} color={colors.accent.base} />
               <Text style={styles.langPillText}>
                 {t?.langSwitch || (tAuthScreen('tr', currentLang))}
               </Text>
@@ -126,7 +114,7 @@ export default function AuthScreen({
                   focusedField === 'name' && styles.inputBoxFocused,
                 ]}
               >
-                <User size={18} color={focusedField === 'name' ? colors.gold.base : colors.text.muted} />
+                <User size={18} color={focusedField === 'name' ? colors.accent.base : colors.text.muted} />
                 <TextInput accessibilityLabel={t?.fullName || 'Ad Soyad'}
                   ref={nameInputRef}
                   value={name}
@@ -150,7 +138,7 @@ export default function AuthScreen({
                 focusedField === 'email' && styles.inputBoxFocused,
               ]}
             >
-              <Mail size={18} color={focusedField === 'email' ? colors.gold.base : colors.text.muted} />
+              <Mail size={18} color={focusedField === 'email' ? colors.accent.base : colors.text.muted} />
               <TextInput accessibilityLabel={t?.email || 'E-posta adresi'}
                 ref={emailInputRef}
                 value={email}
@@ -175,7 +163,7 @@ export default function AuthScreen({
                 focusedField === 'password' && styles.inputBoxFocused,
               ]}
             >
-              <Lock size={18} color={focusedField === 'password' ? colors.gold.base : colors.text.muted} />
+              <Lock size={18} color={focusedField === 'password' ? colors.accent.base : colors.text.muted} />
               <TextInput accessibilityLabel={tab === 'register' ? (t?.password || 'Şifre (en az 8 karakter)') : (t?.password || 'Şifre')}
                 ref={passwordInputRef}
                 value={password}
@@ -238,7 +226,7 @@ export default function AuthScreen({
 
           {/* Security & Official Badge */}
           <View style={styles.securityBadge}>
-            <ShieldCheck size={14} color={colors.gold.light} />
+            <ShieldCheck size={14} color={colors.accent.light} />
             <Text style={styles.securityText}>
               {tAuthScreen('verified_biometric_passport_secure', currentLang)}
             </Text>

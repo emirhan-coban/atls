@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './Text';
 import * as Haptics from 'expo-haptics';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { makeStyles, useTheme } from '../../theme/ThemeContext';
@@ -90,9 +91,9 @@ const useStyles = makeStyles((colors) =>
     grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -spacing.xs },
     cell: { width: '25%', padding: spacing.xs },
     month: { height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline },
-    monthSelected: { backgroundColor: colors.gold.base, borderColor: colors.gold.base },
+    monthSelected: { backgroundColor: colors.accent.base, borderColor: colors.accent.base },
     monthText: { fontSize: 15, fontWeight: '700', color: colors.text.primary },
-    monthTextSelected: { color: colors.gold.onGold },
+    monthTextSelected: { color: colors.accent.onAccent },
     disabled: { opacity: 0.35 },
   })
 );

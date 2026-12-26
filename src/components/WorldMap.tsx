@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, GestureResponderEvent, LayoutChangeEvent, StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, GestureResponderEvent, LayoutChangeEvent, StyleProp, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { Text } from './ui/Text';
 import { Canvas, Group, Path } from '@shopify/react-native-skia';
 import { Easing, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
@@ -271,7 +272,7 @@ function WorldMap({
           : c.status === 'visited'
             ? colors.status.visited.color
             : c.status === 'want'
-              ? colors.gold.base
+              ? colors.accent.base
               : colors.map.land;
     });
     return map;
@@ -323,7 +324,7 @@ function WorldMap({
 
       {!ready && (
         <View style={styles.loading} pointerEvents="none">
-          <ActivityIndicator color={colors.gold.base} />
+          <ActivityIndicator color={colors.accent.base} />
           <Text style={styles.loadingText}>{loadingText}</Text>
         </View>
       )}

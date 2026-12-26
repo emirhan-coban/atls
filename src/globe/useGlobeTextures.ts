@@ -1,17 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlphaType, ColorType, Skia, useImage, type SkImage } from '@shopify/react-native-skia';
 
-const DAY_SMALL = require('../../assets/globe/earth-day-small.jpg');
-const DAY_BIG = require('../../assets/globe/earth-day.jpg');
-const NIGHT = require('../../assets/globe/earth-night.jpg');
 const ID_MAP = require('../../assets/globe/country-id.png');
 const ID_W = 4096;
 const ID_H = 2048;
 
 export interface GlobeTextures {
-  /** 1024 first, swapped for the 4096 map once that has decoded */
-  day: SkImage | null;
-  night: SkImage | null;
   idImage: SkImage | null;
   /** R channel of the ID map, for CPU picking */
   ids: Uint8Array | null;
@@ -20,21 +14,8 @@ export interface GlobeTextures {
 }
 
 export function useGlobeTextures(): GlobeTextures {
-  const daySmall = useImage(DAY_SMALL);
-  const night = useImage(NIGHT);
-  const idSource = useImage(ID_MAP);
-  const idImage = idSource;
-  // the big map decodes after the first frame so it never delays first paint
-  const [loadBig, setLoadBig] = useState(false);
-  const dayBigImage = useImage(loadBig ? DAY_BIG : null);
+  const idImage = useImage(ID_MAP);
   const [ids, setIds] = useState<Uint8Array | null>(null);
-
-  useEffect(() => {
-    if (daySmall && night && idImage) {
-      const h = setTimeout(() => setLoadBig(true), 400);
-      return () => clearTimeout(h);
-    }
-  }, [daySmall, night, idImage]);
 
   useEffect(() => {
     if (!idImage) return;
@@ -61,8 +42,7 @@ export function useGlobeTextures(): GlobeTextures {
     );
   }, [ids]);
 
-  const day = dayBigImage ?? daySmall;
-  return { day, night, idImage: idTexture, ids, ready: Boolean(day && night && idTexture && ids) };
+  return { idImage: idTexture, ids, ready: Boolean(idTexture && ids) };
 }
 
 /** 256x1 premultiplied RGBA lookup image from statusLut bytes. */

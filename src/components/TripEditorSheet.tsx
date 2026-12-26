@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { Check, ImagePlus, Search, Star, Trash2, X } from 'lucide-react-native';
 import Sheet from './ui/Sheet';
@@ -261,8 +262,8 @@ export default function TripEditorSheet({ visible, onClose, currentLang, country
                   >
                     <Star
                       size={30}
-                      color={colors.gold.base}
-                      fill={rating !== null && n <= rating ? colors.gold.base : 'transparent'}
+                      color={colors.accent.base}
+                      fill={rating !== null && n <= rating ? colors.accent.base : 'transparent'}
                       strokeWidth={1.8}
                     />
                   </TouchableOpacity>
@@ -288,7 +289,7 @@ export default function TripEditorSheet({ visible, onClose, currentLang, country
                 ))}
                 {photos.length < MAX_PHOTOS_PER_TRIP && (
                   <TouchableOpacity onPress={handleAddPhotos} style={styles.photoAdd} accessibilityRole="button" accessibilityLabel={jt('addPhotos', currentLang)}>
-                    <ImagePlus size={22} color={colors.gold.base} />
+                    <ImagePlus size={22} color={colors.accent.base} />
                     <Text style={styles.photoAddText}>{jt('addPhotos', currentLang)}</Text>
                   </TouchableOpacity>
                 )}
@@ -341,7 +342,7 @@ const useStyles = makeStyles((colors) =>
     },
     headerText: { flex: 1 },
     title: {
-      fontSize: 30,
+      fontSize: 25,
       color: colors.text.primary,
       fontFamily: fonts.display,
     },
@@ -361,9 +362,8 @@ const useStyles = makeStyles((colors) =>
     },
     section: { marginBottom: 18 },
     label: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: '800',
-      letterSpacing: 1,
       color: colors.text.secondary,
       marginBottom: 8,
     },
@@ -434,12 +434,12 @@ const useStyles = makeStyles((colors) =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: 4,
-      backgroundColor: colors.gold.tint,
+      backgroundColor: colors.accent.tint,
       borderWidth: 1,
-      borderColor: colors.gold.border,
+      borderColor: colors.accent.border,
       borderStyle: 'dashed',
     },
-    photoAddText: { fontSize: 10, fontWeight: '800', color: colors.gold.base, textAlign: 'center' },
+    photoAddText: { fontSize: 10, fontWeight: '800', color: colors.accent.base, textAlign: 'center' },
     photoHint: { fontSize: 11, color: colors.text.muted, marginTop: 6 },
     notesInput: { minHeight: 90, textAlignVertical: 'top' },
     starRow: { flexDirection: 'row', gap: 10 },

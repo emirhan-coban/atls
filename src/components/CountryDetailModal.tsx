@@ -11,14 +11,8 @@ import { jt } from '../localization/journey';
 import { fonts } from '../theme/typography';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Modal,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
+import { View, StyleSheet, Modal, TouchableOpacity, ScrollView } from 'react-native';
+import { Text } from './ui/Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import {
@@ -112,7 +106,7 @@ export default function CountryDetailModal({
     if (cont.includes('america')) return theme.colors.continents.americas.gradient;
     if (cont.includes('africa')) return theme.colors.continents.africa.gradient;
     if (cont.includes('oceania')) return theme.colors.continents.oceania.gradient;
-    return [colors.gold.deep, colors.gold.base];
+    return [colors.accent.deep, colors.accent.base];
   };
 
   // Soft continent glow: a translucent wash of the continent colour fading into the sheet
@@ -217,7 +211,7 @@ export default function CountryDetailModal({
               <View style={styles.metaCard}>
                 <View style={styles.metaRow}>
                   <View style={styles.metaItem}>
-                    <Calendar size={14} color={colors.gold.base} />
+                    <Calendar size={14} color={colors.accent.base} />
                     <Text style={styles.metaLabel}>
                       {tCountryDetailModal('visited_year', currentLang)}
                     </Text>
@@ -242,7 +236,7 @@ export default function CountryDetailModal({
 
                 {userCountry?.notes ? (
                   <View style={styles.notesBox}>
-                    <BookOpen size={13} color={colors.gold.base} />
+                    <BookOpen size={13} color={colors.accent.base} />
                     <Text style={styles.notesText}>{userCountry.notes}</Text>
                   </View>
                 ) : null}
@@ -309,7 +303,7 @@ export default function CountryDetailModal({
             {/* Cultural Fun Fact & Trivia */}
             <View style={styles.triviaCard}>
               <View style={styles.triviaHeader}>
-                <Sparkles size={14} color={colors.gold.base} />
+                <Sparkles size={14} color={colors.accent.base} />
                 <Text style={styles.triviaHeaderTitle}>
                   {tCountryDetailModal('cultural_trivia', currentLang)}
                 </Text>
@@ -326,7 +320,7 @@ export default function CountryDetailModal({
                   activeOpacity={0.85}
                 >
                   <LinearGradient
-                    colors={[colors.gold.base, colors.gold.light]}
+                    colors={[colors.accent.base, colors.accent.light]}
                     style={styles.gradientBtn}
                   >
                     <Plane size={18} color={colors.canvas.base} strokeWidth={2.5} />
@@ -365,8 +359,8 @@ export default function CountryDetailModal({
                     style={styles.secondaryBtn}
                     activeOpacity={0.8}
                   >
-                    <Share2 size={16} color={colors.gold.base} />
-                    <Text style={[styles.secondaryBtnText, { color: colors.gold.base }]}>
+                    <Share2 size={16} color={colors.accent.base} />
+                    <Text style={[styles.secondaryBtnText, { color: colors.accent.base }]}>
                       {tCountryDetailModal('share_card', currentLang)}
                     </Text>
                   </TouchableOpacity>
@@ -451,7 +445,6 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.primary,
     fontSize: 11,
     fontWeight: '800',
-    textTransform: 'uppercase',
   },
   statusPill: {
     backgroundColor: colors.panel.base,
@@ -462,8 +455,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     borderColor: colors.glass.fillActive,
   },
   wishlistPill: {
-    backgroundColor: colors.gold.glow,
-    borderColor: colors.gold.base,
+    backgroundColor: colors.accent.glow,
+    borderColor: colors.accent.base,
   },
   statusPillText: {
     color: colors.text.primary,
@@ -482,7 +475,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'center',
   },
   countryTitle: {
-    fontSize: 32,
+    fontSize: 26,
     color: colors.text.primary,
     textAlign: 'center',
     letterSpacing: -0.5,
@@ -516,7 +509,6 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     fontSize: 10,
     color: colors.text.secondary,
     fontWeight: '700',
-    textTransform: 'uppercase',
   },
   metaValue: {
     fontSize: 15,
@@ -554,9 +546,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     justifyContent: 'space-between',
   },
   tripsTitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
-    letterSpacing: 1,
     color: colors.text.secondary,
   },
   tripRow: {
@@ -582,11 +573,11 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.secondary,
   },
   triviaCard: {
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
     marginBottom: 24,
   },
   triviaHeader: {
@@ -596,10 +587,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 6,
   },
   triviaHeaderTitle: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '900',
-    color: colors.gold.light,
-    letterSpacing: 0.8,
+    color: colors.accent.light,
   },
   triviaBody: {
     fontSize: 13,
@@ -647,7 +637,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     fontWeight: '700',
   },
   shareBtnHighlight: {
-    borderColor: colors.gold.glow,
-    backgroundColor: colors.gold.tint,
+    borderColor: colors.accent.glow,
+    backgroundColor: colors.accent.tint,
   },
 }));

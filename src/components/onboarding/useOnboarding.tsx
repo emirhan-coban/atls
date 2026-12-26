@@ -1,6 +1,7 @@
 import { useTheme } from '../../theme/ThemeContext';
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { View, Text, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { View, TouchableOpacity, Alert, type TextInput } from 'react-native';
+import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import { Languages, ChevronLeft } from 'lucide-react-native';
 import { availableCatalog, CatalogCountry } from '../../data/travelData';
@@ -59,7 +60,7 @@ export function useOnboarding({ onComplete, t, currentLang = 'tr', onToggleLang 
     if (hasUppercase) score++;
     if (hasNumber) score++;
     if (score <= 1) return { score: 1, label: t?.strengthWeak || 'Zayıf', color: colors.danger };
-    if (score === 2) return { score: 2, label: t?.strengthMedium || 'Orta', color: colors.gold.base };
+    if (score === 2) return { score: 2, label: t?.strengthMedium || 'Orta', color: colors.accent.base };
     return { score: 3, label: t?.strengthStrong || 'Güçlü', color: colors.status.lived.color };
   };
   const strength = getPasswordStrength();
@@ -386,7 +387,7 @@ export function useOnboarding({ onComplete, t, currentLang = 'tr', onToggleLang 
           style={styles.langPill}
           activeOpacity={0.7}
         >
-          <Languages size={12} color={colors.gold.base} />
+          <Languages size={12} color={colors.accent.base} />
           <Text style={styles.langPillText}>{currentLang.toUpperCase()}</Text>
         </TouchableOpacity>
       </View>

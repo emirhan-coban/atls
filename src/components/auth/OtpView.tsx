@@ -1,7 +1,7 @@
-import { View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, ActivityIndicator } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Mail, ArrowRight, KeyRound, RefreshCw, Edit3 } from 'lucide-react-native';
-import GlowSphere from '../GlowSphere';
 import Heading from '../ui/Heading';
 import { tAuthScreen } from '../../localization/screens/AuthScreen';
 import type { AuthCtx } from './useAuthScreen';
@@ -10,18 +10,6 @@ export function OtpView({ ctx }: { ctx: AuthCtx }) {
   const { canResendOtp, colors, currentLang, email, focusedField, handleOtpChange, handleOtpKeyPress, handleResendOtp, handleVerifyOtp, isLoading, otpDigits, otpInputsRef, otpTimer, setFocusedField, setIsOtpStep, styles, t } = ctx;
   return (
       <View style={styles.outerWrapper}>
-        <GlowSphere
-          size={300}
-          colors={[colors.gold.base, 'transparent']}
-          opacity={0.16}
-          style={{ position: 'absolute', top: -70, right: -80, pointerEvents: 'none' }}
-        />
-        <GlowSphere
-          size={260}
-          colors={[colors.status.visited.color, 'transparent']}
-          opacity={0.14}
-          style={{ position: 'absolute', bottom: 100, left: -80, pointerEvents: 'none' }}
-        />
         <SafeAreaView style={styles.container}>
           <View style={styles.topBar}>
             <View style={styles.logoRow}>
@@ -37,7 +25,7 @@ export function OtpView({ ctx }: { ctx: AuthCtx }) {
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
               <View style={styles.headerTextCol}>
                 <View style={styles.otpIconBadge}>
-                  <KeyRound size={28} color={colors.gold.base} strokeWidth={2} />
+                  <KeyRound size={28} color={colors.accent.base} strokeWidth={2} />
                 </View>
 
                 <Heading style={styles.mainTitle}>
@@ -50,7 +38,7 @@ export function OtpView({ ctx }: { ctx: AuthCtx }) {
 
                 {/* Target Email Capsule with Edit Button */}
                 <View style={styles.emailBadge}>
-                  <Mail size={14} color={colors.gold.base} />
+                  <Mail size={14} color={colors.accent.base} />
                   <Text style={styles.emailBadgeText} numberOfLines={1}>{email}</Text>
                   <TouchableOpacity accessibilityRole="button" accessibilityLabel={tAuthScreen('edit_email', currentLang)}
                     onPress={() => setIsOtpStep(false)}
@@ -121,7 +109,7 @@ export function OtpView({ ctx }: { ctx: AuthCtx }) {
                     activeOpacity={0.7}
                     disabled={isLoading}
                   >
-                    <RefreshCw size={14} color={colors.gold.base} />
+                    <RefreshCw size={14} color={colors.accent.base} />
                     <Text style={styles.resendBtnText}>
                       {t?.otpResend || (tAuthScreen('resend_code', currentLang))}
                     </Text>

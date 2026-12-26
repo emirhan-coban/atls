@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './Text';
 import * as Haptics from 'expo-haptics';
 import { CalendarDays, ChevronDown, ChevronUp } from 'lucide-react-native';
 import CalendarPicker from './CalendarPicker';
@@ -45,7 +46,7 @@ export default function DateField({ value, onChange, lang, min, minYear, maxYear
         accessibilityLabel={formatLongDate(value, lang)}
         accessibilityState={{ expanded: open }}
       >
-        <CalendarDays size={18} color={colors.gold.base} />
+        <CalendarDays size={18} color={colors.accent.base} />
         <Text style={styles.value}>{formatLongDate(value, lang)}</Text>
         <Chevron size={18} color={colors.text.muted} />
       </TouchableOpacity>
@@ -72,7 +73,7 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     wrap: { gap: spacing.sm },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 50, paddingHorizontal: spacing.lg, borderRadius: 16, backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline },
-    rowOpen: { borderColor: colors.gold.border },
+    rowOpen: { borderColor: colors.accent.border },
     value: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.text.primary },
     panel: { padding: spacing.md, borderRadius: 18, backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.glass.hairline },
   })

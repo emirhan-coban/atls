@@ -1,8 +1,8 @@
 import { createT } from '../i18n';
 
-/** Texts of AppHeader (moved out of inline `lang === 'tr'` checks). */
+/** Texts of AppHeader. */
 const strings = {
-  tr: { tr: "EN", en: "TR" },
+  profile_and_account: { tr: "Profil ve hesap", en: "Profile and account" },
 };
 
 export const tAppHeader = createT(strings);

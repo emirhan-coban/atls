@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../ui/Text';
 import Svg, { Path } from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
 import { Check } from 'lucide-react-native';
@@ -31,7 +32,7 @@ export function ModeSegment({ mode, onChange, done, lang }: { mode: GameMode; on
             }}
             style={[styles.chip, on && styles.chipOn]}
           >
-            {done[m] ? <Check size={14} color={on ? colors.gold.onGold : colors.status.visited.bright} /> : null}
+            {done[m] ? <Check size={14} color={on ? colors.accent.onAccent : colors.status.visited.bright} /> : null}
             <Text style={[styles.chipText, on && styles.chipTextOn]}>{gt(`mode_${m}` as 'mode_clues', lang)}</Text>
           </TouchableOpacity>
         );
@@ -63,7 +64,7 @@ export function ShapeStage({ id, lang }: { id: string; lang: Lang }) {
       <Text style={styles.stageTag}>{gt('shape_tag', lang)}</Text>
       {shape ? (
         <Svg viewBox={shape.viewBox} width="78%" height="82%" accessibilityRole="image" accessibilityLabel={gt('shape_a11y', lang)}>
-          <Path d={shape.d} fill={colors.gold.base} fillOpacity={0.92} stroke={colors.gold.light} strokeWidth={0.12} strokeLinejoin="round" />
+          <Path d={shape.d} fill={colors.map.visited} stroke={colors.map.visited} strokeWidth={0.12} strokeLinejoin="round" />
         </Svg>
       ) : null}
     </View>
@@ -90,18 +91,18 @@ const useStyles = makeStyles((colors) =>
       flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 22,
       backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline,
     },
-    chipOn: { backgroundColor: colors.gold.base, borderColor: colors.gold.base },
+    chipOn: { backgroundColor: colors.accent.base, borderColor: colors.accent.base },
     chipText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary },
-    chipTextOn: { color: colors.gold.onGold, fontWeight: '700' },
+    chipTextOn: { color: colors.accent.onAccent, fontWeight: '700' },
     stage: {
-      height: 230, borderRadius: 28, alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-      backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline,
+      height: 230, borderRadius: 22, alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
+      backgroundColor: colors.map.ocean,
     },
-    stageTag: { position: 'absolute', left: 16, top: 14, fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: colors.text.muted },
+    stageTag: { position: 'absolute', left: 16, top: 14, fontSize: 13, color: colors.text.secondary },
     flag: { fontSize: 140, lineHeight: 168, marginTop: 14 },
     pips: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 6 },
     pip: { width: 26, height: 8, borderRadius: 4, backgroundColor: colors.glass.fillActive },
-    pipUsed: { backgroundColor: colors.status.want.color },
+    pipUsed: { backgroundColor: colors.accent.base },
     pipsLeft: { marginLeft: 'auto', fontSize: 12, color: colors.text.muted },
   })
 );

@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, TextInput, ScrollView, Platform, Alert, KeyboardAvoidingView } from 'react-native';
+import { View, TouchableOpacity, ScrollView, Platform, Alert, KeyboardAvoidingView } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { ArrowRight, CheckCircle2, Circle, Search, MapPin } from 'lucide-react-native';

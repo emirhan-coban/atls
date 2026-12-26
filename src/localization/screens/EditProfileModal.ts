@@ -4,7 +4,7 @@ import { createT } from '../i18n';
 const strings = {
   global_citizen: { tr: "Dünya Gezgini", en: "Global Citizen" },
   close: { tr: "Kapat", en: "Close" },
-  full_name: { tr: "AD SOYAD", en: "FULL NAME" },
+  full_name: { tr: "Ad soyad", en: "Full name" },
   your_name: { tr: "Adın Soyadın", en: "Your Name" },
   remove_country: { tr: "Ülkeyi kaldır", en: "Remove country" },
   clear_search: { tr: "Aramayı temizle", en: "Clear search" },

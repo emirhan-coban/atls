@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { Check, Search, Trash2, X } from 'lucide-react-native';
 import Sheet from './ui/Sheet';
@@ -246,11 +247,11 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
     headerText: { flex: 1 },
-    title: { fontSize: 30, color: colors.text.primary, fontFamily: fonts.display },
+    title: { fontSize: 25, color: colors.text.primary, fontFamily: fonts.display },
     subtitle: { fontSize: 13, fontWeight: '600', color: colors.text.secondary, marginTop: 2 },
     closeBtn: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glass.fillStrong },
     section: { marginBottom: 18 },
-    label: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary, marginBottom: 8 },
+    label: { fontSize: 12, fontWeight: '800', color: colors.text.secondary, marginBottom: 8 },
     searchBox: {
       flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 46, borderRadius: 16,
       backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline, marginBottom: 8,

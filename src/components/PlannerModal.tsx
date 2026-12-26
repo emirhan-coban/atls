@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { BookCheck, Check, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react-native';
@@ -200,7 +201,7 @@ export default function PlannerModal({ visible, onClose, currentLang }: PlannerM
 
         {phase !== 'past' && (
           <View style={styles.card}>
-            <Text style={styles.cardLabel}>{lt('reminders', currentLang).toUpperCase()}</Text>
+            <Text style={styles.cardLabel}>{lt('reminders', currentLang)}</Text>
             {remindersAllowed === false ? (
               <>
                 <Text style={styles.cardHint}>{lt('remindersOff', currentLang)}</Text>
@@ -234,7 +235,7 @@ export default function PlannerModal({ visible, onClose, currentLang }: PlannerM
               accessibilityRole="checkbox"
               accessibilityState={{ checked: item.done }}
             >
-              <View style={[styles.box, item.done && styles.boxDone]}>{item.done && <Check size={13} color={colors.gold.onGold} strokeWidth={3} />}</View>
+              <View style={[styles.box, item.done && styles.boxDone]}>{item.done && <Check size={13} color={colors.accent.onAccent} strokeWidth={3} />}</View>
               <Text style={[styles.itemText, item.done && styles.itemDone]}>{item.text}</Text>
             </TouchableOpacity>
           ))}
@@ -249,7 +250,7 @@ export default function PlannerModal({ visible, onClose, currentLang }: PlannerM
               returnKeyType="done"
             />
             <TouchableOpacity onPress={addChecklistItem} style={styles.addIcon} accessibilityRole="button" accessibilityLabel={lt('addItem', currentLang)}>
-              <Plus size={18} color={colors.gold.base} />
+              <Plus size={18} color={colors.accent.base} />
             </TouchableOpacity>
           </View>
           <Text style={styles.subLabel}>{lt('addTemplate', currentLang)}</Text>
@@ -290,7 +291,7 @@ export default function PlannerModal({ visible, onClose, currentLang }: PlannerM
               style={[styles.addInput, { flex: 1 }]}
             />
             <TouchableOpacity onPress={addBudgetItem} style={styles.addIcon} accessibilityRole="button" accessibilityLabel={lt('addBudget', currentLang)}>
-              <Plus size={18} color={colors.gold.base} />
+              <Plus size={18} color={colors.accent.base} />
             </TouchableOpacity>
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -375,7 +376,7 @@ const useStyles = makeStyles((colors) =>
     screen: { flex: 1, backgroundColor: colors.canvas.base },
     header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: layout.screen, paddingTop: 22, paddingBottom: 12 },
     backBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glass.fillStrong },
-    title: { flex: 1, fontSize: 32, color: colors.text.primary, fontFamily: fonts.display },
+    title: { flex: 1, fontSize: 26, color: colors.text.primary, fontFamily: fonts.display },
     closeBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glass.fillStrong },
     content: { paddingHorizontal: layout.screen, paddingBottom: 40, gap: layout.section },
     addBtn: { alignSelf: 'flex-start' },
@@ -390,22 +391,22 @@ const useStyles = makeStyles((colors) =>
     planDates: { fontSize: 12, fontWeight: '600', color: colors.text.secondary },
     planMeta: { fontSize: 11, fontWeight: '700', color: colors.text.muted },
     planRight: { alignItems: 'flex-end', gap: 6 },
-    countdown: { fontSize: 13, fontWeight: '800', color: colors.gold.base },
+    countdown: { fontSize: 13, fontWeight: '800', color: colors.accent.base },
     detailHero: { alignItems: 'center', gap: 4, paddingVertical: 8 },
     heroFlag: { fontSize: 56 },
-    heroName: { fontSize: 38, color: colors.text.primary, fontFamily: fonts.display },
+    heroName: { fontSize: 31, color: colors.text.primary, fontFamily: fonts.display },
     heroDates: { fontSize: 14, fontWeight: '600', color: colors.text.secondary },
-    heroCountdown: { fontSize: 18, fontWeight: '800', color: colors.gold.base, marginTop: 4 },
+    heroCountdown: { fontSize: 18, fontWeight: '800', color: colors.accent.base, marginTop: 4 },
     heroCities: { fontSize: 13, fontWeight: '600', color: colors.text.soft },
     card: { padding: 16, borderRadius: 22, backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.glass.hairline, gap: 10 },
-    cardLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary },
+    cardLabel: { fontSize: 12, fontWeight: '800', color: colors.text.secondary },
     cardHint: { fontSize: 13, color: colors.text.secondary },
-    subLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: colors.text.muted, marginTop: 4 },
+    subLabel: { fontSize: 12, fontWeight: '800', color: colors.text.muted, marginTop: 4 },
     track: { height: 6, borderRadius: 3, backgroundColor: colors.glass.fillStrong, overflow: 'hidden' },
-    trackFill: { height: '100%', borderRadius: 3, backgroundColor: colors.gold.base },
+    trackFill: { height: '100%', borderRadius: 3, backgroundColor: colors.accent.base },
     itemRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
     box: { width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, borderColor: colors.glass.borderStrong, alignItems: 'center', justifyContent: 'center' },
-    boxDone: { backgroundColor: colors.gold.base, borderColor: colors.gold.base },
+    boxDone: { backgroundColor: colors.accent.base, borderColor: colors.accent.base },
     itemText: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text.primary },
     itemDone: { color: colors.text.muted, textDecorationLine: 'line-through' },
     addRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -413,14 +414,14 @@ const useStyles = makeStyles((colors) =>
       height: 42, borderRadius: 14, paddingHorizontal: 12, fontSize: 14, color: colors.text.primary, flex: 1,
       backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline,
     },
-    addIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border },
+    addIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accent.tint, borderWidth: 1, borderColor: colors.accent.border },
     chips: { gap: 8 },
     budgetRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
     budgetLabel: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text.primary },
     budgetAmount: { fontSize: 14, fontWeight: '800', color: colors.text.primary },
     totalRow: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.glass.hairline },
     totalLabel: { fontSize: 14, fontWeight: '800', color: colors.text.secondary },
-    totalValue: { fontSize: 18, fontWeight: '800', color: colors.gold.base },
+    totalValue: { fontSize: 18, fontWeight: '800', color: colors.accent.base },
     note: { fontSize: 11, color: colors.text.muted },
     noteText: { fontSize: 14, color: colors.text.soft, lineHeight: 20 },
   })

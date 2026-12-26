@@ -1,18 +1,7 @@
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { useRef, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Modal,
-  TouchableOpacity,
-  ScrollView,
-  Dimensions,
-  Platform,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, StyleSheet, Modal, TouchableOpacity, ScrollView, Dimensions, Platform, Alert, ActivityIndicator } from 'react-native';
+import { Text } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
@@ -25,8 +14,6 @@ import {
   Image as ImageIcon,
 } from 'lucide-react-native';
 import Svg, { G, Path } from 'react-native-svg';
-import GlowSphere from './GlowSphere';
-import OrbitalRings from './OrbitalRings';
 import { worldViewBox, worldMapFeatures } from '../data/worldMapPaths';
 import { getDynamicLocation } from '../utils/locationHelper';
 import { Country, Profile } from '../stores/types';
@@ -81,10 +68,7 @@ export default function PassportShareModal({
 
   const getFill = (id: string) => {
     const s = statusMap[id];
-    if (s === 'lived') return colors.status.lived.color; // Emerald
-    if (s === 'visited') return colors.status.visited.color; // Electric Sapphire
-    if (s === 'want') return colors.gold.base; // Solar Orange
-    return colors.canvas.elevated; // Base Obsidian Landmass
+    return colors.map[s === 'lived' || s === 'visited' || s === 'want' ? s : 'land'];
   };
 
   // High-res 4:3 Photo Capture & Native Image Share
@@ -196,24 +180,12 @@ export default function PassportShareModal({
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.cardScrollContainer}
           >
-            {/* 4:3 / 9:16 COSMIC LUXURY PASSPORT PHOTO CARD */}
+            {/* 4:3 / 9:16 PASSPORT PHOTO CARD */}
             <View
               ref={cardRef}
               collapsable={false}
               style={[styles.photoCard, shareFormat === 'story' && styles.photoCardStory]}
             >
-              {/* Background Celestial Glowing Sphere & Orbital Lines */}
-              <GlowSphere
-                size={220}
-                colors={[colors.gold.base, colors.status.visited.color]}
-                opacity={0.3}
-                style={{ position: 'absolute', top: -30, right: -30 }}
-              />
-              <OrbitalRings
-                size={180}
-                style={{ position: 'absolute', top: -15, right: -15, opacity: 0.25 }}
-              />
-
               {/* Card Header: Brand & Security Pill */}
               <View style={styles.cardHeader}>
                 <View style={styles.brandRow}>
@@ -222,7 +194,7 @@ export default function PassportShareModal({
                 </View>
 
                 <View style={styles.passportBadge}>
-                  <ShieldCheck size={11} color={colors.gold.base} />
+                  <ShieldCheck size={11} color={colors.accent.base} />
                   <Text style={styles.passportBadgeText}>
                     {tPassportShareModal('biometric_passport', currentLang)}
                   </Text>
@@ -232,12 +204,9 @@ export default function PassportShareModal({
               {/* Profile Bar */}
               <View style={styles.profileSection}>
                 <View style={styles.avatarBox}>
-                  <LinearGradient
-                    colors={[colors.status.visited.color, '#1E40AF']}
-                    style={styles.avatarGradient}
-                  >
+                  <View style={[styles.avatarGradient, { backgroundColor: colors.accent.base }]}>
                     <Text style={styles.avatarText}>{profile?.avatarInitials || 'TR'}</Text>
-                  </LinearGradient>
+                  </View>
                 </View>
 
                 <View style={styles.profileTextCol}>
@@ -247,7 +216,7 @@ export default function PassportShareModal({
                     {locationInfo.flag ? (
                       <Text style={styles.locationFlag}>{locationInfo.flag}</Text>
                     ) : (
-                      <MapPin size={10} color={colors.gold.base} />
+                      <MapPin size={10} color={colors.accent.base} />
                     )}
                     <Text style={styles.locationText}>
                       {locationInfo.text}
@@ -259,7 +228,7 @@ export default function PassportShareModal({
               {/* Mini World Map */}
               <View style={styles.mapBox}>
                 <Svg viewBox={worldViewBox} style={styles.mapSvg}>
-                  <G stroke="#232F48" strokeWidth={0.5}>
+                  <G stroke={colors.map.border} strokeWidth={0.5}>
                     {worldMapFeatures.map((f, i) => (
                       <Path
                         key={`${f.id}-${i}`}
@@ -299,7 +268,7 @@ export default function PassportShareModal({
                 <View style={styles.statDivider} />
 
                 <View style={styles.statItem}>
-                  <Text style={[styles.statNum, { color: colors.gold.light }]}>
+                  <Text style={[styles.statNum, { color: colors.accent.light }]}>
                     {wantCount < 10 ? `0${wantCount}` : wantCount}
                   </Text>
                   <Text style={styles.statLabel}>{t?.wishlist || 'Hedef'}</Text>
@@ -313,7 +282,7 @@ export default function PassportShareModal({
                     {tPassportShareModal('partly_local_mostly_curious', currentLang)}
                   </Text>
                   <Text style={styles.passportIdText}>
-                    {`PASAPORT NO: ${profile?.passportNo || 'AT-849201-X'}`}
+                    {`Pasaport no: ${profile?.passportNo || 'AT-849201-X'}`}
                   </Text>
                 </View>
                 <View style={styles.qrContainer}>
@@ -417,8 +386,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 14,
   },
   sheetTitle: {
-    fontSize: 34,
-    lineHeight: 38,
+    fontSize: 28,
+    lineHeight: 34,
     fontFamily: fonts.display,
     color: colors.text.primary,
   },
@@ -441,7 +410,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     paddingVertical: 6,
   },
 
-  // 4:3 Aspect Ratio Cosmic Card
+  // 4:3 Aspect Ratio card
   photoCard: {
     width: CARD_WIDTH,
     aspectRatio: 3 / 4,
@@ -481,7 +450,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     borderRadius: 11,
   },
   formatToggleBtnActive: {
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
   },
   formatToggleText: {
     fontSize: 12,
@@ -502,23 +471,23 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'baseline',
   },
   brandText: {
-    fontSize: 30,
+    fontSize: 25,
     fontFamily: fonts.display,
     color: colors.text.primary,
     letterSpacing: -0.5,
   },
   brandDot: {
-    fontSize: 30,
+    fontSize: 25,
     fontFamily: fonts.display,
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   passportBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     borderWidth: 1,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
@@ -526,7 +495,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   passportBadgeText: {
     fontSize: 8,
     fontWeight: '800',
-    color: colors.gold.base,
+    color: colors.accent.base,
     letterSpacing: 0.5,
   },
   profileSection: {
@@ -577,7 +546,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   },
   locationText: {
     fontSize: 9.5,
-    color: colors.gold.base,
+    color: colors.accent.base,
     fontWeight: '700',
   },
   mapBox: {
@@ -613,7 +582,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   mapPillText: {
     fontSize: 8,
     fontWeight: '800',
-    color: colors.gold.light,
+    color: colors.accent.light,
     letterSpacing: 0.4,
   },
   statsGrid: {
@@ -677,14 +646,14 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginTop: 14,
   },
   primaryActionBtn: {
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     borderRadius: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 16,
-    shadowColor: colors.gold.base,
+    shadowColor: colors.accent.base,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35,
     shadowRadius: 12,

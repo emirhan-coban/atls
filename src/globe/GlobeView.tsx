@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, View } from 'react-native';
-import { Canvas, FilterMode, ImageShader, RadialGradient, Rect, Shader, vec } from '@shopify/react-native-skia';
+import { Canvas, Circle, FilterMode, Group, ImageShader, Path, Rect, Shader } from '@shopify/react-native-skia';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   type SharedValue,
@@ -14,19 +14,20 @@ import Animated, {
   useFrameCallback,
   useSharedValue,
   withDecay,
+  withDelay,
+  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import type { Country } from '../stores/types';
-import { darkColors } from '../theme/colors';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 import { fonts } from '../theme/typography';
 import { globeEffect } from './globeShader';
-import { Starfield } from './Starfield';
 import { makeLutImage, useGlobeTextures } from './useGlobeTextures';
 import { buildStatusLut, hexToRgb } from './statusLut';
 import { idOfIso, isoOfId, labelOfIso } from './countryIndex';
 import { classifyOcean, oceanName } from './oceanName';
-import { PITCH_LIMIT, clamp, pixelIndex, screenToLocalDir, shortestDelta, solveFlyTo, toLocalUniform, dirToLonLat } from './globeMath';
+import { PITCH_LIMIT, clamp, lonLatToScreen, pixelIndex, screenToLocalDir, shortestDelta, solveFlyTo, toLocalUniform, dirToLonLat } from './globeMath';
 
 import { tGlobeView } from '../localization/screens/GlobeView';
 const AUTO_SPIN = 0.028; // rad/s
@@ -34,7 +35,12 @@ const DRAG = 0.005; // rad/px
 const DECEL = 0.9963; // per ms, ≈ ×0.94 per 60 Hz frame
 const ID_W = 4096;
 const ID_H = 2048;
-const gold = hexToRgb(darkColors.gold.base).map((v) => v / 255);
+/** Radius factor while a new country is being celebrated. */
+const CELEBRATE_ZOOM = 1.75;
+const unit = (hex: string) => hexToRgb(hex).map((v) => v / 255);
+// the flag, planted at 0,0 and 38 units tall
+const POLE = 'M0 0L0 -37';
+const CLOTH = 'M1.3 -37H25L19 -29L25 -21H1.3Z';
 
 export interface GlobeHandle {
   flyTo: (iso: string, opts?: { lift?: number; duration?: number }) => void;
@@ -45,6 +51,8 @@ export interface GlobeHandle {
 interface Props {
   countries: Country[];
   selectedIso: string | null;
+  /** The newest marked country: the flag stands there. */
+  flagIso: string | null;
   lang: 'tr' | 'en';
   /** Draw frames and run the clock only while true (Home visible, app active). */
   running: boolean;
@@ -62,9 +70,11 @@ interface Props {
 }
 
 const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
-  { countries, selectedIso, lang, running, autoSpin, bottomInset, home, onPickCountry, onInteractionStart, onIntroDone, extraLift },
+  { countries, selectedIso, flagIso, lang, running, autoSpin, bottomInset, home, onPickCountry, onInteractionStart, onIntroDone, extraLift },
   ref
 ) {
+  const { colors, scheme } = useTheme();
+  const styles = useStyles();
   const tex = useGlobeTextures();
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [oceanLabel, setOceanLabel] = useState<{ key: number; text: string; x: number; y: number } | null>(null);
@@ -74,7 +84,9 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
   const lift = useSharedValue(0);
   const introScale = useSharedValue(0.001);
   const veil = useSharedValue(1);
-  const stars = useSharedValue(0);
+  const zoom = useSharedValue(1);
+  const flagPos = useSharedValue<{ lon: number; lat: number } | null>(null);
+  const flagScale = useSharedValue(0);
   const time = useSharedValue(0);
   const busy = useSharedValue(false);
   const dragging = useSharedValue(false);
@@ -88,8 +100,6 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
   const oceanActive = useSharedValue(0);
   const oceanTime = useSharedValue(0);
   const dims = useSharedValue({ w: 1, h: 1, inset: 0 });
-  const dayRes = useSharedValue([1024, 512]);
-  const nightRes = useSharedValue([2048, 1024]);
   const introDone = useRef(false);
   const noLift = useSharedValue(0);
   const extra = extraLift ?? noLift;
@@ -115,20 +125,37 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
   useEffect(() => {
     dims.value = { w: size.w, h: size.h, inset: bottomInset };
   }, [size, bottomInset, dims]);
+  // The flag moves to the newest country; a celebration takes over and plants it itself
+  const celebrating = useRef(false);
   useEffect(() => {
-    if (tex.day) dayRes.value = [tex.day.width(), tex.day.height()];
-    if (tex.night) nightRes.value = [tex.night.width(), tex.night.height()];
-  }, [tex.day, tex.night, dayRes, nightRes]);
+    const l = flagIso ? labelOfIso(flagIso) : null;
+    flagPos.value = l ? { lon: l.lon, lat: l.lat } : null;
+    if (!l) flagScale.value = 0;
+    else if (!celebrating.current) flagScale.value = withTiming(1, { duration: 400 });
+  }, [flagIso, flagPos, flagScale]);
 
   // status colours -> LUT image
   const lut = useMemo(() => {
     const bytes = buildStatusLut(countries, {
-      visited: hexToRgb(darkColors.status.visited.color),
-      lived: hexToRgb(darkColors.status.lived.color),
-      want: hexToRgb(darkColors.status.want.color),
+      visited: hexToRgb(colors.map.visited),
+      lived: hexToRgb(colors.map.lived),
+      want: hexToRgb(colors.map.want),
     });
     return makeLutImage(bytes);
-  }, [countries]);
+  }, [countries, colors]);
+  const palette = useMemo(
+    () => ({
+      seaColor: unit(colors.map.ocean),
+      seaEdgeColor: unit(colors.map.oceanEdge),
+      landColor: unit(colors.map.land),
+      borderColor: unit(colors.map.border),
+      outlineColor: unit(colors.map.ocean),
+      wantEdgeColor: unit(colors.map.wantEdge),
+      shadeColor: unit(scheme === 'light' ? colors.text.primary : colors.canvas.base),
+      selectColor: unit(colors.map.visited),
+    }),
+    [colors, scheme]
+  );
 
   // Opening cinematic, once textures are decoded and the canvas has a size
   useEffect(() => {
@@ -144,7 +171,6 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
       busy.value = false;
     });
     tilt.value = withTiming(tiltX, { duration: 2300, easing: Easing.out(Easing.cubic) });
-    stars.value = withTiming(1, { duration: 1600 });
     const h = setTimeout(() => onIntroDone?.(), 1700);
     return () => clearTimeout(h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -175,6 +201,8 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
       },
       glideHome: () => {
         busy.value = true;
+        zoom.value = withTiming(1, { duration: 900, easing: Easing.inOut(Easing.cubic) });
+        flagScale.value = withTiming(1, { duration: 600 });
         const cfg = { duration: 1000, easing: Easing.inOut(Easing.cubic) };
         tilt.value = withTiming(0, cfg);
         lift.value = withTiming(0, cfg, () => {
@@ -188,6 +216,13 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
           onDone?.();
           return;
         }
+        const marked = status !== 'want';
+        if (marked) {
+          celebrating.current = true;
+          flagScale.value = 0;
+          flagPos.value = { lon: l.lon, lat: l.lat };
+          zoom.value = withTiming(CELEBRATE_ZOOM, { duration: 1300, easing: Easing.inOut(Easing.cubic) });
+        }
         flyTo(l.lon, l.lat, 0, 1300, () => {
           if (status === 'want') {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -197,6 +232,8 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
           celebOrigin.value = [l.lon, l.lat];
           celebId.value = id;
           celebT.value = 0;
+          if (marked) flagScale.value = withDelay(250, withSpring(1.9, { damping: 11, stiffness: 170 }));
+          celebrating.current = false;
           busy.value = true;
           celebT.value = withTiming(1, { duration: status === 'want' ? 600 : 900, easing: Easing.out(Easing.quad) }, () => {
             celebId.value = 0;
@@ -206,14 +243,14 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
         });
       },
     }),
-    [flyTo, busy, tilt, lift, celebId, celebT, celebOrigin]
+    [flyTo, busy, tilt, lift, zoom, flagPos, flagScale, celebId, celebT, celebOrigin]
   );
 
   const view = useCallback(() => {
     const R0 = Math.min(size.w * 0.41, size.h * 0.31);
-    const R = R0 * Math.min(1, (size.h - bottomInset - 2 * extra.value) / (2 * R0 * 1.12));
+    const R = R0 * Math.min(1, (size.h - bottomInset - 2 * extra.value) / (2 * R0 * 1.12)) * zoom.value;
     return { spinY: spin.value, tiltX: tilt.value, cx: size.w / 2, cy: (size.h - bottomInset) / 2 - lift.value - extra.value, radius: R };
-  }, [size, bottomInset, spin, tilt, lift, extra]);
+  }, [size, bottomInset, spin, tilt, lift, extra, zoom]);
 
   const handleTap = useCallback(
     (x: number, y: number) => {
@@ -273,18 +310,14 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
     const { w, h, inset } = dims.value;
     const R0 = Math.min(w * 0.41, h * 0.31);
     // shrink with the clear space above the sheet so the globe never runs under the header
-    const R = R0 * Math.min(1, (h - inset - 2 * extra.value) / (2 * R0 * 1.12));
+    const R = R0 * Math.min(1, (h - inset - 2 * extra.value) / (2 * R0 * 1.12)) * zoom.value;
     return {
-      dayRes: dayRes.value,
-      nightRes: nightRes.value,
+      ...palette,
       idRes: [ID_W, ID_H],
       center: [w / 2, (h - inset) / 2 - lift.value - extra.value],
       radius: Math.max(R * introScale.value, 1),
       toLocal: toLocalUniform(spin.value, tilt.value),
-      sunDir: [0.32, 0.18, 0.95],
-      time: time.value,
       selectId: selId.value,
-      selectColor: gold,
       selectPulse: Math.sin(time.value * 3),
       celebrateId: celebId.value,
       celebrateT: celebT.value,
@@ -293,12 +326,22 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
       oceanActive: oceanActive.value,
       oceanTime: oceanTime.value,
     };
+  }, [palette]);
+
+  // Where the flag stands on screen; it shrinks away as its country turns over the edge
+  const flagTransform = useDerivedValue(() => {
+    const at = flagPos.value;
+    const { w, h, inset } = dims.value;
+    if (!at) return [{ translateX: 0 }, { translateY: 0 }, { scale: 0 }];
+    const R0 = Math.min(w * 0.41, h * 0.31);
+    const radius = R0 * Math.min(1, (h - inset - 2 * extra.value) / (2 * R0 * 1.12)) * zoom.value;
+    const s = lonLatToScreen(at.lon, at.lat, { spinY: spin.value, tiltX: tilt.value, cx: w / 2, cy: (h - inset) / 2 - lift.value - extra.value, radius: Math.max(radius * introScale.value, 1) });
+    const show = clamp(s.depth / 0.22, 0, 1) * introScale.value;
+    return [{ translateX: s.x }, { translateY: s.y }, { scale: flagScale.value * show }];
   });
 
-  const gradCenter = useDerivedValue(() => vec(dims.value.w / 2, (dims.value.h - dims.value.inset) / 2 - lift.value - extra.value));
-
   const onLayout = (e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const ready = tex.day && tex.night && tex.idImage && lut && globeEffect && size.w > 0;
+  const ready = tex.idImage && lut && globeEffect && size.w > 0;
 
   return (
     <View style={styles.fill} onLayout={onLayout}>
@@ -315,17 +358,16 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
           {ready ? (
             <Canvas style={styles.fill}>
               <Rect x={0} y={0} width={size.w} height={size.h}>
-                <RadialGradient c={gradCenter} r={Math.max(size.w, size.h) * 0.75} colors={[darkColors.canvas.elevated, darkColors.canvas.raised, darkColors.canvas.base]} positions={[0, 0.45, 1]} />
-              </Rect>
-              <Starfield width={size.w} height={size.h} opacity={stars} time={time} />
-              <Rect x={0} y={0} width={size.w} height={size.h}>
                 <Shader source={globeEffect!} uniforms={uniforms}>
-                  <ImageShader image={tex.day} fit="fill" rect={{ x: 0, y: 0, width: tex.day!.width(), height: tex.day!.height() }} sampling={{ filter: FilterMode.Linear }} />
-                  <ImageShader image={tex.night} fit="fill" rect={{ x: 0, y: 0, width: tex.night!.width(), height: tex.night!.height() }} sampling={{ filter: FilterMode.Linear }} />
                   <ImageShader image={tex.idImage} fit="fill" rect={{ x: 0, y: 0, width: ID_W, height: ID_H }} sampling={{ filter: FilterMode.Nearest }} />
                   <ImageShader image={lut} fit="fill" rect={{ x: 0, y: 0, width: 256, height: 1 }} sampling={{ filter: FilterMode.Nearest }} />
                 </Shader>
               </Rect>
+              <Group transform={flagTransform}>
+                <Circle cx={0} cy={0} r={2.6} color={colors.map.lived} opacity={0.35} />
+                <Path path={POLE} style="stroke" strokeWidth={2.4} strokeCap="round" color={colors.map.lived} />
+                <Path path={CLOTH} color={colors.flag} />
+              </Group>
             </Canvas>
           ) : null}
           {oceanLabel ? (
@@ -347,21 +389,22 @@ const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView(
 });
 
 function VeilLayer({ veil }: { veil: ReturnType<typeof useSharedValue<number>> }) {
+  const styles = useStyles();
   const style = useAnimatedStyle(() => ({ opacity: veil.value }));
   return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.veil, style]} />;
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: darkColors.canvas.base },
-  veil: { backgroundColor: darkColors.canvas.base },
+const useStyles = makeStyles((colors) => StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.canvas.base },
+  veil: { backgroundColor: colors.canvas.base },
   oceanLabel: {
     position: 'absolute',
     width: 160,
     textAlign: 'center',
-    color: 'rgba(200,225,255,0.7)',
-    fontFamily: fonts.displayItalic,
-    fontSize: 18,
+    color: colors.text.secondary,
+    fontFamily: fonts.bodyMedium,
+    fontSize: 15,
   },
-});
+}));
 
 export default GlobeView;

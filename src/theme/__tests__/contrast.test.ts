@@ -27,8 +27,8 @@ describe.each([
     }
   });
 
-  it('text on solid gold buttons reads', () => {
-    expect(contrast(c.gold.onGold, c.gold.base)).toBeGreaterThanOrEqual(AA);
+  it('text on solid accent buttons reads', () => {
+    expect(contrast(c.accent.onAccent, c.accent.base)).toBeGreaterThanOrEqual(AA);
   });
 
   it('error text reads on the canvas', () => {
@@ -37,12 +37,18 @@ describe.each([
   });
 });
 
-describe('gold as text', () => {
-  it('the dark theme gold reads on the canvas', () => {
-    expect(contrast(darkColors.gold.base, darkColors.canvas.base)).toBeGreaterThanOrEqual(AA);
+describe('accent as text', () => {
+  it.each([['dark', darkColors], ['light', lightColors]] as const)('%s: base and light read on every surface', (_n, c) => {
+    for (const surface of SURFACES) {
+      expect(contrast(c.accent.base, c.canvas[surface])).toBeGreaterThanOrEqual(AA);
+      expect(contrast(c.accent.light, c.canvas[surface])).toBeGreaterThanOrEqual(AA);
+    }
   });
-  it('the light theme uses gold.light as its text-safe tone (gold.base is for fills and icons)', () => {
-    expect(contrast(lightColors.gold.light, lightColors.canvas.base)).toBeGreaterThanOrEqual(AA);
-    expect(contrast(lightColors.gold.light, lightColors.canvas.surface)).toBeGreaterThanOrEqual(AA);
+});
+
+describe('globe', () => {
+  it.each([['dark', darkColors], ['light', lightColors]] as const)('%s: marked countries stand out from the land (3:1)', (_n, c) => {
+    expect(contrast(c.map.visited, c.map.land)).toBeGreaterThanOrEqual(3);
+    expect(contrast(c.map.lived, c.map.land)).toBeGreaterThanOrEqual(3);
   });
 });

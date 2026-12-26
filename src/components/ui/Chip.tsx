@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleProp, StyleSheet, Text, TouchableOpacity, ViewStyle } from 'react-native';
+import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
+import { Text } from './Text';
 import * as Haptics from 'expo-haptics';
 import { makeStyles } from '../../theme/ThemeContext';
 
@@ -11,7 +12,7 @@ interface ChipProps {
   accessibilityLabel?: string;
 }
 
-/** Selectable pill used for months, continents and filters. Selected = gold. */
+/** Selectable pill used for months, continents and filters. Selected = petrol. */
 function Chip({ label, selected = false, onPress, style, accessibilityLabel }: ChipProps) {
   const styles = useStyles();
   return (
@@ -43,8 +44,8 @@ const useStyles = makeStyles((colors) =>
       borderColor: colors.glass.hairline,
     },
     chipSelected: {
-      backgroundColor: colors.gold.base,
-      borderColor: colors.gold.base,
+      backgroundColor: colors.accent.base,
+      borderColor: colors.accent.base,
     },
     text: {
       fontSize: 12,
@@ -52,7 +53,7 @@ const useStyles = makeStyles((colors) =>
       color: colors.text.secondary,
     },
     textSelected: {
-      color: colors.gold.onGold,
+      color: colors.accent.onAccent,
       fontWeight: '800',
     },
   })

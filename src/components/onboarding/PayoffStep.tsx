@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, TouchableOpacity, ScrollView } from 'react-native';
+import { Text } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -18,7 +19,7 @@ export function PayoffStep({ ctx }: { ctx: OnboardingCtx }) {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.payoffScrollContent}>
           <Animated.View entering={FadeInDown.duration(600)} style={styles.payoffHeader}>
             <View style={styles.celebrationBadge}>
-              <Sparkles size={14} color={colors.gold.base} />
+              <Sparkles size={14} color={colors.accent.base} />
               <Text style={styles.celebrationBadgeText}>PASAPORTUN HAZIRLANIYOR</Text>
             </View>
 
@@ -53,12 +54,12 @@ export function PayoffStep({ ctx }: { ctx: OnboardingCtx }) {
           {/* Unlocked Badge Showcase */}
           <Animated.View entering={FadeInUp.delay(350).duration(600)} style={styles.badgeUnlockCard}>
             <View style={styles.badgeUnlockHeader}>
-              <Award size={16} color={colors.gold.deep} />
+              <Award size={16} color={colors.accent.deep} />
               <Text style={styles.badgeUnlockSub}>{t?.badgeUnlockedTitle || 'İLK ROZETİN AÇILDI'}</Text>
             </View>
 
             <View style={styles.badgeMedalIcon}>
-              <Award size={48} color={colors.gold.deep} strokeWidth={1.8} />
+              <Award size={48} color={colors.accent.deep} strokeWidth={1.8} />
             </View>
 
             <Text style={styles.badgeNameText}>{badgeName}</Text>

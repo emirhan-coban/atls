@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from './ui/Text';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import {
   FACTS_META,
@@ -31,7 +32,7 @@ export default function CountryProfileSection({ countryId, currentLang, isHomeCo
 
   const group = visaGroup(facts.visa.status);
   const visaColor =
-    group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.gold.base : group === 'required' ? colors.danger : colors.text.muted;
+    group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.accent.base : group === 'required' ? colors.danger : colors.text.muted;
   const stay = formatStay(facts.visa.stay, currentLang);
   const showEntry = !isHomeCountry && facts.visa.status !== 'unknown';
 
@@ -142,7 +143,7 @@ const useStyles = makeStyles((colors) =>
       borderWidth: 1,
       borderColor: colors.glass.hairline,
     },
-    label: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary },
+    label: { fontSize: 12, fontWeight: '800', color: colors.text.secondary },
     sub: { fontSize: 13, fontWeight: '600', color: colors.text.secondary },
     visaPill: {
       flexDirection: 'row',
@@ -167,14 +168,14 @@ const useStyles = makeStyles((colors) =>
       paddingVertical: 4,
     },
     monthRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    monthPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14, backgroundColor: colors.gold.base },
+    monthPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14, backgroundColor: colors.accent.base },
     monthPillText: { fontSize: 13, fontWeight: '800', color: colors.canvas.base },
     chart: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginTop: 4 },
     chartCol: { flex: 1, alignItems: 'center', gap: 4 },
     chartTemp: { fontSize: 10, fontWeight: '700', color: colors.text.secondary },
     chartTrack: { width: '100%', height: 44, justifyContent: 'flex-end', borderRadius: 6, backgroundColor: colors.glass.fillStrong },
     chartBar: { width: '100%', borderRadius: 6, backgroundColor: colors.text.muted, opacity: 0.55 },
-    chartBarBest: { backgroundColor: colors.gold.base, opacity: 1 },
+    chartBarBest: { backgroundColor: colors.accent.base, opacity: 1 },
     chartMonth: { fontSize: 10, fontWeight: '700', color: colors.text.muted },
     rowLabel: { fontSize: 13, fontWeight: '600', color: colors.text.secondary },
     rowValue: { flex: 1, textAlign: 'right', fontSize: 14, fontWeight: '700', color: colors.text.primary },

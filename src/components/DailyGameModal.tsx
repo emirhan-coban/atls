@@ -1,22 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Alert,
-  Keyboard,
-  Modal,
-  Platform,
-  ScrollView,
-  Share,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, Keyboard, Modal, Platform, ScrollView, Share, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
-import { Flame, Lock, Share2, X } from 'lucide-react-native';
+import { Lock, Search, Share2, X } from 'lucide-react-native';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import { fonts } from '../theme/typography';
 import Heading from './ui/Heading';
@@ -29,7 +17,6 @@ import {
   feedbackFor,
   liveStreak,
   openClueCount,
-  puzzleNumber,
   shareText,
 } from '../game/dailyCountry';
 import {
@@ -158,19 +145,20 @@ export default function DailyGameModal({ visible, onClose, currentLang }: DailyG
       <SafeAreaView style={styles.screen} edges={['bottom']}>
         <View style={[styles.flex, { paddingBottom: Math.max(0, keyboard - insets.bottom) }]}>
           <View style={styles.header}>
-            <View style={styles.flex}>
-              <Text style={styles.eyebrow}>
-                {`${bonus ? gt('eyebrow_bonus', currentLang, { mode: gt(`mode_${bonus}` as 'mode_flag', currentLang).toUpperCase() }) : gt('eyebrow', currentLang)} · #${puzzleNumber(today)}`}
-              </Text>
-              <Heading style={styles.title}>{gt('title', currentLang)}</Heading>
-            </View>
-            <View style={styles.streak}>
-              <Flame size={14} color={colors.gold.base} />
-              <Text style={styles.streakText}>{streak}</Text>
-            </View>
-            <TouchableOpacity onPress={close} style={styles.closeBtn} accessibilityRole="button" accessibilityLabel="Close">
-              <X size={18} color={colors.text.muted} />
+            <TouchableOpacity onPress={close} style={styles.closeBtn} accessibilityRole="button" accessibilityLabel={gt('close', currentLang)}>
+              <X size={20} color={colors.text.primary} />
             </TouchableOpacity>
+            {streak > 0 ? (
+              <View style={styles.streak}>
+                <Text style={styles.streakText}>{gt('streak_pill', currentLang, { n: streak })}</Text>
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.heading}>
+            <Text style={styles.eyebrow}>
+              {[bonus ? gt(`mode_${bonus}` as 'mode_flag', currentLang) : gt('eyebrow', currentLang), new Date().toLocaleDateString(currentLang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long' })].join(', ')}
+            </Text>
+            <Heading style={styles.title}>{gt('title', currentLang)}</Heading>
           </View>
 
           {unlocked ? <ModeSegment mode={mode} onChange={(m) => { setMode(m); setQuery(''); }} done={doneByMode} lang={currentLang} /> : null}
@@ -179,52 +167,41 @@ export default function DailyGameModal({ visible, onClose, currentLang }: DailyG
             {bonus === 'flag' ? <FlagStage flag={secret.flag} lang={currentLang} /> : null}
             {bonus === 'shape' ? <ShapeStage id={secretId} lang={currentLang} /> : null}
             {bonus ? <GuessPips used={guessed.length} total={maxGuesses} lang={currentLang} /> : null}
-            {clues.map((clue, i) => {
-              const isOpen = i < open;
-              // the bonus modes only hint at the next locked clue; the classic game shows the whole ladder
-              if (bonus && !isOpen && i > open) return null;
-              return isOpen ? (
-                <Animated.View key={i} entering={FadeInDown.duration(320)} style={styles.clue}>
-                  <Text style={styles.clueLabel}>{`${i + 1} · ${clue.label.toUpperCase()}`}</Text>
-                  <Text style={styles.clueText}>{clue.text}</Text>
-                  {clue.flag ? <Text style={styles.clueFlag}>{clue.flag}</Text> : null}
-                </Animated.View>
-              ) : (
-                <View key={i} style={[styles.clue, styles.clueLocked]}>
-                  <Lock size={14} color={colors.text.faint} />
-                  <Text style={styles.lockedText}>
-                    {gt('clue_locked', currentLang, { n: i + 1 })}
-                  </Text>
-                </View>
-              );
-            })}
+            <View style={styles.clueCard}>
+              {clues.map((clue, i) => {
+                const isOpen = i < open;
+                // the bonus modes only hint at the next locked clue; the classic game shows the whole ladder
+                if (bonus && !isOpen && i > open) return null;
+                return isOpen ? (
+                  <Animated.View key={i} entering={FadeInDown.duration(320)} style={[styles.clue, i > 0 && styles.clueLine]}>
+                    <Text style={styles.clueIndex}>{i + 1}</Text>
+                    <View style={styles.flex}>
+                      <Text style={styles.clueText}>{clue.text}</Text>
+                      <Text style={styles.clueLabel}>{clue.label}</Text>
+                    </View>
+                    {clue.flag ? <Text style={styles.clueFlag}>{clue.flag}</Text> : null}
+                  </Animated.View>
+                ) : (
+                  <View key={i} style={[styles.clue, i > 0 && styles.clueLine]}>
+                    <View style={styles.clueLock}><Lock size={16} color={colors.text.faint} /></View>
+                    <Text style={styles.lockedText}>{gt('clue_locked', currentLang)}</Text>
+                  </View>
+                );
+              })}
+            </View>
 
             {guessed.length > 0 && (
               <View style={styles.guesses}>
+                <Text style={styles.guessesTitle}>{gt('your_guesses', currentLang)}</Text>
                 {guessed.map((id) => {
                   const c = availableCatalog.find((x) => x.id === id);
                   const fb = feedbackFor(id, secretId);
                   if (!c) return null;
-                  const tone =
-                    fb === 'correct' ? colors.status.visited : fb === 'continent' ? colors.status.want : null;
+                  const note = gt(fb === 'correct' ? 'fb_correct' : fb === 'continent' ? 'fb_continent' : 'fb_wrong', currentLang);
                   return (
-                    <View
-                      key={id}
-                      style={[
-                        styles.guessRow,
-                        tone && { backgroundColor: tone.light, borderColor: tone.border },
-                        !tone && { backgroundColor: colors.dangerTint, borderColor: colors.dangerBorder },
-                      ]}
-                    >
-                      <Text style={styles.guessFlag}>{c.flag}</Text>
-                      <Text style={styles.guessName}>{getLocalizedCountryName(c, currentLang)}</Text>
-                      <Text style={styles.guessNote}>
-                        {fb === 'correct'
-                          ? gt('fb_correct', currentLang)
-                          : fb === 'continent'
-                            ? gt('fb_continent', currentLang)
-                            : gt('fb_wrong', currentLang)}
-                      </Text>
+                    <View key={id} style={styles.guessRow} accessible accessibilityLabel={`${getLocalizedCountryName(c, currentLang)}, ${note}`}>
+                      <Text style={[styles.guessName, fb !== 'correct' && styles.guessWrong]} numberOfLines={1}>{getLocalizedCountryName(c, currentLang)}</Text>
+                      <Text style={[styles.guessNote, fb !== 'wrong' && styles.guessNear]}>{note}</Text>
                     </View>
                   );
                 })}
@@ -270,7 +247,7 @@ export default function DailyGameModal({ visible, onClose, currentLang }: DailyG
                     <Switch
                       value={reminder}
                       onValueChange={toggleReminder}
-                      trackColor={{ true: colors.gold.base }}
+                      trackColor={{ true: colors.accent.base }}
                       accessibilityLabel={gt('reminder_a11y', currentLang)}
                     />
                   </View>
@@ -294,17 +271,24 @@ export default function DailyGameModal({ visible, onClose, currentLang }: DailyG
                   ))}
                 </View>
               )}
-              <TextInput accessibilityLabel={gt('search', currentLang)}
-                value={query}
-                onChangeText={setQuery}
-                placeholder={gt('search', currentLang)}
-                placeholderTextColor={colors.text.faint}
-                style={styles.input}
-                autoCorrect={false}
-                autoCapitalize="none"
-                returnKeyType="done"
-                onSubmitEditing={() => suggestions[0] && submit(suggestions[0].id)}
-              />
+              <View style={styles.inputRow}>
+                <View style={styles.inputWrap}>
+                  <Search size={19} color={colors.text.secondary} />
+                  <TextInput
+                    accessibilityLabel={gt('search', currentLang)}
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={gt('search', currentLang)}
+                    placeholderTextColor={colors.text.faint}
+                    style={styles.input}
+                    autoCorrect={false}
+                    autoCapitalize="none"
+                    returnKeyType="done"
+                    onSubmitEditing={() => suggestions[0] && submit(suggestions[0].id)}
+                  />
+                </View>
+                <Button label={gt('guess', currentLang)} disabled={!suggestions.length} onPress={() => suggestions[0] && submit(suggestions[0].id)} />
+              </View>
               {bonus ? null : (
                 <Text style={styles.remaining}>
                   {gt('guesses_left', currentLang, { n: maxGuesses - guessed.length })}
@@ -348,73 +332,76 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     flex: { flex: 1 },
     screen: { flex: 1, backgroundColor: colors.canvas.base },
-    header: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 20, paddingBottom: 8 },
-    eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1.2, color: colors.gold.base },
-    title: { fontSize: 26, color: colors.text.primary, fontFamily: fonts.display },
-    streak: {
-      flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 32, borderRadius: 16,
-      backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border,
-    },
-    streakText: { fontSize: 13, fontWeight: '800', color: colors.gold.base },
+    header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18 },
     closeBtn: {
-      width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: colors.glass.fill,
+      width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',
+      backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline,
     },
-    body: { padding: 20, paddingTop: 8, gap: 10 },
-    clue: {
-      padding: 16, borderRadius: 20, gap: 6, backgroundColor: colors.panel.base,
-      borderWidth: 1, borderColor: colors.glass.hairline,
+    streak: {
+      height: 44, paddingHorizontal: 18, borderRadius: 22, justifyContent: 'center',
+      backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline,
     },
-    clueLocked: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 14, opacity: 0.6 },
-    clueLabel: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.gold.base },
-    clueText: { fontSize: 16, lineHeight: 22, color: colors.text.primary },
-    clueFlag: { fontSize: 44, marginTop: 4 },
-    lockedText: { fontSize: 13, color: colors.text.faint },
-    guesses: { gap: 8, marginTop: 6 },
-    guessRow: {
-      flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, height: 46,
-      borderRadius: 14, borderWidth: 1,
-    },
+    streakText: { fontSize: 14, fontWeight: '700', color: colors.text.primary },
+    heading: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 12 },
+    eyebrow: { fontSize: 14, color: colors.text.secondary },
+    title: { fontSize: 32, lineHeight: 40, color: colors.text.primary, fontFamily: fonts.display },
+    body: { padding: 20, paddingTop: 8, gap: 14 },
+    clueCard: { borderRadius: 22, paddingHorizontal: 18, backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline },
+    clue: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 62, paddingVertical: 12 },
+    clueLine: { borderTopWidth: 1, borderTopColor: colors.glass.borderSoft },
+    clueIndex: { width: 22, fontFamily: fonts.display, fontSize: 19, lineHeight: 25, color: colors.accent.base },
+    clueLock: { width: 22 },
+    clueLabel: { fontSize: 12, color: colors.text.muted, marginTop: 1 },
+    clueText: { fontSize: 16, lineHeight: 22, fontWeight: '500', color: colors.text.primary },
+    clueFlag: { fontSize: 38 },
+    lockedText: { flex: 1, fontSize: 15, color: colors.text.faint },
+    guesses: { gap: 4, paddingHorizontal: 4, marginTop: 4 },
+    guessesTitle: { fontSize: 14, color: colors.text.secondary, marginBottom: 2 },
+    guessRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 30 },
     guessFlag: { fontSize: 20 },
-    guessName: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text.primary },
-    guessNote: { fontSize: 12, color: colors.text.secondary },
+    guessName: { flexShrink: 1, fontSize: 16, fontWeight: '700', color: colors.text.primary },
+    guessWrong: { textDecorationLine: 'line-through', textDecorationColor: colors.flag, fontWeight: '500' },
+    guessNote: { fontSize: 13, color: colors.text.muted },
+    guessNear: { color: colors.accent.base, fontWeight: '700' },
     result: {
       alignItems: 'center', gap: 8, padding: 20, borderRadius: 24, marginTop: 6,
-      backgroundColor: colors.panel.raised, borderWidth: 1, borderColor: colors.gold.border,
+      backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline,
     },
     resultFlag: { fontSize: 64 },
-    resultTitle: { fontSize: 24, color: colors.text.primary, fontFamily: fonts.display, textAlign: 'center' },
-    resultName: { fontSize: 16, fontWeight: '700', color: colors.gold.base },
+    resultTitle: { fontSize: 24, lineHeight: 30, color: colors.text.primary, fontFamily: fonts.display, textAlign: 'center' },
+    resultName: { fontSize: 16, fontWeight: '700', color: colors.accent.base },
     resultSub: { fontSize: 12, color: colors.text.secondary, marginBottom: 6 },
     dist: { alignSelf: 'stretch', gap: 4, paddingVertical: 6 },
-    distTitle: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.text.muted, marginBottom: 2 },
+    distTitle: { fontSize: 13, color: colors.text.secondary, marginBottom: 2 },
     distRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     distIndex: { width: 12, fontSize: 12, fontWeight: '700', color: colors.text.secondary },
     distTrack: { flex: 1, height: 14, borderRadius: 4, backgroundColor: colors.glass.fill, overflow: 'hidden' },
     distBar: { height: 14, borderRadius: 4, backgroundColor: colors.text.faint },
-    distBarNow: { backgroundColor: colors.gold.base },
+    distBarNow: { backgroundColor: colors.accent.base },
     distCount: { width: 24, fontSize: 12, color: colors.text.secondary, textAlign: 'right' },
     distLost: { fontSize: 11, color: colors.text.muted, marginTop: 2 },
     unlock: {
-      alignSelf: 'stretch', padding: 12, borderRadius: 16, gap: 2, backgroundColor: colors.gold.tint,
-      borderWidth: 1, borderColor: colors.gold.border,
+      alignSelf: 'stretch', padding: 12, borderRadius: 16, gap: 2, backgroundColor: colors.accent.tint,
+      borderWidth: 1, borderColor: colors.accent.border,
     },
-    unlockTitle: { fontSize: 14, fontWeight: '700', color: colors.gold.base },
+    unlockTitle: { fontSize: 14, fontWeight: '700', color: colors.accent.base },
     unlockBody: { fontSize: 12, color: colors.text.secondary },
     resultNext: { fontSize: 12, color: colors.text.muted },
     reminderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'stretch', paddingTop: 6 },
     reminderText: { fontSize: 13, color: colors.text.secondary },
-    inputArea: { padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: colors.glass.hairline },
+    inputArea: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 12, gap: 8 },
+    inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    inputWrap: {
+      flex: 1, height: 54, borderRadius: 27, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18,
+      backgroundColor: colors.canvas.surface, borderWidth: 1, borderColor: colors.glass.hairline,
+    },
     suggestions: {
       borderRadius: 16, overflow: 'hidden', backgroundColor: colors.canvas.elevated,
       borderWidth: 1, borderColor: colors.glass.hairline,
     },
     suggestion: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, height: 44 },
     suggestionText: { fontSize: 15, color: colors.text.primary },
-    input: {
-      height: 48, borderRadius: 14, paddingHorizontal: 16, fontSize: 16, color: colors.text.primary,
-      backgroundColor: colors.glass.fillStrong, borderWidth: 1, borderColor: colors.glass.hairline,
-    },
+    input: { flex: 1, fontSize: 16, color: colors.text.primary, padding: 0 },
     remaining: { fontSize: 12, color: colors.text.muted, textAlign: 'center' },
   })
 );

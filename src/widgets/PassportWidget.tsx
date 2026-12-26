@@ -5,8 +5,6 @@ import {
   font,
   foregroundStyle,
   frame,
-  italic,
-  kerning,
   lineLimit,
   minimumScaleFactor,
   padding,
@@ -24,36 +22,34 @@ import type { PassportProps } from './widgetData';
 const PassportWidget = (props: PassportProps, environment: WidgetEnvironment) => {
   'widget';
   const dark = environment.colorScheme !== 'light';
-  const gold = dark ? '#E5A93C' : '#A96C0B';
-  const ink = dark ? '#FFFFFF' : '#1B1A17';
-  const muted = dark ? 'rgba(255,255,255,0.64)' : 'rgba(27,26,23,0.66)';
-  const tile = dark ? 'rgba(255,255,255,0.07)' : 'rgba(27,26,23,0.06)';
-  const bg = dark
-    ? { type: 'linearGradient' as const, colors: ['#18202C', '#0E1218', '#090B0E'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } }
-    : { type: 'linearGradient' as const, colors: ['#FBF8F1', '#F4EEE1'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
+  const petrol = dark ? '#5CC2BC' : '#0E6A6C';
+  const ink = dark ? '#F4F1EA' : '#0F2E30';
+  const muted = dark ? '#A3B8B7' : '#4B5F61';
+  const tile = dark ? 'rgba(226,244,240,0.09)' : 'rgba(92,78,44,0.08)';
+  const bg = dark ? '#0F1E20' : '#FAF8F3';
 
   const brand = (
     <HStack spacing={0}>
-      <Text modifiers={[font({ size: 17, design: 'serif' }), foregroundStyle(ink)]}>atls</Text>
-      <Text modifiers={[font({ size: 17, design: 'serif' }), foregroundStyle(gold)]}>.</Text>
+      <Text modifiers={[font({ size: 17, weight: 'bold' }), foregroundStyle(ink)]}>atls</Text>
+      <Text modifiers={[font({ size: 17, weight: 'bold' }), foregroundStyle(petrol)]}>.</Text>
     </HStack>
   );
 
   const figure = (
     <VStack alignment="leading" spacing={2}>
-      <Text modifiers={[font({ size: 9, weight: 'bold' }), kerning(1.2), foregroundStyle(gold)]}>{props.eyebrow}</Text>
+      <Text modifiers={[font({ size: 12, weight: 'medium' }), foregroundStyle(petrol)]}>{props.eyebrow}</Text>
       <HStack alignment="lastTextBaseline" spacing={4}>
-        <Text modifiers={[font({ size: 54, weight: 'regular', design: 'serif' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.6)]}>
+        <Text modifiers={[font({ size: 54, weight: 'bold' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.6)]}>
           {String(props.count)}
         </Text>
-        <Text modifiers={[font({ size: 19, design: 'serif' }), italic(), foregroundStyle(gold)]}>{props.unit}</Text>
+        <Text modifiers={[font({ size: 19, weight: 'semibold' }), foregroundStyle(petrol)]}>{props.unit}</Text>
       </HStack>
     </VStack>
   );
 
   const progress = (
     <VStack alignment="leading" spacing={5}>
-      <ProgressView value={props.percent / 100} modifiers={[tint(gold)]} />
+      <ProgressView value={props.percent / 100} modifiers={[tint(petrol)]} />
       <Text modifiers={[font({ size: 11, weight: 'medium' }), foregroundStyle(muted), lineLimit(1), minimumScaleFactor(0.8)]}>
         {props.worldLine}
       </Text>
@@ -86,7 +82,7 @@ const PassportWidget = (props: PassportProps, environment: WidgetEnvironment) =>
           {progress}
         </VStack>
         <VStack alignment="leading" spacing={6}>
-          <Text modifiers={[font({ size: 9, weight: 'bold' }), kerning(1.2), foregroundStyle(gold)]}>{props.recentLabel}</Text>
+          <Text modifiers={[font({ size: 12, weight: 'medium' }), foregroundStyle(petrol)]}>{props.recentLabel}</Text>
           <HStack spacing={6}>{flags.slice(0, 3).map((f, i) => flagCell(f, `a${i}`))}</HStack>
           <HStack spacing={6}>{flags.slice(3, 6).map((f, i) => flagCell(f, `b${i}`))}</HStack>
           <Spacer minLength={4} />

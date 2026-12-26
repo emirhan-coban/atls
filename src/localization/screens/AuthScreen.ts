@@ -37,7 +37,7 @@ const strings = {
   fill_in_your_details_to_start_your: { tr: "Kişisel dünya seyahat pasaportunu başlatmak için bilgilerini doldur.", en: "Fill in your details to start your personal world passport." },
   hide_password: { tr: "Şifreyi gizle", en: "Hide password" },
   show_password: { tr: "Şifreyi göster", en: "Show password" },
-  or: { tr: "VEYA", en: "OR" },
+  or: { tr: "Veya", en: "OR" },
   continue_with_apple: { tr: "Apple ile Devam Et", en: "Continue with Apple" },
   continue_with_google: { tr: "Google ile Devam Et", en: "Continue with Google" },
   continue_without_an_account: { tr: "Hesap açmadan devam et", en: "Continue without an account" },

@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, TouchableOpacity, Platform } from 'react-native';
+import { Text } from '../ui/Text';
 import { tAuthScreen } from '../../localization/screens/AuthScreen';
 import type { AuthCtx } from './useAuthScreen';
 import { GoogleIcon, AppleIcon } from './shared';

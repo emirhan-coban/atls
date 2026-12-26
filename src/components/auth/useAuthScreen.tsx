@@ -1,6 +1,6 @@
 import { useTheme } from '../../theme/ThemeContext';
 import { useState, useEffect, useRef } from 'react';
-import { TextInput, Alert } from 'react-native';
+import { Alert, type TextInput } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { authService } from '../../services/authService';
 import { generateHandle } from '../../services/storageService';
@@ -49,7 +49,7 @@ export function useAuthScreen({
       return { score: 1, label: t?.strengthWeak || 'Zayıf', color: colors.danger };
     }
     if (score === 2) {
-      return { score: 2, label: t?.strengthMedium || 'Orta', color: colors.gold.base };
+      return { score: 2, label: t?.strengthMedium || 'Orta', color: colors.accent.base };
     }
     return { score: 3, label: t?.strengthStrong || 'Güçlü', color: colors.status.lived.color };
   };
