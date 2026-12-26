@@ -1,7 +1,8 @@
 import { fonts } from '../theme/typography';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from './ui/Text';
 import { Compass, Sparkles, Plus, Plane } from 'lucide-react-native';
 import { theme } from '../theme';
 import Button from './ui/Button';
@@ -27,11 +28,11 @@ export default function EmptyState({
   const getIcon = () => {
     switch (type) {
       case 'wishlist':
-        return <Sparkles size={32} color={colors.gold.base} />;
+        return <Sparkles size={32} color={colors.accent.base} />;
       case 'search':
-        return <Compass size={32} color={colors.gold.base} />;
+        return <Compass size={32} color={colors.accent.base} />;
       default:
-        return <Plane size={32} color={colors.gold.base} />;
+        return <Plane size={32} color={colors.accent.base} />;
     }
   };
 

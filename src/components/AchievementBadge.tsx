@@ -1,6 +1,7 @@
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text } from './ui/Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { Lock } from 'lucide-react-native';
@@ -118,8 +119,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     elevation: 2,
   },
   containerUnlocked: {
-    borderColor: colors.gold.border,
-    backgroundColor: colors.gold.tint,
+    borderColor: colors.accent.border,
+    backgroundColor: colors.accent.tint,
     shadowOpacity: 0.35,
   },
   iconCircleUnlocked: {
@@ -130,7 +131,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
     marginRight: theme.spacing.md,
-    shadowColor: colors.gold.base,
+    shadowColor: colors.accent.base,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
     shadowRadius: 8,
@@ -193,7 +194,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.text.secondary,
   },
   progressRatioUnlocked: {
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   description: {
     fontSize: theme.typography.fontSize.xs,

@@ -1,6 +1,7 @@
 import { makeStyles } from '../theme/ThemeContext';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from './ui/Text';
 import { availableCatalog } from '../data/travelData';
 import { Country } from '../stores/types';
 import { theme } from '../theme';

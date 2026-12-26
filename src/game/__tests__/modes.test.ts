@@ -59,8 +59,10 @@ describe('silhouette pool', () => {
       const s = silhouetteFor(id);
       return s && Math.max(s.width, s.height) >= SILHOUETTE_MIN_SIDE;
     });
+    // Australia became drawable after the pool was frozen; adding it would reshuffle every future puzzle
+    const leftOut = new Set(['AU']);
     // if this fails the map data or the threshold changed: regenerate silhouettePool.ts on purpose
-    expect([...SILHOUETTE_IDS]).toEqual(eligible);
+    expect([...SILHOUETTE_IDS]).toEqual(eligible.filter((id) => !leftOut.has(id)));
   });
 
   it('every shape has a path and a usable view box', () => {

@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { Country, Profile } from '../../stores/types';
 
-export type StatusFilter = Country['status'] | 'all';
-
 export interface HomeScreenProps {
   countries: Country[];
   profile: Profile;
@@ -28,8 +26,6 @@ export interface HomeScreenProps {
   onEditCountry?: (country: Country) => void;
   [key: string]: any;
 }
-
-export const DOCK = 92;
 
 export function useAppIsActive() {
   const [active, setActive] = useState(AppState.currentState === 'active');

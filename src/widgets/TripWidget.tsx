@@ -5,13 +5,10 @@ import {
   font,
   foregroundStyle,
   frame,
-  italic,
-  kerning,
   lineLimit,
   minimumScaleFactor,
   padding,
   shapes,
-  textCase,
   tint,
   widgetURL,
 } from '@expo/ui/swift-ui/modifiers';
@@ -25,40 +22,38 @@ import type { TripProps } from './widgetData';
 const TripWidget = (props: TripProps, environment: WidgetEnvironment) => {
   'widget';
   const dark = environment.colorScheme !== 'light';
-  const gold = dark ? '#E5A93C' : '#A96C0B';
-  const ink = dark ? '#FFFFFF' : '#1B1A17';
-  const muted = dark ? 'rgba(255,255,255,0.66)' : 'rgba(27,26,23,0.66)';
-  const onGold = dark ? '#090B0E' : '#FFFFFF';
-  const chip = dark ? 'rgba(255,255,255,0.08)' : 'rgba(27,26,23,0.07)';
-  const bg = dark
-    ? { type: 'linearGradient' as const, colors: ['#18202C', '#0E1218', '#090B0E'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } }
-    : { type: 'linearGradient' as const, colors: ['#FBF8F1', '#F4EEE1'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
+  const petrol = dark ? '#5CC2BC' : '#0E6A6C';
+  const ink = dark ? '#F4F1EA' : '#0F2E30';
+  const muted = dark ? '#A3B8B7' : '#4B5F61';
+  const onPetrol = dark ? '#06201F' : '#FFFFFF';
+  const chip = dark ? 'rgba(226,244,240,0.09)' : 'rgba(92,78,44,0.08)';
+  const bg = dark ? '#0F1E20' : '#FAF8F3';
   const root = [containerBackground(bg, 'widget'), widgetURL(props.url)];
 
   const counting = props.kind === 'upcoming' || props.kind === 'ongoing';
 
   const eyebrow = (
-    <Text modifiers={[font({ size: 9, weight: 'bold' }), kerning(1.2), textCase('uppercase'), foregroundStyle(gold), lineLimit(1)]}>
+    <Text modifiers={[font({ size: 12, weight: 'medium' }), foregroundStyle(petrol), lineLimit(1)]}>
       {props.eyebrow}
     </Text>
   );
 
   const middle = counting ? (
     <HStack alignment="lastTextBaseline" spacing={4}>
-      <Text modifiers={[font({ size: 54, design: 'serif' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.6)]}>
+      <Text modifiers={[font({ size: 54, weight: 'bold' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.6)]}>
         {String(props.days)}
       </Text>
-      <Text modifiers={[font({ size: 19, design: 'serif' }), italic(), foregroundStyle(gold)]}>{props.unit}</Text>
+      <Text modifiers={[font({ size: 19, weight: 'semibold' }), foregroundStyle(petrol)]}>{props.unit}</Text>
     </HStack>
   ) : (
-    <Text modifiers={[font({ size: 24, design: 'serif' }), foregroundStyle(ink), lineLimit(2), minimumScaleFactor(0.8)]}>
+    <Text modifiers={[font({ size: 24, weight: 'bold' }), foregroundStyle(ink), lineLimit(2), minimumScaleFactor(0.8)]}>
       {props.headline}
     </Text>
   );
 
   const nameBlock = (
     <VStack alignment="leading" spacing={2}>
-      <Text modifiers={[font({ size: 20, design: 'serif' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.7)]}>{props.country}</Text>
+      <Text modifiers={[font({ size: 20, weight: 'bold' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.7)]}>{props.country}</Text>
       <Text modifiers={[font({ size: 11, weight: 'medium' }), foregroundStyle(muted), lineLimit(1)]}>
         {props.kind === 'ongoing' ? props.range : props.dateLine}
       </Text>
@@ -66,9 +61,9 @@ const TripWidget = (props: TripProps, environment: WidgetEnvironment) => {
   );
 
   const pill = (text: string, icon?: string) => (
-    <HStack spacing={5} modifiers={[padding({ horizontal: 11, vertical: 6 }), background(gold, shapes.capsule())]}>
-      {icon ? <Image systemName={icon as 'airplane'} size={12} color={onGold} /> : null}
-      <Text modifiers={[font({ size: 12, weight: 'bold' }), foregroundStyle(onGold), lineLimit(1)]}>{text}</Text>
+    <HStack spacing={5} modifiers={[padding({ horizontal: 11, vertical: 6 }), background(petrol, shapes.capsule())]}>
+      {icon ? <Image systemName={icon as 'airplane'} size={12} color={onPetrol} /> : null}
+      <Text modifiers={[font({ size: 12, weight: 'bold' }), foregroundStyle(onPetrol), lineLimit(1)]}>{text}</Text>
     </HStack>
   );
 
@@ -132,7 +127,7 @@ const TripWidget = (props: TripProps, environment: WidgetEnvironment) => {
         {middle}
         <Spacer />
         <HStack spacing={5}>
-          <Text modifiers={[font({ size: 20, design: 'serif' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.7)]}>{props.country}</Text>
+          <Text modifiers={[font({ size: 20, weight: 'bold' }), foregroundStyle(ink), lineLimit(1), minimumScaleFactor(0.7)]}>{props.country}</Text>
           {props.flag ? <Text modifiers={[font({ size: 15 })]}>{props.flag}</Text> : null}
         </HStack>
         <Text modifiers={[font({ size: 11, weight: 'medium' }), foregroundStyle(muted), lineLimit(1)]}>{props.range}</Text>
@@ -145,9 +140,9 @@ const TripWidget = (props: TripProps, environment: WidgetEnvironment) => {
             <HStack>
               <Text modifiers={[font({ size: 12, weight: 'semibold' }), foregroundStyle(ink)]}>{props.progressLabel}</Text>
               <Spacer />
-              <Text modifiers={[font({ size: 12, weight: 'semibold' }), foregroundStyle(gold)]}>{`${props.done} / ${props.total}`}</Text>
+              <Text modifiers={[font({ size: 12, weight: 'semibold' }), foregroundStyle(petrol)]}>{`${props.done} / ${props.total}`}</Text>
             </HStack>
-            <ProgressView value={props.done / props.total} modifiers={[tint(gold)]} />
+            <ProgressView value={props.done / props.total} modifiers={[tint(petrol)]} />
           </VStack>
         ) : null}
         {props.nextTask ? (

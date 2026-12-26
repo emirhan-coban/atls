@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import { tPassportScreen } from '../../localization/screens/PassportScreen';
 import { usePanelStyles } from './Panels.styles';

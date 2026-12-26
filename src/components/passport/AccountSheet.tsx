@@ -1,16 +1,17 @@
 import Sheet from '../ui/Sheet';
 import { PRIVACY_URL } from '../../utils/links';
 import { jt } from '../../localization/journey';
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import * as WebBrowser from 'expo-web-browser';
-import { Edit3, Trash2, LogOut, ShieldAlert, X, ChevronRight, Cloud, Download, Upload, FileText, Sun, Moon, Smartphone } from 'lucide-react-native';
+import { Edit3, Trash2, LogOut, ShieldAlert, X, ChevronRight, Cloud, Download, Upload, FileText, Sun, Moon, Smartphone, Languages } from 'lucide-react-native';
 import { ThemePreference } from '../../stores/types';
 import { tPassportScreen } from '../../localization/screens/PassportScreen';
 import type { PassportCtx } from './usePassportScreen';
 
 export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
-  const { colors, currentLang, handleExport, handleImport, isAccountModalOpen, onCreateAccount, onDeleteAccount, onLogout, profile, setIsAccountModalOpen, setIsEditProfileOpen, setThemePreference, styles, t, themePreference } = ctx;
+  const { colors, currentLang, handleExport, handleImport, isAccountModalOpen, onCreateAccount, onDeleteAccount, onLogout, onToggleLang, profile, setIsAccountModalOpen, setIsEditProfileOpen, setThemePreference, styles, t, themePreference } = ctx;
   return (
     <Sheet
       visible={isAccountModalOpen}
@@ -59,7 +60,7 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
           {/* APPEARANCE (system / light / dark) */}
           <View style={styles.themePickerSection}>
             <View style={styles.themePickerHeader}>
-              <Sun size={14} color={colors.gold.base} />
+              <Sun size={14} color={colors.accent.base} />
               <Text style={styles.themePickerTitle}>
                 {tPassportScreen('appearance', currentLang)}
               </Text>
@@ -84,10 +85,39 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
                     accessibilityLabel={label}
                     style={[styles.appearanceChip, isSelected && styles.appearanceChipActive]}
                   >
-                    <Icon size={15} color={isSelected ? colors.gold.base : colors.text.secondary} />
+                    <Icon size={15} color={isSelected ? colors.accent.base : colors.text.secondary} />
                     <Text style={[styles.appearanceChipText, isSelected && styles.appearanceChipTextActive]}>
                       {label}
                     </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* LANGUAGE */}
+          <View style={styles.themePickerSection}>
+            <View style={styles.themePickerHeader}>
+              <Languages size={14} color={colors.accent.base} />
+              <Text style={styles.themePickerTitle}>{tPassportScreen('language', currentLang)}</Text>
+            </View>
+            <View style={styles.appearanceRow}>
+              {([['tr', 'Türkçe'], ['en', 'English']] as const).map(([key, label]) => {
+                const isSelected = currentLang === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    onPress={() => {
+                      Haptics.selectionAsync();
+                      if (!isSelected) onToggleLang();
+                    }}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    accessibilityLabel={label}
+                    style={[styles.appearanceChip, isSelected && styles.appearanceChipActive]}
+                  >
+                    <Text style={[styles.appearanceChipText, isSelected && styles.appearanceChipTextActive]}>{label}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -110,7 +140,7 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
             >
               <View style={styles.accountListItemLeft}>
                 <View style={[styles.accountActionIconBox, { backgroundColor: colors.glass.fillStrong }]}>
-                  <Edit3 size={17} color={colors.gold.base} />
+                  <Edit3 size={17} color={colors.accent.base} />
                 </View>
                 <Text style={styles.accountListItemLabel}>
                   {t.editProfile || (tPassportScreen('edit_profile', currentLang))}
@@ -131,8 +161,8 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
                 style={styles.accountListItem}
               >
                 <View style={styles.accountListItemLeft}>
-                  <View style={[styles.accountActionIconBox, { backgroundColor: colors.gold.tint }]}>
-                    <Cloud size={17} color={colors.gold.base} />
+                  <View style={[styles.accountActionIconBox, { backgroundColor: colors.accent.tint }]}>
+                    <Cloud size={17} color={colors.accent.base} />
                   </View>
                   <Text style={styles.accountListItemLabel}>
                     {tPassportScreen('create_account_sync', currentLang)}
@@ -145,7 +175,7 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
             <TouchableOpacity onPress={handleExport} activeOpacity={0.7} style={styles.accountListItem}>
               <View style={styles.accountListItemLeft}>
                 <View style={[styles.accountActionIconBox, { backgroundColor: colors.glass.fillStrong }]}>
-                  <Download size={17} color={colors.gold.base} />
+                  <Download size={17} color={colors.accent.base} />
                 </View>
                 <Text style={styles.accountListItemLabel}>{jt('exportData', currentLang)}</Text>
               </View>
@@ -156,7 +186,7 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
             <TouchableOpacity onPress={handleImport} activeOpacity={0.7} style={styles.accountListItem}>
               <View style={styles.accountListItemLeft}>
                 <View style={[styles.accountActionIconBox, { backgroundColor: colors.glass.fillStrong }]}>
-                  <Upload size={17} color={colors.gold.base} />
+                  <Upload size={17} color={colors.accent.base} />
                 </View>
                 <Text style={styles.accountListItemLabel}>{jt('importData', currentLang)}</Text>
               </View>
@@ -172,7 +202,7 @@ export function AccountSheet({ ctx }: { ctx: PassportCtx }) {
             >
               <View style={styles.accountListItemLeft}>
                 <View style={[styles.accountActionIconBox, { backgroundColor: colors.glass.fillStrong }]}>
-                  <FileText size={17} color={colors.gold.base} />
+                  <FileText size={17} color={colors.accent.base} />
                 </View>
                 <Text style={styles.accountListItemLabel}>
                   {tPassportScreen('privacy_policy', currentLang)}

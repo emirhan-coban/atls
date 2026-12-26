@@ -1,5 +1,6 @@
 import React from 'react';
-import { ActivityIndicator, StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleProp, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { Text } from './Text';
 import * as Haptics from 'expo-haptics';
 import { makeStyles, useTheme } from '../../theme/ThemeContext';
 
@@ -17,11 +18,13 @@ interface ButtonProps {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
+  /** Keeps the label on one line and shrinks it a little instead of wrapping: for buttons that share a row. */
+  singleLine?: boolean;
 }
 
 /**
- * The one button used across the app. Primary actions are gold (one accent), secondary actions
- * are glass, destructive actions are red-tinted.
+ * The one button used across the app. Primary actions are solid petrol, secondary actions
+ * are quiet beige, destructive actions are red-tinted.
  */
 function Button({
   label,
@@ -33,15 +36,16 @@ function Button({
   disabled = false,
   style,
   accessibilityLabel,
+  singleLine = false,
 }: ButtonProps) {
   const { colors } = useTheme();
   const styles = useStyles();
 
   const labelColor =
     variant === 'primary'
-      ? colors.gold.onGold
+      ? colors.accent.onAccent
       : variant === 'ghost'
-        ? colors.gold.base
+        ? colors.accent.base
         : variant === 'danger'
           ? colors.danger
           : colors.text.primary;
@@ -74,7 +78,14 @@ function Button({
       ) : (
         <View style={styles.content}>
           {icon ? icon(labelColor) : null}
-          <Text style={[styles.label, size === 'sm' && styles.labelSm, { color: labelColor }]}>{label}</Text>
+          <Text
+            style={[styles.label, size === 'sm' && styles.labelSm, { color: labelColor }]}
+            numberOfLines={singleLine ? 1 : undefined}
+            adjustsFontSizeToFit={singleLine}
+            minimumFontScale={0.8}
+          >
+            {label}
+          </Text>
         </View>
       )}
     </TouchableOpacity>
@@ -93,8 +104,8 @@ const useStyles = makeStyles((colors) =>
     md: { minHeight: 44, paddingVertical: 6, paddingHorizontal: 18, borderRadius: 22 },
     lg: { minHeight: 54, paddingVertical: 6, paddingHorizontal: 22, borderRadius: 24 },
     primary: {
-      backgroundColor: colors.gold.base,
-      shadowColor: colors.gold.base,
+      backgroundColor: colors.accent.base,
+      shadowColor: colors.accent.base,
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 10,
@@ -124,6 +135,7 @@ const useStyles = makeStyles((colors) =>
       fontSize: 15,
       fontWeight: '800',
       letterSpacing: -0.2,
+      flexShrink: 1,
     },
     labelSm: {
       fontSize: 13,

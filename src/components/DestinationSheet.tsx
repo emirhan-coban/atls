@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
@@ -45,7 +46,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
   const months = goodMonthsFor(dest.id);
   const monthNames = MONTHS.map((m) => (currentLang === 'tr' ? m.shortTr : m.shortEn));
   const group = facts ? visaGroup(facts.visa.status) : null;
-  const visaColor = group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.gold.base : group === 'required' ? colors.danger : colors.text.muted;
+  const visaColor = group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.accent.base : group === 'required' ? colors.danger : colors.text.muted;
   const diff = climate ? hoursFromTurkey(climate.utc) : 0;
   const diffText = diff === 0 ? rt('sameTime', currentLang) : rt(diff > 0 ? 'hoursAhead' : 'hoursBehind', currentLang, { n: Math.abs(diff) });
   const onWishlist = status === 'want';
@@ -69,7 +70,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
     <View key={p.title} style={styles.point}>
       <View style={styles.pointHead}>
         <View style={styles.pointIcon}>
-          {food ? <Utensils size={15} color={colors.gold.base} /> : <MapPin size={15} color={colors.status.visited.color} />}
+          {food ? <Utensils size={15} color={colors.accent.base} /> : <MapPin size={15} color={colors.status.visited.color} />}
         </View>
         <View style={styles.pointTitles}>
           <Text style={styles.pointTitle}>{p.title}</Text>
@@ -109,7 +110,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
                 <Text style={styles.heroFlag}>{dest.flag}</Text>
               </LinearGradient>
             )}
-            <LinearGradient colors={['rgba(0,0,0,0.25)', 'transparent', 'rgba(9,11,14,0.88)']} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={['rgba(0,0,0,0.25)', 'transparent', 'rgba(11,23,24,0.88)']} style={StyleSheet.absoluteFill} />
             <SafeAreaView edges={[]} style={styles.heroTop}>
               <View style={styles.tag}><Text style={styles.tagText}>{dest.tag[currentLang]}</Text></View>
               <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityRole="button" accessibilityLabel="Close">
@@ -138,7 +139,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
             {dest.foodPlaces.map((p) => point(p, true))}
 
             <View style={styles.tipBox}>
-              <Text style={styles.tipLabel}>{rt('tip', currentLang).toUpperCase()}</Text>
+              <Text style={styles.tipLabel}>{rt('tip', currentLang)}</Text>
               <Text style={styles.tipText}>{dest.insiderTip[currentLang]}</Text>
             </View>
             <Text style={styles.note}>{rt('verify', currentLang)}</Text>
@@ -150,6 +151,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
             label={rt('planTrip', currentLang)}
             onPress={() => setPlanOpen(true)}
             icon={(color) => <CalendarClock size={17} color={color} />}
+            singleLine
             style={styles.actionMain}
           />
           {been ? (
@@ -157,7 +159,9 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
           ) : (
             <Button
               variant="secondary"
-              label={onWishlist ? rt('inWish', currentLang) : rt('addWish', currentLang)}
+              label={onWishlist ? rt('inWish', currentLang) : rt('addWishShort', currentLang)}
+              accessibilityLabel={onWishlist ? rt('inWish', currentLang) : rt('addWish', currentLang)}
+              singleLine
               onPress={onWishlist ? () => {} : addWish}
               icon={(color) => <Heart size={16} color={color} fill={onWishlist ? color : 'none'} />}
               style={styles.actionSide}
@@ -177,7 +181,7 @@ export default function DestinationSheet({ dest, visible, onClose, currentLang, 
 }
 
 /** Fixed dark tones: white text on top must read in the light theme too. */
-const FALLBACK_GRADIENT = ['#3B4456', '#161A22'] as const;
+const FALLBACK_GRADIENT = ['#1B8486', '#0F2E30'] as const;
 
 const useStyles = makeStyles((colors) =>
   StyleSheet.create({
@@ -187,19 +191,19 @@ const useStyles = makeStyles((colors) =>
     heroFallback: { alignItems: 'center', justifyContent: 'center' },
     heroFlag: { fontSize: 120, opacity: 0.4 },
     heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16 },
-    tag: { backgroundColor: 'rgba(9,11,14,0.55)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
+    tag: { backgroundColor: 'rgba(11,23,24,0.55)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
     tagText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-    closeBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(9,11,14,0.55)' },
+    closeBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(11,23,24,0.55)' },
     heroBottom: { padding: 20, gap: 6 },
-    heroName: { color: '#FFFFFF', fontSize: 44, lineHeight: 48, fontFamily: fonts.display },
-    heroHeadline: { color: 'rgba(255,255,255,0.92)', fontSize: 22, lineHeight: 26, fontFamily: fonts.displayItalic },
+    heroName: { color: '#FFFFFF', fontSize: 36, lineHeight: 43, fontFamily: fonts.display },
+    heroHeadline: { color: 'rgba(255,255,255,0.92)', fontSize: 18, lineHeight: 23, fontFamily: fonts.displayItalic },
     credit: { color: 'rgba(255,255,255,0.7)', fontSize: 10, marginTop: 4 },
     body: { padding: 20, gap: 14 },
     facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
     fact: { flexGrow: 1, flexBasis: '45%', padding: 14, borderRadius: 16, gap: 4, backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.glass.hairline },
-    factLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 0.8, color: colors.text.muted },
+    factLabel: { fontSize: 12, fontWeight: '800', color: colors.text.muted },
     factValue: { fontSize: 15, fontWeight: '700', color: colors.text.primary },
-    sectionTitle: { fontSize: 34, lineHeight: 38, color: colors.text.primary, fontFamily: fonts.display, marginTop: 10 },
+    sectionTitle: { fontSize: 28, lineHeight: 34, color: colors.text.primary, fontFamily: fonts.display, marginTop: 10 },
     point: { padding: 16, borderRadius: 18, gap: 10, backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.glass.hairline },
     pointHead: { flexDirection: 'row', gap: 12, alignItems: 'center' },
     pointIcon: { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glass.fillStrong },
@@ -210,16 +214,16 @@ const useStyles = makeStyles((colors) =>
     mapRow: { flexDirection: 'row', gap: 8 },
     mapBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 12, backgroundColor: colors.glass.fillStrong },
     mapBtnText: { fontSize: 13, fontWeight: '700', color: colors.text.primary },
-    tipBox: { padding: 16, borderRadius: 18, gap: 6, backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border },
-    tipLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.gold.light },
-    tipText: { fontSize: 20, lineHeight: 25, color: colors.text.primary, fontFamily: fonts.displayItalic },
+    tipBox: { padding: 16, borderRadius: 18, gap: 6, backgroundColor: colors.accent.tint, borderWidth: 1, borderColor: colors.accent.border },
+    tipLabel: { fontSize: 12, fontWeight: '800', color: colors.accent.light },
+    tipText: { fontSize: 16, lineHeight: 22, color: colors.text.primary, fontFamily: fonts.displayItalic },
     note: { fontSize: 11, lineHeight: 16, color: colors.text.muted },
     actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.glass.border, backgroundColor: colors.canvas.raised },
-    actionMain: { flexGrow: 1, flexBasis: '45%' },
-    actionSide: { flexGrow: 1, flexBasis: '45%' },
+    actionMain: { flexGrow: 1, flexBasis: '45%', paddingHorizontal: 12 },
+    actionSide: { flexGrow: 1, flexBasis: '45%', paddingHorizontal: 12 },
     statusPill: { flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14 },
     statusText: { fontSize: 15, fontWeight: '800', color: colors.status.visited.color },
     link: { width: '100%', alignItems: 'center', paddingVertical: 6 },
-    linkText: { fontSize: 13, fontWeight: '700', color: colors.gold.light },
+    linkText: { fontSize: 13, fontWeight: '700', color: colors.accent.light },
   })
 );

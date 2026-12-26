@@ -1,7 +1,6 @@
 import React from 'react';
 import { Platform, StyleProp, StyleSheet, View, ViewProps, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../theme/ThemeContext';
 
 interface GlassCardProps extends ViewProps {
@@ -52,21 +51,6 @@ function GlassCard({
           { backgroundColor: `rgba(${colors.glass.scrimRgb}, ${scrimOpacity})` },
         ]}
       />
-      {/* Diagonal sheen + bright top hairline: sells the "lit glass edge" */}
-      <LinearGradient
-        pointerEvents="none"
-        colors={['rgba(255, 255, 255, 0.10)', 'rgba(255, 255, 255, 0.02)', 'rgba(255, 255, 255, 0)']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <LinearGradient
-        pointerEvents="none"
-        colors={['rgba(255, 255, 255, 0)', 'rgba(255, 255, 255, 0.38)', 'rgba(255, 255, 255, 0)']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.topHighlight}
-      />
       {children}
     </View>
   );
@@ -75,13 +59,6 @@ function GlassCard({
 const styles = StyleSheet.create({
   base: {
     overflow: 'hidden',
-  },
-  topHighlight: {
-    position: 'absolute',
-    top: 0,
-    left: 24,
-    right: 24,
-    height: 1,
   },
 });
 

@@ -1,7 +1,7 @@
 type Lang = 'tr' | 'en';
 
 const strings = {
-  eyebrow: { tr: 'GEZGİN REHBERİ', en: 'TRAVEL GUIDE' },
+  eyebrow: { tr: 'Gezgin rehberi', en: 'Travel guide' },
   title: { tr: 'Nereye gitsek?', en: 'Where to next?' },
   subtitle: { tr: 'Mevsimine, vizene ve gitmediğin yerlere göre öneriler.', en: 'Picks by season, visa and where you have not been.' },
   thisMonth: { tr: 'Bu ay nereye?', en: 'Where this month?' },
@@ -27,6 +27,7 @@ const strings = {
   food: { tr: 'Ne yenir', en: 'What to eat' },
   tip: { tr: 'Gezgin tüyosu', en: 'Insider tip' },
   addWish: { tr: 'İstek listesine ekle', en: 'Add to wishlist' },
+  addWishShort: { tr: 'Listeme ekle', en: 'Add to list' },
   inWish: { tr: 'İstek listende', en: 'On your wishlist' },
   visited: { tr: 'Gittin', en: 'Visited' },
   planTrip: { tr: 'Gezi planla', en: 'Plan a trip' },

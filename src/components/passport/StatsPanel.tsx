@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../ui/Text';
 import { CalendarClock, BookOpen } from 'lucide-react-native';
 import Button from '../ui/Button';
 import { tPassportScreen } from '../../localization/screens/PassportScreen';
@@ -7,33 +8,25 @@ import { TripRows } from './TripsPanel';
 import { usePanelStyles } from './Panels.styles';
 import type { PassportCtx } from './usePassportScreen';
 
-/** Stats tab: world map, six numbers and the latest trips. */
+/** Map tab: flat world map, two more numbers and the latest trips. */
 export function StatsPanel({ ctx }: { ctx: PassportCtx }) {
   const { countries, currentLang, onOpenJourney, onOpenPlanner, setSegment, stats, trips } = ctx;
   const styles = usePanelStyles();
   const lang = currentLang === 'tr' ? 'tr-TR' : 'en-US';
-  const tiles: { value: string; label: string; gold?: boolean }[] = [
-    { value: String(stats.countries), label: tPassportScreen('stat_countries', currentLang) },
-    { value: String(stats.continents), label: tPassportScreen('stat_continents', currentLang) },
-    { value: String(stats.trips), label: tPassportScreen('stat_trips', currentLang) },
-  ];
-  if (stats.days > 0) tiles.push({ value: stats.days.toLocaleString(lang), label: tPassportScreen('stat_days', currentLang) });
-  if (stats.farthestKm !== null) tiles.push({ value: stats.farthestKm.toLocaleString(lang), label: tPassportScreen('stat_farthest', currentLang) });
-  tiles.push({ value: `%${stats.percent.toLocaleString(lang)}`, label: tPassportScreen('stat_world', currentLang), gold: true });
+  const tiles = [{ value: String(stats.trips), label: tPassportScreen('stat_trips', currentLang) }];
+  if (stats.farthestKm !== null) tiles.push({ value: `${stats.farthestKm.toLocaleString(lang)} km`, label: tPassportScreen('stat_farthest', currentLang) });
 
   return (
     <View>
       <View style={styles.mapCard}>
         <PassportMiniMap countries={countries} />
-        <View style={styles.mapFooter}>
-          <Text style={styles.mapCaption}>{tPassportScreen('world_reach', currentLang, { percent: stats.percent.toLocaleString(lang) })}</Text>
-        </View>
+        <Text style={styles.mapCaption}>{tPassportScreen('world_reach', currentLang, { percent: stats.percent.toLocaleString(lang) })}</Text>
       </View>
 
       <View style={styles.tileGrid}>
         {tiles.map((tile) => (
           <View key={tile.label} style={styles.tile}>
-            <Text style={[styles.tileNumber, tile.gold && styles.tileNumberGold]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+            <Text style={styles.tileNumber} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
               {tile.value}
             </Text>
             <Text style={styles.tileLabel} numberOfLines={1}>{tile.label}</Text>

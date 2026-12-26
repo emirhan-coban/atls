@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Dimensions, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Dimensions, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
@@ -97,7 +97,7 @@ export default function JourneyStoryModal({ visible, onClose, countries, profile
 
         <View style={styles.stage}>
           <View ref={cardRef} collapsable={false} style={{ width: cardWidth, height: cardHeight }}>
-            <LinearGradient colors={['#0B1220', '#14233F', '#2A1B05']} style={styles.card}>
+            <View style={styles.card}>
               <View key={run} style={styles.cardInner}>
                 <View style={styles.brandRow}>
                   <Animated.Text entering={FadeIn.duration(500)} style={styles.brand}>
@@ -150,7 +150,7 @@ export default function JourneyStoryModal({ visible, onClose, countries, profile
                   ) : null}
                 </Animated.View>
               </View>
-            </LinearGradient>
+            </View>
           </View>
         </View>
 
@@ -165,7 +165,7 @@ export default function JourneyStoryModal({ visible, onClose, countries, profile
             style={[styles.primaryBtn, (!ready || sharing) && { opacity: 0.5 }]}
             activeOpacity={0.85}
           >
-            <Share2 size={16} color={colors.gold.onGold} />
+            <Share2 size={16} color={colors.accent.onAccent} />
             <Text style={styles.primaryText}>{tJourneyStoryModal('share_as_story', currentLang)}</Text>
           </TouchableOpacity>
         </View>
@@ -187,30 +187,33 @@ function Fact({ value, label, styles }: { value: string; label: string; styles: 
   );
 }
 
+// The shared picture keeps its own colours, so it looks the same in either theme
+const CARD = { petrol: '#0E6A6C', ink: '#FFFFFF', soft: '#D3E8E5' };
+
 const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.canvas.base },
     topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 20, paddingBottom: 8 },
-    topTitle: { fontSize: 18, color: colors.text.primary, fontFamily: fonts.display },
+    topTitle: { fontSize: 15, color: colors.text.primary, fontFamily: fonts.display },
     closeBtn: {
       width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
       backgroundColor: colors.glass.fill,
     },
     stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-    card: { flex: 1, borderRadius: 28, overflow: 'hidden' },
+    card: { flex: 1, backgroundColor: CARD.petrol, borderRadius: 28, overflow: 'hidden' },
     cardInner: { flex: 1, padding: 24, justifyContent: 'space-between' },
     brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    brand: { fontSize: 22, color: '#F3C766', fontFamily: fonts.display },
-    storeHint: { fontSize: 11, color: 'rgba(255,255,255,0.6)' },
+    brand: { fontSize: 18, color: CARD.ink, fontFamily: fonts.display },
+    storeHint: { fontSize: 11, color: CARD.soft },
     hero: { alignItems: 'center', gap: 4 },
-    eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 2.5, color: 'rgba(255,255,255,0.7)' },
-    percent: { fontSize: 76, color: '#FFFFFF', fontFamily: fonts.display },
+    eyebrow: { fontSize: 17, fontFamily: fonts.bodyMedium, color: CARD.soft },
+    percent: { fontSize: 62, color: CARD.ink, fontFamily: fonts.display },
     reel: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, minHeight: 120 },
     flag: { fontSize: 30 },
     facts: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
     fact: { flex: 1, alignItems: 'center', gap: 2 },
-    factValue: { fontSize: 22, color: '#F3C766', fontFamily: fonts.display },
-    factLabel: { fontSize: 11, color: 'rgba(255,255,255,0.7)', textAlign: 'center' },
+    factValue: { fontSize: 18, color: CARD.ink, fontFamily: fonts.display },
+    factLabel: { fontSize: 11, color: CARD.soft, textAlign: 'center' },
     actions: { flexDirection: 'row', gap: 12, padding: 20 },
     secondaryBtn: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 52, paddingHorizontal: 18,
@@ -219,8 +222,8 @@ const useStyles = makeStyles((colors) =>
     secondaryText: { fontSize: 14, fontWeight: '700', color: colors.text.primary },
     primaryBtn: {
       flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 52,
-      borderRadius: 16, backgroundColor: colors.gold.base,
+      borderRadius: 16, backgroundColor: colors.accent.base,
     },
-    primaryText: { fontSize: 15, fontWeight: '800', color: colors.gold.onGold },
+    primaryText: { fontSize: 15, fontWeight: '800', color: colors.accent.onAccent },
   })
 );

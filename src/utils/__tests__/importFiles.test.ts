@@ -14,7 +14,6 @@ jest.mock('../../services/storageService', () => ({
   storageService: { addCountry: jest.fn(async () => {}), saveTrip: jest.fn(async () => {}) },
   enrichCountry: (c: object) => c,
 }));
-jest.mock('../../stores/useCelebrationStore', () => ({ useCelebrationStore: { getState: () => ({ burstConfetti: jest.fn() }) } }));
 
 const picker = DocumentPicker.getDocumentAsync as jest.Mock;
 const pick = (text: string, size = text.length) => {

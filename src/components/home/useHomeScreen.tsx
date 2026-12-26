@@ -1,22 +1,18 @@
 import { useReduceMotion } from '../../utils/useReduceMotion';
 import { useTheme } from '../../theme/ThemeContext';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text } from 'react-native';
-import * as Haptics from 'expo-haptics';
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
 import { GlobeHandle } from '../../globe/GlobeView';
-import { SheetHandle, SnapName } from '../../globe/HomeSheet';
-import { resolveCountry } from '../../globe/CountryPanel';
+import { SheetHandle, SnapName, sheetSnaps } from '../../globe/HomeSheet';
 import { createCelebrationDetector, createCelebrationQueue } from '../../globe/celebration';
 import { resolveHomeCountry } from '../../globe/homeCountry';
-import { shortenName } from '../../globe/countryNames';
 import { useCountryStore } from '../../stores/useCountryStore';
-import { useCelebrationStore } from '../../stores/useCelebrationStore';
+import { useTripStore } from '../../stores/useTripStore';
 import { availableCatalog } from '../../data/travelData';
-import { Country } from '../../stores/types';
 import { useStyles } from '../HomeScreen.styles';
-import { tHomeScreen } from '../../localization/screens/HomeScreen';
-import { StatusFilter, HomeScreenProps, DOCK, useAppIsActive } from './shared';
+import { buildPostcards, newestMarkedIso } from '../../utils/postcards';
+import { useTabBarHeight } from '../BottomNav';
+import { HomeScreenProps, useAppIsActive } from './shared';
 
 export function useHomeScreen({
   countries,
@@ -41,45 +37,22 @@ export function useHomeScreen({
   const { colors } = useTheme();
   const reduceMotion = useReduceMotion();
   const styles = useStyles();
-  const [countryCardIndex, setCountryCardIndex] = useState(0);
-  const [activeFilter, setActiveFilter] = useState<StatusFilter>('all');
+  const dock = useTabBarHeight();
+  const trips = useTripStore((s) => s.trips);
 
-  const markedCountries = countries.filter((c) => c.status === 'visited' || c.status === 'lived');
-  const hasCountries = markedCountries.length > 0;
-  const currentMarkedCountry = hasCountries
-    ? markedCountries[countryCardIndex % markedCountries.length]
-    : null;
-
-  // Newest trips first: by year, then month. Countries without a year go last.
-  const dateKey = (c: Country) => Number(c.visitedYear || c.year || 0) * 100 + Number(c.visitedMonth || c.month || 0);
-  const recent = [...markedCountries].sort((x, y) => dateKey(y) - dateKey(x)).slice(0, 4);
+  const recent = useMemo(() => buildPostcards(countries, trips).slice(0, 4), [countries, trips]);
+  const flagIso = useMemo(() => newestMarkedIso(countries, trips), [countries, trips]);
 
   const visitedCount = countries.filter((c) => c.status === 'visited').length;
   const livedCount = countries.filter((c) => c.status === 'lived').length;
   const wantCount = countries.filter((c) => c.status === 'want').length;
-  const totalMarked = visitedCount + livedCount;
-  const earthPercentage = ((totalMarked / availableCatalog.length) * 100).toFixed(1);
-
-  const handleNextCountry = () => {
-    if (markedCountries.length <= 1) return;
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    setCountryCardIndex((prev) => (prev + 1) % markedCountries.length);
-  };
-
-  const handlePrevCountry = () => {
-    if (markedCountries.length <= 1) return;
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    setCountryCardIndex((prev) => (prev - 1 + markedCountries.length) % markedCountries.length);
-  };
-
-  const handleFilterPress = (filter: StatusFilter) => {
-    Haptics.selectionAsync();
-    setActiveFilter((prev) => (prev === filter ? 'all' : filter));
-  };
 
   // ---- Globe + bottom sheet ----
   const [area, setArea] = useState({ w: 0, h: 0 });
   const [selectedIso, setSelectedIso] = useState<string | null>(null);
+  /** The country that was just marked: the sheet offers to make its postcard. */
+  const [postcardIso, setPostcardIso] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [sheetName, setSheetName] = useState<SnapName>('peek');
   const [introDone, setIntroDone] = useState(false);
   const globeRef = useRef<GlobeHandle>(null);
@@ -95,53 +68,57 @@ export function useHomeScreen({
   }, [isActive]);
   const appActive = useAppIsActive();
 
-  const sheetArea = Math.max(area.h - DOCK, 0);
-  const peekH = Math.max(112, Math.round(sheetArea * 0.16));
-  const halfH = Math.round(sheetArea * 0.55);
+  const { peek: peekH, half: halfH } = sheetSnaps(area.h - dock);
   // The globe rides up with the sheet (up to half) so it stays in the clear part of the screen
-  const extraLift = useDerivedValue(() => Math.min(Math.max((sheetVisible.value - DOCK - peekH) * 0.5, 0), (halfH - peekH) * 0.5));
+  const extraLift = useDerivedValue(() => Math.min(Math.max((sheetVisible.value - dock - peekH) * 0.5, 0), (halfH - peekH) * 0.5));
 
   const homeTarget = useMemo(() => resolveHomeCountry(profile, availableCatalog), [profile]);
   const running = isActive && appActive && !isCovered;
   const celebrationsVisible = running && !isModalOpen && introDone;
 
   const selectCountry = useCallback((iso: string) => {
-    if (!selectedIso) returnSnap.current = sheetRef.current?.current() ?? 'peek';
+    if (!selectedIso && !postcardIso) returnSnap.current = sheetRef.current?.current() ?? 'peek';
+    setPostcardIso(null);
     setSelectedIso(iso);
     sheetRef.current?.snapTo('half');
     globeRef.current?.flyTo(iso);
-  }, [selectedIso]);
+  }, [selectedIso, postcardIso]);
 
   const closeCountry = useCallback(() => {
     setSelectedIso(null);
+    setPostcardIso(null);
     sheetRef.current?.snapTo(returnSnap.current);
     globeRef.current?.glideHome();
   }, []);
 
   const handleSnapChange = useCallback((name: SnapName) => {
     setSheetName(name);
-    if (name === 'peek' && selectedIso) {
+    if (name === 'peek' && (selectedIso || postcardIso)) {
       setSelectedIso(null);
+      setPostcardIso(null);
       globeRef.current?.glideHome();
     }
-  }, [selectedIso]);
+  }, [selectedIso, postcardIso]);
 
   // Celebrations: diff the store, ignore hydration and bulk loads, queue while Home is hidden
   const [queue] = useState(createCelebrationQueue);
   const playing = useRef(false);
   const visibleRef = useRef(celebrationsVisible);
-  const lastConfetti = useRef(0);
   const flushRef = useRef<() => void>(() => {});
   const flush = useCallback(() => {
     if (playing.current) return;
     const next = queue.next(visibleRef.current);
     if (!next) return;
     playing.current = true;
+    if (next.status !== 'want') {
+      // the country gets the stage: globe zooms in, sheet offers the postcard
+      returnSnap.current = 'peek';
+      setSearchOpen(false);
+      setSelectedIso(null);
+      setPostcardIso(next.id);
+      sheetRef.current?.snapTo('half');
+    }
     globeRef.current?.celebrate(next.id, next.status, () => {
-      // the add flow already bursts confetti itself; only add one when nothing just did
-      if (next.status !== 'want' && Date.now() - lastConfetti.current > 3000) {
-        useCelebrationStore.getState().burstConfetti();
-      }
       playing.current = false;
       flushRef.current();
     });
@@ -164,33 +141,10 @@ export function useHomeScreen({
         flush();
       }
     });
-    const unsubConfetti = useCelebrationStore.subscribe(() => {
-      lastConfetti.current = Date.now();
-    });
-    return () => {
-      unsubCountries();
-      unsubConfetti();
-    };
+    return unsubCountries;
   }, [queue, flush]);
 
-  const selectedInfo = selectedIso ? resolveCountry(selectedIso) : null;
-  const peekSummary = (
-    <View style={styles.peekRow}>
-      {selectedInfo ? (
-        <Text style={styles.peekText} numberOfLines={1}>
-          {`${selectedInfo.flag} ${shortenName(currentLang === 'tr' ? selectedInfo.nameTr : selectedInfo.name)}`}
-        </Text>
-      ) : (
-        <>
-          <View style={styles.peekItem}><View style={[styles.statusDot, { backgroundColor: colors.status.visited.color }]} /><Text style={styles.peekText}>{`${visitedCount} ${tHomeScreen('visited', currentLang)}`}</Text></View>
-          <View style={styles.peekItem}><View style={[styles.statusDot, { backgroundColor: colors.status.lived.color }]} /><Text style={styles.peekText}>{`${livedCount} ${tHomeScreen('lived', currentLang)}`}</Text></View>
-          <View style={styles.peekItem}><View style={[styles.statusDot, { backgroundColor: colors.gold.base }]} /><Text style={styles.peekText}>{`${wantCount} ${tHomeScreen('wishlist', currentLang)}`}</Text></View>
-        </>
-      )}
-    </View>
-  );
-
-  return { activeFilter, area, closeCountry, colors, countries, countryCardIndex, currentLang, currentMarkedCountry, earthPercentage, extraLift, gestureEpoch, globeRef, handleFilterPress, handleNextCountry, handlePrevCountry, handleSnapChange, hasCountries, homeTarget, introDone, livedCount, markedCountries, onEditCountry, onNavigateToExplore, onNavigateToPassport, onOpenAddModal, onOpenGame, onOpenJourney, onOpenPlanner, onSelectCountry, peekH, peekSummary, recent, reduceMotion, running, selectCountry, selectedIso, setArea, setIntroDone, sheetName, sheetRef, sheetVisible, styles, t, totalMarked, tripCount, visitedCount, wantCount };
+  return { area, closeCountry, colors, countries, currentLang, dock, extraLift, flagIso, gestureEpoch, globeRef, handleSnapChange, homeTarget, introDone, livedCount, onEditCountry, onNavigateToExplore, onNavigateToPassport, onOpenAddModal, onOpenGame, onOpenJourney, onOpenPlanner, onSelectCountry, peekH, postcardIso, recent, reduceMotion, running, searchOpen, selectCountry, selectedIso, setArea, setIntroDone, setSearchOpen, sheetName, sheetRef, sheetVisible, styles, t, tripCount, visitedCount, wantCount };
 }
 
 export type HomeCtx = ReturnType<typeof useHomeScreen>;

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Modal, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Modal, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
@@ -166,7 +167,7 @@ export default function CompareModal({ visible, onClose, countries, profile, cur
 function Section({ styles, title, flags, empty }: { styles: ReturnType<typeof useStyles>; title: string; flags: string[]; empty: string }) {
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title.toUpperCase()}</Text>
+      <Text style={styles.sectionTitle}>{title}</Text>
       {flags.length ? (
         <View style={styles.flags}>
           {flags.map((f, i) => (
@@ -186,7 +187,7 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.canvas.base },
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 20, paddingBottom: 8 },
-    title: { fontSize: 26, color: colors.text.primary, fontFamily: fonts.display },
+    title: { fontSize: 21, color: colors.text.primary, fontFamily: fonts.display },
     closeBtn: {
       width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
       backgroundColor: colors.glass.fill,
@@ -194,13 +195,13 @@ const useStyles = makeStyles((colors) =>
     body: { padding: 20, gap: 14 },
     lead: { fontSize: 15, lineHeight: 22, color: colors.text.secondary },
     hero: { alignItems: 'center', gap: 4, paddingVertical: 12 },
-    overlap: { fontSize: 72, color: colors.gold.base, fontFamily: fonts.display },
+    overlap: { fontSize: 59, color: colors.accent.base, fontFamily: fonts.display },
     heroSub: { fontSize: 14, color: colors.text.secondary },
     section: {
       gap: 10, padding: 16, borderRadius: 20, backgroundColor: colors.panel.base,
       borderWidth: 1, borderColor: colors.glass.hairline,
     },
-    sectionTitle: { fontSize: 10, fontWeight: '800', letterSpacing: 1.1, color: colors.gold.base, marginTop: 6 },
+    sectionTitle: { fontSize: 12, fontWeight: '800', color: colors.accent.base, marginTop: 6 },
     flags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     flag: { fontSize: 28 },
     empty: { fontSize: 13, color: colors.text.muted },

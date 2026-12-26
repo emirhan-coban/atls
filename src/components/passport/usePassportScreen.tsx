@@ -7,13 +7,13 @@ import { jt } from '../../localization/journey';
 import { useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { PASSPORT_THEMES, PassportThemeKey } from '../../theme/passportThemes';
 import { Country } from '../../stores/types';
 import { getDynamicLocation } from '../../utils/locationHelper';
 import { useStyles } from '../PassportScreen.styles';
 import { PassportScreenProps, PassportSegment } from './shared';
 import { availableCatalog } from '../../data/travelData';
 import { resolveHomeCountry } from '../../globe/homeCountry';
+import { buildPostcards, newestMarkedIso } from '../../utils/postcards';
 import { computePassportStats, sortTripsNewestFirst } from '../../utils/passportStats';
 
 export function usePassportScreen({
@@ -34,6 +34,7 @@ export function usePassportScreen({
   currentLang,
   onToggleLang,
   isAccountModalOpen: isAccountModalOpenExternal,
+  onOpenAccountModal,
   onCloseAccountModal: onCloseAccountModalExternal,
 }: PassportScreenProps) {
   const { colors } = useTheme();
@@ -82,7 +83,7 @@ export function usePassportScreen({
 
   const themePreference = useAppStore((state) => state.themePreference);
   const setThemePreference = useAppStore((state) => state.setThemePreference);
-  const [segment, setSegment] = useState<PassportSegment>('stats');
+  const [segment, setSegment] = useState<PassportSegment>('postcards');
   const [activeTab, setActiveTab] = useState('visited');
   const [isEditing, setIsEditing] = useState(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
@@ -94,14 +95,12 @@ export function usePassportScreen({
     }
     setInternalAccountModalOpen(val);
   };
+  const openAccount = () => (onOpenAccountModal ? onOpenAccountModal() : setInternalAccountModalOpen(true));
   const [selectedCountryToEdit, setSelectedCountryToEdit] = useState<Country | null>(null);
 
   const visitedCountries = countries.filter((c) => c.status === 'visited');
   const livedCountries = countries.filter((c) => c.status === 'lived');
   const wantCountries = countries.filter((c) => c.status === 'want');
-
-  const currentThemeKey = profile?.passportTheme || 'classic_navy';
-  const currentTheme = PASSPORT_THEMES[currentThemeKey as PassportThemeKey] || PASSPORT_THEMES.classic_navy;
 
   // Dynamic MRZ Code based on profile
   const cleanNameForMrz = (profile.name || 'TRAVELER')
@@ -144,9 +143,11 @@ export function usePassportScreen({
     () => computePassportStats(countries, allTrips, homeIso, availableCatalog.length),
     [countries, allTrips, homeIso]
   );
+  const postcards = useMemo(() => buildPostcards(countries, allTrips), [countries, allTrips]);
+  const flagIso = useMemo(() => newestMarkedIso(countries, allTrips), [countries, allTrips]);
   const trips = useMemo(() => sortTripsNewestFirst(allTrips), [allTrips]);
 
-  return { activeTab, segment, setSegment, setActiveTab, stats, trips, colors, countries, currentLang, currentTheme, getFilteredList, handleExport, handleImport, handleShare, handleTabPress, isAccountModalOpen, isEditProfileOpen, isEditing, livedCountries, locationInfo, mrzCodeString, onCreateAccount, onDeleteAccount, onLogout, onOpenAddModal, onOpenJourney, onOpenPlanner, onRemoveCountry, onSelectCountry, onUpdateCountry, onUpdateProfile, profile, selectedCountryToEdit, setIsAccountModalOpen, setIsEditProfileOpen, setIsEditing, setSelectedCountryToEdit, setThemePreference, styles, t, themePreference, visitedCountries, wantCountries };
+  return { activeTab, flagIso, segment, setSegment, setActiveTab, stats, trips, colors, countries, currentLang, getFilteredList, handleExport, handleImport, handleShare, handleTabPress, isAccountModalOpen, isEditProfileOpen, isEditing, livedCountries, locationInfo, mrzCodeString, onToggleLang, openAccount, postcards, onCreateAccount, onDeleteAccount, onLogout, onOpenAddModal, onOpenJourney, onOpenPlanner, onRemoveCountry, onSelectCountry, onUpdateCountry, onUpdateProfile, profile, selectedCountryToEdit, setIsAccountModalOpen, setIsEditProfileOpen, setIsEditing, setSelectedCountryToEdit, setThemePreference, styles, t, themePreference, visitedCountries, wantCountries };
 }
 
 export type PassportCtx = ReturnType<typeof usePassportScreen>;

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Dimensions, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { Search } from 'lucide-react-native';
@@ -118,7 +119,7 @@ export default function RoutesExplorer({ countries, currentLang, onAddToWishlist
                     <Text style={styles.pickFlagBg}>{entry.flag}</Text>
                   </LinearGradient>
                 )}
-                <LinearGradient colors={['transparent', 'rgba(9,11,14,0.85)']} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['transparent', 'rgba(11,23,24,0.85)']} style={StyleSheet.absoluteFill} />
                 <View style={styles.pickText}>
                   <Text style={styles.pickName} numberOfLines={1}>{entry.flag} {getLocalizedCountryName(entry, currentLang)}</Text>
                   <Text style={styles.pickMeta}>{p.temp}° · {visaLabel(p.visa, currentLang)}</Text>
@@ -166,7 +167,7 @@ export default function RoutesExplorer({ countries, currentLang, onAddToWishlist
             const photo = photoOf(d.id);
             const facts = getCountryFacts(d.id);
             const group = facts ? visaGroup(facts.visa.status) : null;
-            const dot = group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.gold.base : null;
+            const dot = group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.accent.base : null;
             const status = statusById.get(d.id);
             return (
               <TouchableOpacity key={d.id} style={styles.card} activeOpacity={0.88} onPress={() => openCountry(d.id)} accessibilityRole="button" accessibilityLabel={currentLang === 'tr' ? d.nameTr : d.name}>
@@ -177,7 +178,7 @@ export default function RoutesExplorer({ countries, currentLang, onAddToWishlist
                     <Text style={styles.cardFlagBg}>{d.flag}</Text>
                   </LinearGradient>
                 )}
-                <LinearGradient colors={['rgba(0,0,0,0.05)', 'rgba(9,11,14,0.88)']} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['rgba(0,0,0,0.05)', 'rgba(11,23,24,0.88)']} style={StyleSheet.absoluteFill} />
                 {status && (status === 'visited' || status === 'lived' || status === 'want') && (
                   <View style={styles.statusBadge}>
                     <Text style={styles.statusBadgeText}>{status === 'want' ? '♡' : '✓'}</Text>
@@ -216,20 +217,20 @@ export default function RoutesExplorer({ countries, currentLang, onAddToWishlist
 }
 
 /** Fixed dark tones: white text on top must read in the light theme too. */
-const FALLBACK_GRADIENT = ['#3B4456', '#161A22'] as const;
+const FALLBACK_GRADIENT = ['#1B8486', '#0F2E30'] as const;
 
 const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     wrap: { gap: 14 },
     center: { alignItems: 'center', justifyContent: 'center' },
     sectionHead: { gap: 2, marginTop: 6 },
-    sectionTitle: { fontSize: 36, lineHeight: 40, color: colors.text.primary, fontFamily: fonts.display },
+    sectionTitle: { fontSize: 30, lineHeight: 36, color: colors.text.primary, fontFamily: fonts.display },
     sectionSub: { fontSize: 13, lineHeight: 18, color: colors.text.secondary },
     pickRow: { gap: 12, paddingRight: 8 },
     pick: { width: 150, height: 190, borderRadius: 22, overflow: 'hidden', backgroundColor: colors.canvas.surface },
     pickFlagBg: { fontSize: 70, opacity: 0.35 },
     pickText: { position: 'absolute', left: 12, right: 12, bottom: 12, gap: 2 },
-    pickName: { color: '#FFFFFF', fontSize: 20, lineHeight: 23, fontFamily: fonts.display },
+    pickName: { color: '#FFFFFF', fontSize: 16, lineHeight: 21, fontFamily: fonts.display },
     pickMeta: { color: 'rgba(255,255,255,0.85)', fontSize: 12, fontWeight: '700' },
     searchBox: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, height: 48, borderRadius: 16, backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline },
     searchInput: { flex: 1, fontSize: 15, color: colors.text.primary },
@@ -238,12 +239,12 @@ const useStyles = makeStyles((colors) =>
     card: { width: CARD_WIDTH, height: CARD_WIDTH * 1.25, borderRadius: 22, overflow: 'hidden', backgroundColor: colors.canvas.surface },
     cardFlagBg: { fontSize: 84, opacity: 0.35 },
     cardText: { position: 'absolute', left: 12, right: 12, bottom: 12, gap: 2 },
-    cardName: { color: '#FFFFFF', fontSize: 24, lineHeight: 27, fontFamily: fonts.display },
+    cardName: { color: '#FFFFFF', fontSize: 20, lineHeight: 24, fontFamily: fonts.display },
     cardTag: { color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: '600' },
     cardMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
     cardDot: { width: 7, height: 7, borderRadius: 4 },
     cardMetaText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
-    statusBadge: { position: 'absolute', top: 10, right: 10, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(9,11,14,0.6)' },
+    statusBadge: { position: 'absolute', top: 10, right: 10, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(11,23,24,0.6)' },
     statusBadgeText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
     more: { alignSelf: 'center' },
   })

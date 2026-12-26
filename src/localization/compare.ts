@@ -13,7 +13,7 @@ const strings = {
   send: { tr: 'Pasaportumu gönder', en: 'Send my passport' },
   copied: { tr: 'Kopyalandı', en: 'Copied' },
   copy: { tr: 'Mesajı kopyala', en: 'Copy message' },
-  from_friend: { tr: 'ARKADAŞINDAN GELDİ Mİ?', en: 'GOT ONE FROM A FRIEND?' },
+  from_friend: { tr: 'Arkadaşından geldi mi?', en: 'Got one from a friend?' },
   paste: { tr: 'Mesajı, bağlantıyı ya da kodu buraya yapıştır', en: 'Paste the message, link or code here' },
   compare: { tr: 'Karşılaştır', en: 'Compare' },
   newer: {

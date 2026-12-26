@@ -24,14 +24,14 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'baseline',
   },
   logoText: {
-    fontSize: 35,
+    fontSize: 29,
     color: colors.text.primary,
     letterSpacing: -0.8,
     fontFamily: fonts.displayHeavy,
   },
   logoDot: {
-    fontSize: 35,
-    color: colors.gold.base,
+    fontSize: 29,
+    color: colors.accent.base,
     fontFamily: fonts.displayHeavy,
   },
   langPill: {
@@ -48,7 +48,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   langPillText: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   keyboardContainer: {
     flex: 1,
@@ -62,8 +62,8 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 24,
   },
   mainTitle: {
-    fontSize: 40,
-    lineHeight: 44,
+    fontSize: 33,
+    lineHeight: 40,
     fontFamily: fonts.display,
     color: colors.text.primary,
     letterSpacing: -0.6,
@@ -117,7 +117,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     borderColor: colors.glass.hairline,
   },
   inputBoxFocused: {
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
     backgroundColor: colors.panel.raised,
   },
   input: {
@@ -183,10 +183,10 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     borderRadius: 22,
     marginTop: 8,
-    shadowColor: colors.gold.base,
+    shadowColor: colors.accent.base,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35,
     shadowRadius: 10,
@@ -214,7 +214,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   securityText: {
     fontSize: 11,
     fontWeight: '700',
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   dividerRow: {
     flexDirection: 'row',
@@ -267,7 +267,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     justifyContent: 'center',
   },
   guestBtnText: {
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -290,12 +290,12 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
     borderWidth: 1.5,
-    borderColor: colors.gold.glow,
+    borderColor: colors.accent.glow,
   },
   emailBadge: {
     flexDirection: 'row',
@@ -336,11 +336,11 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'center',
   },
   otpBoxFilled: {
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
     backgroundColor: colors.panel.raised,
   },
   otpBoxFocused: {
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
     backgroundColor: colors.panel.raised,
   },
   otpInput: {
@@ -365,7 +365,7 @@ export const useStyles = makeStyles((colors) => StyleSheet.create({
   resendBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   timerText: {
     fontSize: 13,

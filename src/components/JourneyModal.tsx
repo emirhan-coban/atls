@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Image, Modal, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Modal, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Calendar, ChevronRight, Minus, Plus, Share2, Star, Target, X } from 'lucide-react-native';
@@ -98,8 +99,8 @@ export default function JourneyModal({
         <Star
           key={n}
           size={12}
-          color={colors.gold.base}
-          fill={n <= rating ? colors.gold.base : 'transparent'}
+          color={colors.accent.base}
+          fill={n <= rating ? colors.accent.base : 'transparent'}
           strokeWidth={1.8}
         />
       ))}
@@ -209,7 +210,7 @@ export default function JourneyModal({
 
               <View style={styles.card}>
                 <View style={styles.goalHeader}>
-                  <Target size={14} color={colors.gold.base} />
+                  <Target size={14} color={colors.accent.base} />
                   <Text style={styles.cardLabel}>
                     {jt('goalTitle', currentLang)} {thisYear}
                   </Text>
@@ -297,7 +298,7 @@ export default function JourneyModal({
                 <View style={styles.card}>
                   {stats.firstTrip && (
                     <View style={styles.factRow}>
-                      <Calendar size={14} color={colors.gold.base} />
+                      <Calendar size={14} color={colors.accent.base} />
                       <Text style={styles.factText}>
                         {jt('firstTrip', currentLang)}: {nameOf(stats.firstTrip.countryId)}, {stats.firstTrip.year}
                       </Text>
@@ -305,7 +306,7 @@ export default function JourneyModal({
                   )}
                   {stats.lastTrip && (
                     <View style={styles.factRow}>
-                      <Calendar size={14} color={colors.gold.base} />
+                      <Calendar size={14} color={colors.accent.base} />
                       <Text style={styles.factText}>
                         {jt('lastTrip', currentLang)}: {nameOf(stats.lastTrip.countryId)}, {stats.lastTrip.year}
                       </Text>
@@ -313,7 +314,7 @@ export default function JourneyModal({
                   )}
                   {stats.averageRating !== null && (
                     <View style={styles.factRow}>
-                      <Star size={14} color={colors.gold.base} fill={colors.gold.base} />
+                      <Star size={14} color={colors.accent.base} fill={colors.accent.base} />
                       <Text style={styles.factText}>
                         {jt('avgRating', currentLang)}: {stats.averageRating}
                       </Text>
@@ -336,7 +337,7 @@ export default function JourneyModal({
                     const ok = await setMemoryReminders(value);
                     if (value && !ok) Alert.alert(jt('memoryReminders', currentLang), jt('memoryDenied', currentLang));
                   }}
-                  trackColor={{ true: colors.gold.base, false: colors.glass.hairline }}
+                  trackColor={{ true: colors.accent.base, false: colors.glass.hairline }}
                 />
               </View>
             </>
@@ -390,7 +391,7 @@ const useStyles = makeStyles((colors) =>
       paddingTop: 22,
       paddingBottom: 12,
     },
-    title: { fontSize: 35, color: colors.text.primary, fontFamily: fonts.display },
+    title: { fontSize: 29, color: colors.text.primary, fontFamily: fonts.display },
     closeBtn: {
       width: 34,
       height: 34,
@@ -403,7 +404,7 @@ const useStyles = makeStyles((colors) =>
     content: { paddingHorizontal: layout.screen, paddingBottom: 40, gap: layout.section },
     addBtn: { alignSelf: 'flex-start' },
     yearBlock: { gap: 10 },
-    yearHeading: { fontSize: 25, color: colors.text.primary, fontFamily: fonts.display, marginTop: 8 },
+    yearHeading: { fontSize: 20, color: colors.text.primary, fontFamily: fonts.display, marginTop: 8 },
     tripCard: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -418,7 +419,7 @@ const useStyles = makeStyles((colors) =>
     tripBody: { flex: 1, gap: 3 },
     tripCountry: { fontSize: 16, fontWeight: '800', color: colors.text.primary },
     tripMeta: { fontSize: 12, fontWeight: '600', color: colors.text.secondary },
-    tripCities: { fontSize: 12, fontWeight: '600', color: colors.gold.base },
+    tripCities: { fontSize: 12, fontWeight: '600', color: colors.accent.base },
     tripNotes: { fontSize: 13, color: colors.text.soft, marginTop: 2 },
     thumbRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
     thumb: { width: 46, height: 46, borderRadius: 10, backgroundColor: colors.glass.fillStrong },
@@ -433,11 +434,11 @@ const useStyles = makeStyles((colors) =>
       borderColor: colors.glass.hairline,
       gap: 10,
     },
-    cardLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary },
+    cardLabel: { fontSize: 12, fontWeight: '800', color: colors.text.secondary },
     cardHint: { fontSize: 13, color: colors.text.secondary },
-    levelName: { fontSize: 32, color: colors.text.primary, fontFamily: fonts.display },
+    levelName: { fontSize: 26, color: colors.text.primary, fontFamily: fonts.display },
     track: { height: 8, borderRadius: 4, backgroundColor: colors.glass.fillStrong, overflow: 'hidden' },
-    trackFill: { height: '100%', borderRadius: 4, backgroundColor: colors.gold.base },
+    trackFill: { height: '100%', borderRadius: 4, backgroundColor: colors.accent.base },
     goalHeader: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     goalText: { fontSize: 16, fontWeight: '800', color: colors.text.primary },
     goalStepper: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 4 },
@@ -460,11 +461,11 @@ const useStyles = makeStyles((colors) =>
       borderWidth: 1,
       borderColor: colors.glass.hairline,
     },
-    tileValue: { fontSize: 38, color: colors.text.primary, fontFamily: fonts.display },
-    tileLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: colors.text.secondary, marginTop: 2 },
+    tileValue: { fontSize: 31, color: colors.text.primary, fontFamily: fonts.display },
+    tileLabel: { fontSize: 12, fontWeight: '800', color: colors.text.secondary, marginTop: 2 },
     chart: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', height: 120, paddingTop: 8 },
     barCol: { alignItems: 'center', gap: 4 },
-    bar: { width: 22, borderRadius: 8, backgroundColor: colors.gold.base },
+    bar: { width: 22, borderRadius: 8, backgroundColor: colors.accent.base },
     barCount: { fontSize: 11, fontWeight: '800', color: colors.text.secondary },
     barYear: { fontSize: 11, fontWeight: '700', color: colors.text.muted },
     topRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },

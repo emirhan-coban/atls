@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from './ui/Text';
 import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { makeStyles } from '../theme/ThemeContext';
@@ -52,7 +53,7 @@ const useStyles = makeStyles((colors) =>
       borderRadius: 22,
       backgroundColor: colors.canvas.elevated,
       borderWidth: 1,
-      borderColor: colors.gold.border,
+      borderColor: colors.accent.border,
       shadowColor: colors.black,
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.3,
@@ -61,7 +62,7 @@ const useStyles = makeStyles((colors) =>
     },
     emoji: { fontSize: 34 },
     text: { flex: 1 },
-    eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.gold.base },
+    eyebrow: { fontSize: 12, fontWeight: '800', color: colors.accent.base },
     title: { fontSize: 16, fontWeight: '800', color: colors.text.primary },
     desc: { fontSize: 12, color: colors.text.secondary },
   })

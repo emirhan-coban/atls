@@ -1,17 +1,23 @@
-import { ForceDarkTheme } from '../theme/ThemeContext';
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import { Text } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { Search, Plus } from 'lucide-react-native';
 import GlobeView from '../globe/GlobeView';
 import HomeSheet from '../globe/HomeSheet';
 import GlobeOverlay from '../globe/GlobeOverlay';
+import GlobeLegend from '../globe/GlobeLegend';
 import CountryPanel from '../globe/CountryPanel';
 import { useHomeScreen } from './home/useHomeScreen';
 import { RecentList } from './home/RecentList';
 import { TodayStrip } from './home/TodayStrip';
+import { PostcardPrompt } from './home/PostcardPrompt';
 import { DiscoverBanner } from './home/DiscoverBanner';
-import { HomeScreenProps, DOCK } from './home/shared';
+import { HomeScreenProps } from './home/shared';
+import { tHomeScreen } from '../localization/screens/HomeScreen';
+
+/** Room kept free above the resting sheet for the colour legend. */
+const LEGEND_H = 36;
 
 function HomeScreen({
   countries,
@@ -33,7 +39,7 @@ function HomeScreen({
   isModalOpen = false,
   onEditCountry }: HomeScreenProps) {
   const ctx = useHomeScreen({ countries, profile, onOpenAddModal, onSelectCountry, onNavigateToPassport, onNavigateToExplore, t, currentLang, onToggleLang, onOpenAuth, tripCount, onOpenJourney, onOpenPlanner, onOpenGame, isActive, isCovered, isModalOpen, onEditCountry });
-  const { area, closeCountry, colors, extraLift, gestureEpoch, globeRef, handleSnapChange, homeTarget, introDone, peekH, peekSummary, reduceMotion, running, selectCountry, selectedIso, setArea, setIntroDone, sheetName, sheetRef, sheetVisible, styles, totalMarked } = ctx;
+  const { area, closeCountry, colors, dock, extraLift, flagIso, gestureEpoch, globeRef, handleSnapChange, homeTarget, introDone, livedCount, peekH, postcardIso, reduceMotion, running, searchOpen, selectCountry, selectedIso, setArea, setIntroDone, setSearchOpen, sheetName, sheetRef, sheetVisible, styles, visitedCount, wantCount } = ctx;
 
   return (
     <View
@@ -50,82 +56,75 @@ function HomeScreen({
             ref={globeRef}
             countries={countries}
             selectedIso={selectedIso}
+            flagIso={flagIso}
             lang={currentLang}
             running={running}
-            autoSpin={!reduceMotion && !selectedIso && sheetName === 'peek'}
-            bottomInset={peekH + DOCK}
+            autoSpin={!reduceMotion && !selectedIso && !postcardIso && sheetName === 'peek'}
+            bottomInset={peekH + dock + LEGEND_H}
             extraLift={extraLift}
             home={homeTarget}
             onPickCountry={selectCountry}
             onIntroDone={() => setIntroDone(true)}
           />
-          <ForceDarkTheme>
-            <GlobeOverlay markedCount={totalMarked} lang={currentLang} show={introDone} hideStat={Boolean(selectedIso)} onPickCountry={selectCountry} />
-            <View style={[styles.sheetArea, { bottom: 0 }]} pointerEvents="box-none">
-              <HomeSheet ref={sheetRef} areaHeight={area.h} dock={DOCK} epoch={gestureEpoch} peek={peekSummary} visible={sheetVisible} onSnapChange={handleSnapChange}>
-                {selectedIso ? (
-                  <CountryPanel
-                    iso={selectedIso}
-                    countries={countries}
-                    lang={currentLang}
-                    onClose={closeCountry}
-                    onEditStatus={(c) => onEditCountry?.(c)}
-                    onMoreDetails={(iso) => onSelectCountry(iso)}
-                  />
-                ) : (
-                  <>
-        {/* PRIMARY ACTION: add a country (the most used action sits first) */}
-        <TouchableOpacity
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            onOpenAddModal();
-          }}
-          activeOpacity={0.8}
-          style={styles.searchBar}
-        >
-          <View style={styles.searchLeft}>
-            <Search size={18} color={colors.text.secondary} />
-            <Text style={styles.searchPlaceholder}>{t.findCountry}</Text>
+          {introDone && !selectedIso && !postcardIso ? (
+            <GlobeLegend visited={visitedCount} lived={livedCount} want={wantCount} lang={currentLang} bottom={peekH + dock} sheetVisible={sheetVisible} />
+          ) : null}
+          <View style={styles.sheetArea} pointerEvents="box-none">
+            <HomeSheet ref={sheetRef} areaHeight={area.h} dock={dock} epoch={gestureEpoch} visible={sheetVisible} onSnapChange={handleSnapChange}>
+              {postcardIso ? (
+                <PostcardPrompt key={postcardIso} ctx={ctx} iso={postcardIso} />
+              ) : selectedIso ? (
+                <CountryPanel
+                  iso={selectedIso}
+                  countries={countries}
+                  lang={currentLang}
+                  onClose={closeCountry}
+                  onEditStatus={(c) => onEditCountry?.(c)}
+                  onMoreDetails={(iso) => onSelectCountry(iso)}
+                />
+              ) : (
+                <>
+                  <View style={styles.searchRow}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        Haptics.selectionAsync();
+                        sheetRef.current?.snapTo('peek');
+                        setSearchOpen(true);
+                      }}
+                      activeOpacity={0.8}
+                      style={styles.searchBar}
+                      accessibilityRole="search"
+                      accessibilityLabel={tHomeScreen('search_country', currentLang)}
+                    >
+                      <Search size={20} color={colors.text.secondary} />
+                      <Text style={styles.searchPlaceholder}>{tHomeScreen('search_country', currentLang)}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                        onOpenAddModal();
+                      }}
+                      activeOpacity={0.85}
+                      style={styles.plusButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={tHomeScreen('add_country', currentLang)}
+                    >
+                      <Plus size={24} color={colors.accent.onAccent} strokeWidth={2.4} />
+                    </TouchableOpacity>
+                  </View>
+
+                  <TodayStrip ctx={ctx} />
+                  <RecentList ctx={ctx} />
+                  <DiscoverBanner ctx={ctx} />
+                </>
+              )}
+            </HomeSheet>
           </View>
-          <View style={styles.plusButton}>
-            <Plus size={16} color={colors.canvas.raised} strokeWidth={2.5} />
-          </View>
-        </TouchableOpacity>
-
-
-        {/* TODAY: Secret Country result and countdown to the next trip */}
-        <TodayStrip ctx={ctx} />
-
-      {/* SECTION: Recent trips */}
-      <View style={styles.sectionHeader}>
-        <Text style={styles.stampsTitle}>{t.recentArrivals}</Text>
-        <TouchableOpacity onPress={onOpenJourney ?? onNavigateToPassport}>
-          <Text style={styles.viewAllText}>{t.viewAll}</Text>
-        </TouchableOpacity>
-      </View>
-
-      <RecentList ctx={ctx} />
-
-      {/* NEXT MILESTONE BANNER */}
-      {/* GEZGİN REHBERİ: NE YENİR? NE GEZİLİR? DISCOVER BANNER */}
-      <DiscoverBanner ctx={ctx} />
-
-                  </>
-                )}
-              </HomeSheet>
-            </View>
-          </ForceDarkTheme>
+          <GlobeOverlay lang={currentLang} open={searchOpen} onClose={() => setSearchOpen(false)} onPickCountry={selectCountry} />
         </>
       ) : null}
     </View>
   );
 }
 
-function DarkHomeScreen(props: HomeScreenProps) {
-  return (
-    <ForceDarkTheme>
-      <HomeScreen {...props} />
-    </ForceDarkTheme>
-  );
-}
-export default React.memo(DarkHomeScreen);
+export default React.memo(HomeScreen);

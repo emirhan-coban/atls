@@ -5,12 +5,10 @@ import {
   font,
   foregroundStyle,
   gaugeStyle,
-  kerning,
   lineLimit,
   minimumScaleFactor,
   padding,
   shapes,
-  textCase,
   widgetURL,
 } from '@expo/ui/swift-ui/modifiers';
 import { createWidget, type WidgetEnvironment } from 'expo-widgets';
@@ -55,40 +53,36 @@ const GameWidget = (props: GameProps, environment: WidgetEnvironment) => {
 
   // --- home screen, small ---
   const dark = environment.colorScheme !== 'light';
-  const gold = dark ? '#E5A93C' : '#A96C0B';
-  const amber = dark ? '#F59E0B' : '#B45309';
-  const green = dark ? '#34D399' : '#047857';
-  const ink = dark ? '#FFFFFF' : '#1B1A17';
-  const muted = dark ? 'rgba(255,255,255,0.66)' : 'rgba(27,26,23,0.66)';
-  const onGold = dark ? '#090B0E' : '#FFFFFF';
-  const bg = dark
-    ? { type: 'linearGradient' as const, colors: ['#18202C', '#0E1218', '#090B0E'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } }
-    : { type: 'linearGradient' as const, colors: ['#FBF8F1', '#F4EEE1'], startPoint: { x: 0, y: 0 }, endPoint: { x: 1, y: 1 } };
+  const petrol = dark ? '#5CC2BC' : '#0E6A6C';
+  const ink = dark ? '#F4F1EA' : '#0F2E30';
+  const muted = dark ? '#A3B8B7' : '#4B5F61';
+  const onPetrol = dark ? '#06201F' : '#FFFFFF';
+  const bg = dark ? '#0F1E20' : '#FAF8F3';
 
-  const accent = props.state === 'risk' ? amber : props.state === 'won' ? green : props.state === 'lost' ? muted : gold;
+  const accent = props.state === 'lost' ? muted : petrol;
   const label = props.state === 'risk' ? props.cta : props.eyebrow;
   const flameColor = props.state === 'lost' ? muted : accent;
 
   const header = (
     <HStack>
-      <Text modifiers={[font({ size: 9, weight: 'bold' }), kerning(1.2), textCase('uppercase'), foregroundStyle(accent), lineLimit(1)]}>
+      <Text modifiers={[font({ size: 12, weight: 'medium' }), foregroundStyle(accent), lineLimit(1)]}>
         {label}
       </Text>
       <Spacer />
-      {props.state === 'won' ? <Image systemName="checkmark.circle.fill" size={18} color={green} /> : null}
+      {props.state === 'won' ? <Image systemName="checkmark.circle.fill" size={18} color={petrol} /> : null}
       {props.state === 'lost' ? <Image systemName="xmark.circle.fill" size={18} color={muted} /> : null}
     </HStack>
   );
 
   const middle =
     props.state === 'won' ? (
-      <Text modifiers={[font({ size: 50, design: 'serif' }), foregroundStyle(ink)]}>{props.score}</Text>
+      <Text modifiers={[font({ size: 50, weight: 'bold' }), foregroundStyle(ink)]}>{props.score}</Text>
     ) : props.state === 'lost' ? (
-      <Text modifiers={[font({ size: 24, design: 'serif' }), foregroundStyle(ink), lineLimit(2), minimumScaleFactor(0.8)]}>{props.headline}</Text>
+      <Text modifiers={[font({ size: 24, weight: 'bold' }), foregroundStyle(ink), lineLimit(2), minimumScaleFactor(0.8)]}>{props.headline}</Text>
     ) : (
       <HStack spacing={6}>
         <Image systemName="flame.fill" size={32} color={flameColor} />
-        <Text modifiers={[font({ size: 54, design: 'serif' }), foregroundStyle(ink)]}>{String(props.streak)}</Text>
+        <Text modifiers={[font({ size: 54, weight: 'bold' }), foregroundStyle(ink)]}>{String(props.streak)}</Text>
       </HStack>
     );
 
@@ -97,9 +91,9 @@ const GameWidget = (props: GameProps, environment: WidgetEnvironment) => {
       <Text
         modifiers={[
           font({ size: 12, weight: 'bold' }),
-          foregroundStyle(onGold),
+          foregroundStyle(onPetrol),
           padding({ horizontal: 11, vertical: 6 }),
-          background(gold, shapes.capsule()),
+          background(petrol, shapes.capsule()),
         ]}
       >
         {`${props.cta} →`}

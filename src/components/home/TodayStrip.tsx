@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import { makeStyles } from '../../theme/ThemeContext';
 import { fonts } from '../../theme/typography';
@@ -7,26 +8,15 @@ import { availableCatalog, getLocalizedCountryName } from '../../data/travelData
 import { useGameStore } from '../../stores/useGameStore';
 import { usePlanStore } from '../../stores/usePlanStore';
 import { gameProps, tripProps } from '../../widgets/widgetData';
+import { tHomeScreen } from '../../localization/screens/HomeScreen';
 import type { HomeCtx } from './useHomeScreen';
 
 const useStyles = makeStyles((colors) => StyleSheet.create({
-  row: { flexDirection: 'row', gap: 10, marginTop: 16 },
-  tile: {
-    flex: 1,
-    minHeight: 96,
-    borderRadius: 16,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: colors.glass.hairline,
-    backgroundColor: colors.glass.fill,
-  },
-  tileGold: { backgroundColor: colors.gold.tint, borderColor: colors.gold.border },
-  eyebrow: { fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: colors.text.secondary },
-  eyebrowGold: { color: colors.gold.base },
-  big: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, color: colors.text.primary, marginTop: 6 },
-  bigUnit: { fontSize: 14, fontFamily: undefined, fontWeight: '600', color: colors.text.secondary },
-  headline: { fontFamily: fonts.display, fontSize: 18, lineHeight: 22, color: colors.text.primary, marginTop: 6 },
-  sub: { fontSize: 11, color: colors.text.secondary, marginTop: 3 },
+  row: { flexDirection: 'row', gap: 10, marginTop: 14 },
+  tile: { flex: 1, minHeight: 92, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.glass.fill },
+  eyebrow: { fontSize: 13, color: colors.text.secondary },
+  headline: { fontFamily: fonts.display, fontSize: 17, lineHeight: 22, color: colors.text.primary, marginTop: 3 },
+  sub: { fontSize: 12, color: colors.text.secondary, marginTop: 3 },
 }));
 
 /**
@@ -64,46 +54,31 @@ export function TodayStrip({ ctx }: { ctx: HomeCtx }) {
     fn?.();
   };
 
+  const gameHeadline = game.state === 'unplayed' ? tHomeScreen('todays_is_waiting', currentLang) : game.state === 'risk' ? game.cta : game.headline;
+  const gameSub = game.score ? `${game.score} · ${game.sub}` : game.state === 'risk' ? game.headline : game.streak > 0 ? game.sub : '';
+  const tripTitle = trip.kind === 'empty' ? trip.eyebrow : tHomeScreen('trip_to', currentLang, { country: trip.country });
+  const tripHeadline = trip.kind === 'upcoming' ? tHomeScreen(trip.days === 1 ? 'one_day_left' : 'days_left', currentLang, { n: trip.days }) : trip.headline;
+  const tripSub = trip.kind === 'empty' ? trip.suggestionLine || trip.cta : '';
+
+  const tile = (key: string, title: string, headline: string, sub: string, onPress: () => void) => (
+    <TouchableOpacity
+      key={key}
+      accessibilityRole="button"
+      accessibilityLabel={[title, headline, sub].filter(Boolean).join('. ')}
+      onPress={press(onPress)}
+      activeOpacity={0.85}
+      style={styles.tile}
+    >
+      <Text style={styles.eyebrow} numberOfLines={1}>{title}</Text>
+      <Text style={styles.headline} numberOfLines={2}>{headline}</Text>
+      {sub ? <Text style={styles.sub} numberOfLines={2}>{sub}</Text> : null}
+    </TouchableOpacity>
+  );
+
   return (
     <View style={styles.row}>
-      {onOpenGame && (
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel={`${game.eyebrow}. ${game.headline}`}
-          onPress={press(onOpenGame)}
-          activeOpacity={0.85}
-          style={[styles.tile, game.state === 'risk' && styles.tileGold]}
-        >
-          <Text style={[styles.eyebrow, game.state === 'risk' && styles.eyebrowGold]} numberOfLines={1}>{game.eyebrow}</Text>
-          {game.score ? (
-            <Text style={styles.big}>{game.score}</Text>
-          ) : (
-            <Text style={styles.headline} numberOfLines={2}>{game.headline}</Text>
-          )}
-          <Text style={styles.sub} numberOfLines={2}>{game.score ? `${game.headline} · ${game.sub}` : game.sub}</Text>
-        </TouchableOpacity>
-      )}
-      {onOpenPlanner && (
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel={`${trip.eyebrow}. ${trip.headline}`}
-          onPress={press(onOpenPlanner)}
-          activeOpacity={0.85}
-          style={[styles.tile, trip.kind !== 'empty' && styles.tileGold]}
-        >
-          <Text style={[styles.eyebrow, trip.kind !== 'empty' && styles.eyebrowGold]} numberOfLines={1}>{trip.eyebrow}</Text>
-          {trip.kind === 'upcoming' || trip.kind === 'ongoing' ? (
-            <Text style={styles.big}>
-              {trip.days} <Text style={styles.bigUnit}>{trip.unit}</Text>
-            </Text>
-          ) : (
-            <Text style={styles.headline} numberOfLines={2}>{trip.headline}</Text>
-          )}
-          <Text style={styles.sub} numberOfLines={2}>
-            {trip.kind === 'empty' ? trip.suggestionLine || trip.cta : `${trip.flag} ${trip.kind === 'upcoming' ? trip.headline : trip.country}`.trim()}
-          </Text>
-        </TouchableOpacity>
-      )}
+      {onOpenGame ? tile('game', tHomeScreen('secret_country', currentLang), gameHeadline, gameSub, onOpenGame) : null}
+      {onOpenPlanner ? tile('trip', tripTitle, tripHeadline, tripSub, onOpenPlanner) : null}
     </View>
   );
 }

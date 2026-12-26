@@ -1,13 +1,22 @@
 /**
- * Display faces, loaded in App.tsx via @expo-google-fonts/instrument-serif. The family has only a regular and an
- * italic style, so headlines get their weight from size, and the italic is kept for one emphasised word or a subtitle.
- * `displayHeavy` is the same face; it stays as a name so headline styles do not need to change.
+ * Brand faces, loaded in App.tsx: Bricolage Grotesque for headings, DM Sans for everything else.
+ * `displayHeavy` and `displayItalic` are older names: the family has no italic, so an "italic" accent is told apart
+ * by its colour or size only.
  */
 export const fonts = {
-  display: 'InstrumentSerif_400Regular',
-  displayHeavy: 'InstrumentSerif_400Regular',
-  displayItalic: 'InstrumentSerif_400Regular_Italic',
+  display: 'BricolageGrotesque_700Bold',
+  displayHeavy: 'BricolageGrotesque_700Bold',
+  displayItalic: 'BricolageGrotesque_700Bold',
+  body: 'DMSans_400Regular',
+  bodyMedium: 'DMSans_500Medium',
+  bodyBold: 'DMSans_700Bold',
 };
+
+/** The DM Sans file for a font weight. */
+export function bodyFont(weight?: string | number): string {
+  const w = weight === 'bold' ? 700 : Number(weight) || 400;
+  return w >= 600 ? fonts.bodyBold : w >= 500 ? fonts.bodyMedium : fonts.body;
+}
 
 export const typography = {
   fontSize: {

@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import { Text } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -26,7 +27,7 @@ export function HookStep({ ctx }: { ctx: OnboardingCtx }) {
             style={styles.langPill}
             activeOpacity={0.7}
           >
-            <Languages size={12} color={colors.gold.base} />
+            <Languages size={12} color={colors.accent.base} />
             <Text style={styles.langPillText}>{currentLang.toUpperCase()}</Text>
           </TouchableOpacity>
         </View>
@@ -48,7 +49,7 @@ export function HookStep({ ctx }: { ctx: OnboardingCtx }) {
           {/* Headline & Value Proposition */}
           <Animated.View entering={FadeInDown.delay(200).duration(600)} style={styles.hookTextCol}>
             <View style={styles.hookBadge}>
-              <Compass size={12} color={colors.gold.base} strokeWidth={2.5} />
+              <Compass size={12} color={colors.accent.base} strokeWidth={2.5} />
               <Text style={styles.hookBadgeText}>
                 {tOnboardingScreen('digital_world_passport', currentLang)}
               </Text>

@@ -79,7 +79,7 @@ describe('DailyGameCard', () => {
     });
     await wrap(<DailyGameCard currentLang="en" onPress={() => {}} />);
     expect(screen.getByText("Today's country found ✓")).toBeTruthy();
-    expect(screen.getByText('🔥 3-day streak · 2 bonus puzzles waiting for you')).toBeTruthy();
+    expect(screen.getByText('3-day streak · 2 bonus puzzles waiting for you')).toBeTruthy();
   });
 
   it('speaks Turkish when asked', async () => {

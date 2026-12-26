@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../ui/Text';
 import { CheckCircle2, Circle } from 'lucide-react-native';
 import type { AuthCtx } from './useAuthScreen';
 

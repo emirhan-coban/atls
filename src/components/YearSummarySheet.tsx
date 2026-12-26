@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from './ui/Text';
 import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import * as Haptics from 'expo-haptics';
@@ -23,8 +23,8 @@ interface YearSummarySheetProps {
   currentLang: 'tr' | 'en';
 }
 
-// The share card is always dark and uses fixed colours so the picture looks the same in either app theme
-const CARD = { top: '#131B2E', bottom: '#06080E', gold: '#E5A93C', goldLight: '#F3C766', text: '#FFFFFF', muted: '#94A3B8' };
+// The shared picture keeps its own colours, so it looks the same in either theme
+const CARD = { petrol: '#0E6A6C', text: '#FFFFFF', muted: '#D3E8E5' };
 
 const catalogEntry = (id: string) => availableCatalog.find((c: any) => c.id.toUpperCase() === id.toUpperCase());
 
@@ -72,10 +72,10 @@ export default function YearSummarySheet({ visible, onClose, trips, currentLang 
 
         {summary && (
           <View ref={cardRef} collapsable={false} style={styles.cardShadow}>
-            <LinearGradient colors={[CARD.top, CARD.bottom]} style={styles.card}>
+            <View style={styles.card}>
               <View style={styles.cardHeader}>
                 <Text style={styles.logo}>
-                  atls<Text style={{ color: CARD.gold }}>.</Text>
+                  atls.
                 </Text>
                 <Text style={styles.cardEyebrow}>
                   {jt('yearInReview', currentLang)} {summary.year}
@@ -84,7 +84,7 @@ export default function YearSummarySheet({ visible, onClose, trips, currentLang 
 
               <View style={styles.hero}>
                 <Text style={styles.heroNumber}>{summary.newCountryIds.length}</Text>
-                <Text style={styles.heroLabel}>{jt('newCountries', currentLang).toUpperCase()}</Text>
+                <Text style={styles.heroLabel}>{jt('newCountries', currentLang)}</Text>
               </View>
 
               <View style={styles.flagRow}>
@@ -98,15 +98,15 @@ export default function YearSummarySheet({ visible, onClose, trips, currentLang 
               <View style={styles.trio}>
                 <View style={styles.trioItem}>
                   <Text style={styles.trioValue}>{summary.countryIds.length}</Text>
-                  <Text style={styles.trioLabel}>{jt('countries', currentLang).toUpperCase()}</Text>
+                  <Text style={styles.trioLabel}>{jt('countries', currentLang)}</Text>
                 </View>
                 <View style={styles.trioItem}>
                   <Text style={styles.trioValue}>{summary.tripCount}</Text>
-                  <Text style={styles.trioLabel}>{jt('trips', currentLang).toUpperCase()}</Text>
+                  <Text style={styles.trioLabel}>{jt('trips', currentLang)}</Text>
                 </View>
                 <View style={styles.trioItem}>
                   <Text style={styles.trioValue}>{summary.days > 0 ? summary.days : '—'}</Text>
-                  <Text style={styles.trioLabel}>{jt('daysUnit', currentLang).toUpperCase()}</Text>
+                  <Text style={styles.trioLabel}>{jt('daysUnit', currentLang)}</Text>
                 </View>
               </View>
 
@@ -115,7 +115,7 @@ export default function YearSummarySheet({ visible, onClose, trips, currentLang 
                   {top.flag} {getLocalizedCountryName(top, currentLang)}
                 </Text>
               )}
-            </LinearGradient>
+            </View>
           </View>
         )}
 
@@ -133,23 +133,23 @@ export default function YearSummarySheet({ visible, onClose, trips, currentLang 
 
 const useStyles = makeStyles((colors) =>
   StyleSheet.create({
-    title: { fontSize: 30, color: colors.text.primary, fontFamily: fonts.display, marginBottom: 14 },
+    title: { fontSize: 25, color: colors.text.primary, fontFamily: fonts.display, marginBottom: 14 },
     years: { gap: 8, paddingBottom: 14 },
     cardShadow: { borderRadius: 28, alignSelf: 'center', width: '100%' },
-    card: { borderRadius: 28, padding: 22, minHeight: 420, justifyContent: 'space-between', overflow: 'hidden' },
+    card: { borderRadius: 28, backgroundColor: CARD.petrol, padding: 22, minHeight: 420, justifyContent: 'space-between', overflow: 'hidden' },
     cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-    logo: { fontSize: 32, color: CARD.text, fontFamily: fonts.displayHeavy },
-    cardEyebrow: { fontSize: 11, fontWeight: '800', letterSpacing: 1.2, color: CARD.goldLight },
+    logo: { fontSize: 26, color: CARD.text, fontFamily: fonts.displayHeavy },
+    cardEyebrow: { fontSize: 12, fontWeight: '800', color: CARD.text },
     hero: { alignItems: 'center', marginTop: 10 },
-    heroNumber: { fontSize: 120, color: CARD.gold, fontFamily: fonts.displayHeavy, lineHeight: 130 },
-    heroLabel: { fontSize: 13, fontWeight: '800', letterSpacing: 2, color: CARD.muted },
+    heroNumber: { fontSize: 98, color: CARD.text, fontFamily: fonts.displayHeavy, lineHeight: 117 },
+    heroLabel: { fontSize: 13, fontWeight: '800', color: CARD.muted },
     flagRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginVertical: 12 },
     flag: { fontSize: 28 },
     trio: { flexDirection: 'row', justifyContent: 'space-around', paddingTop: 14, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.14)' },
     trioItem: { alignItems: 'center' },
-    trioValue: { fontSize: 35, color: CARD.text, fontFamily: fonts.display },
-    trioLabel: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: CARD.muted, marginTop: 2 },
-    topLine: { textAlign: 'center', fontSize: 14, fontWeight: '700', color: CARD.goldLight, marginTop: 12 },
+    trioValue: { fontSize: 29, color: CARD.text, fontFamily: fonts.display },
+    trioLabel: { fontSize: 12, fontWeight: '800', color: CARD.muted, marginTop: 2 },
+    topLine: { textAlign: 'center', fontSize: 14, fontWeight: '700', color: CARD.text, marginTop: 12 },
     shareBtn: { marginTop: 18, marginBottom: 8 },
   })
 );

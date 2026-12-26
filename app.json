@@ -10,13 +10,18 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.atlas.passport",
-      "buildNumber": "32",
+      "buildNumber": "33",
       "associatedDomains": [
         "applinks:emirhan-coban.github.io"
       ],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "CFBundleDevelopmentRegion": "tr",
+        "CFBundleLocalizations": [
+          "tr",
+          "en"
+        ],
+        "UIStatusBarStyle": "UIStatusBarStyleDefault",
         "CFBundleDisplayName": "atls.",
         "CFBundleURLTypes": [
           {
@@ -30,8 +35,9 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0F1624",
-        "foregroundImage": "./assets/android-icon-foreground.png"
+        "backgroundColor": "#0E6A6C",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "package": "com.atls.passport"
     },
@@ -75,13 +81,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0F1624",
-          "image": "./assets/android-icon-foreground.png",
-          "imageWidth": 220,
+          "backgroundColor": "#FAF8F3",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 260,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#0F1624",
-            "image": "./assets/android-icon-foreground.png"
+            "backgroundColor": "#0B1718",
+            "image": "./assets/splash-icon-dark.png"
           }
         }
       ],

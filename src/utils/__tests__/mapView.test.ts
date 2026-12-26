@@ -1,5 +1,7 @@
 /// <reference types="jest" />
-import { clampView, transformForView, viewFromTransform, INITIAL_VIEW, MAP_BOUNDS, MAX_ZOOM, panBy, scaleOf, toMapPoint, viewBoxOf, zoomAround } from '../mapView';
+import { labelOfIso } from '../../globe/countryIndex';
+import { worldMapFeatures } from '../../data/worldMapPaths';
+import { clampView, transformForView, viewFromTransform, INITIAL_VIEW, lonLatToMap, MAP_BOUNDS, MAX_ZOOM, panBy, scaleOf, toMapPoint, viewBoxOf, zoomAround } from '../mapView';
 
 const phone = { width: 360, height: 700 };
 
@@ -67,5 +69,34 @@ describe('map view', () => {
     const [x, y] = viewBoxOf(far, phone).split(' ').map(Number);
     expect(x).toBeGreaterThanOrEqual(MAP_BOUNDS.minX - 0.01);
     expect(y + 0).toBeGreaterThanOrEqual(MAP_BOUNDS.minY - 0.01);
+  });
+});
+
+describe('lonLatToMap', () => {
+  it('puts the label point of every country on its own outline', () => {
+    const boxes = new Map<string, [number, number, number, number]>();
+    for (const f of worldMapFeatures) {
+      const box = boxes.get(f.id) ?? [Infinity, -Infinity, Infinity, -Infinity];
+      for (const m of f.d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) {
+        const [x, y] = [Number(m[1]), Number(m[2])];
+        box[0] = Math.min(box[0], x);
+        box[1] = Math.max(box[1], x);
+        box[2] = Math.min(box[2], y);
+        box[3] = Math.max(box[3], y);
+      }
+      boxes.set(f.id, box);
+    }
+    const slack = 3;
+    const off: string[] = [];
+    let checked = 0;
+    boxes.forEach(([x0, x1, y0, y1], id) => {
+      const label = labelOfIso(id);
+      if (!label) return;
+      checked += 1;
+      const p = lonLatToMap(label.lon, label.lat);
+      if (p.x < x0 - slack || p.x > x1 + slack || p.y < y0 - slack || p.y > y1 + slack) off.push(id);
+    });
+    expect(checked).toBeGreaterThan(150);
+    expect(off).toEqual([]);
   });
 });

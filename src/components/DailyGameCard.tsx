@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { ChevronRight, HelpCircle } from 'lucide-react-native';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
@@ -53,7 +54,7 @@ export default function DailyGameCard({ currentLang, onPress }: DailyGameCardPro
       accessibilityLabel={tally ? `${headline}. ${tally}` : headline}
     >
       <View style={styles.iconBox}>
-        <HelpCircle size={22} color={colors.gold.base} />
+        <HelpCircle size={22} color={colors.accent.base} />
       </View>
       <View style={styles.body}>
         <Text style={styles.eyebrow}>{`${gt('eyebrow', currentLang)} · #${puzzleNumber(today)}`}</Text>
@@ -76,15 +77,15 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     card: {
       flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24,
-      backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.gold.border,
+      backgroundColor: colors.panel.base, borderWidth: 1, borderColor: colors.accent.border,
     },
     iconBox: {
       width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border,
+      backgroundColor: colors.accent.tint, borderWidth: 1, borderColor: colors.accent.border,
     },
     body: { flex: 1, gap: 3 },
-    eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.gold.base },
-    headline: { fontSize: 18, color: colors.text.primary, fontFamily: fonts.display },
+    eyebrow: { fontSize: 12, fontWeight: '800', color: colors.accent.base },
+    headline: { fontSize: 15, color: colors.text.primary, fontFamily: fonts.display },
     sub: { fontSize: 12, color: colors.text.secondary },
     dots: { flexDirection: 'row', gap: 5, marginTop: 5 },
     dot: { width: 22, height: 6, borderRadius: 3, backgroundColor: colors.glass.fillActive },

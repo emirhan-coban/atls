@@ -1,61 +1,54 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { Plus, ChevronRight, Compass } from 'lucide-react-native';
-import { getLocalizedCountryName, formatCountryDate } from '../../data/travelData';
+import { Plus } from 'lucide-react-native';
+import { Text } from '../ui/Text';
+import PostcardArt from '../PostcardArt';
+import { getLocalizedCountryName } from '../../data/travelData';
 import { tHomeScreen } from '../../localization/screens/HomeScreen';
+import { postcardDate } from '../../utils/postcards';
 import type { HomeCtx } from './useHomeScreen';
 
+/** The latest journeys as small postcards: picture, country, length and date. */
 export function RecentList({ ctx }: { ctx: HomeCtx }) {
-  const { colors, currentLang, onOpenAddModal, onSelectCountry, recent, styles, t } = ctx;
+  const { colors, currentLang, onNavigateToPassport, onOpenAddModal, onOpenJourney, onSelectCountry, recent, styles, t } = ctx;
+  if (recent.length === 0) {
+    return (
+      <TouchableOpacity onPress={onOpenAddModal} activeOpacity={0.8} style={styles.emptyRecentCard} accessibilityRole="button">
+        <Plus size={20} color={colors.accent.base} strokeWidth={2.4} />
+        <Text style={styles.emptyRecentText}>{t.emptyMapHint}</Text>
+      </TouchableOpacity>
+    );
+  }
   return (
-    <>{recent.length === 0 ? (
-        <TouchableOpacity
-          onPress={onOpenAddModal}
-          activeOpacity={0.8}
-          style={styles.emptyRecentCard}
-        >
-          <View style={styles.emptyRecentLeft}>
-            <View style={styles.emptyCompassBox}>
-              <Compass size={20} color={colors.gold.base} strokeWidth={2} />
+    <View style={styles.recentList}>
+      {recent.map((card) => {
+        const name = getLocalizedCountryName(card.country, currentLang);
+        const meta = card.lived ? tHomeScreen('lived_3', currentLang) : card.days ? tHomeScreen('n_days', currentLang, { n: card.days }) : tHomeScreen('visited_3', currentLang);
+        const date = postcardDate(card, currentLang);
+        return (
+          <TouchableOpacity
+            key={card.iso}
+            style={styles.recentRow}
+            activeOpacity={0.7}
+            onPress={() => {
+              Haptics.selectionAsync();
+              onSelectCountry(card.iso);
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={[name, meta, date].filter(Boolean).join(', ')}
+          >
+            <PostcardArt iso={card.iso} photo={card.photo} lived={card.lived} style={styles.recentArt} />
+            <View style={styles.recentBody}>
+              <Text style={styles.recentName} numberOfLines={1}>{name}</Text>
+              <Text style={styles.recentMeta} numberOfLines={1}>{meta}</Text>
             </View>
-            <Text style={styles.emptyRecentText}>{t.emptyMapHint}</Text>
-          </View>
-          <View style={styles.emptyRecentAddBtn}>
-            <Plus size={15} color={colors.canvas.raised} strokeWidth={2.5} />
-          </View>
-        </TouchableOpacity>
-      ) : (
-        <View style={styles.recentList}>
-          {recent.map((c) => {
-            const when = formatCountryDate(c, currentLang) || c.year || c.visitedYear || '';
-            const dot = c.status === 'lived' ? colors.status.lived.color : colors.status.visited.color;
-            return (
-              <TouchableOpacity
-                key={c.id}
-                style={styles.recentRow}
-                activeOpacity={0.7}
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  if (onSelectCountry) onSelectCountry(c.id);
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={getLocalizedCountryName(c, currentLang)}
-              >
-                <Text style={styles.recentFlag}>{c.flag}</Text>
-                <View style={styles.recentBody}>
-                  <Text style={styles.recentName} numberOfLines={1}>{getLocalizedCountryName(c, currentLang)}</Text>
-                  <View style={styles.recentMeta}>
-                    <View style={[styles.recentDot, { backgroundColor: dot }]} />
-                    <Text style={styles.recentDate} numberOfLines={1}>
-                      {[c.status === 'lived' ? (tHomeScreen('lived_3', currentLang)) : (tHomeScreen('visited_3', currentLang)), when].filter(Boolean).join(' · ')}
-                    </Text>
-                  </View>
-                </View>
-                <ChevronRight size={16} color={colors.text.muted} />
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      )}</>
+            {date ? <Text style={styles.recentDate}>{date}</Text> : null}
+          </TouchableOpacity>
+        );
+      })}
+      <TouchableOpacity onPress={onOpenJourney ?? onNavigateToPassport} style={styles.viewAll} accessibilityRole="button">
+        <Text style={styles.viewAllText}>{t.viewAll}</Text>
+      </TouchableOpacity>
+    </View>
   );
 }

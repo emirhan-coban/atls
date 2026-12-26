@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, TextInput, ScrollView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { View, TouchableOpacity, ScrollView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Globe2, ArrowRight, CheckCircle2, Circle, Lock, Mail, User, Eye, EyeOff, ChevronLeft, KeyRound } from 'lucide-react-native';
@@ -25,7 +26,7 @@ export function AuthStep({ ctx }: { ctx: OnboardingCtx }) {
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.stepScrollContent}>
               <View style={styles.otpHeader}>
                 <View style={styles.otpIconBadge}>
-                  <KeyRound size={28} color={colors.gold.base} />
+                  <KeyRound size={28} color={colors.accent.base} />
                 </View>
                 <Heading style={styles.stepTitle}>{t?.otpTitle || 'E-postanızı Doğrulayın'}</Heading>
                 <Text style={styles.stepSub}>
@@ -104,7 +105,7 @@ export function AuthStep({ ctx }: { ctx: OnboardingCtx }) {
             {/* Value Preview Pill */}
             <View style={styles.savePassportHeaderCard}>
               <View style={styles.passportChip}>
-                <Globe2 size={13} color={colors.gold.base} />
+                <Globe2 size={13} color={colors.accent.base} />
                 <Text style={styles.passportChipText}>
                   {totalCount} Ülke • %{exploredPercent} Dünya Keşfi
                 </Text>
@@ -152,7 +153,7 @@ export function AuthStep({ ctx }: { ctx: OnboardingCtx }) {
                   onPress={() => nameInputRef.current?.focus()}
                   style={[styles.inputBox, focusedField === 'name' && styles.inputBoxFocused]}
                 >
-                  <User size={18} color={focusedField === 'name' ? colors.gold.base : colors.text.muted} />
+                  <User size={18} color={focusedField === 'name' ? colors.accent.base : colors.text.muted} />
                   <TextInput accessibilityLabel={t?.fullName || 'Ad Soyad'}
                     ref={nameInputRef}
                     value={name}
@@ -173,7 +174,7 @@ export function AuthStep({ ctx }: { ctx: OnboardingCtx }) {
                 onPress={() => emailInputRef.current?.focus()}
                 style={[styles.inputBox, focusedField === 'email' && styles.inputBoxFocused]}
               >
-                <Mail size={18} color={focusedField === 'email' ? colors.gold.base : colors.text.muted} />
+                <Mail size={18} color={focusedField === 'email' ? colors.accent.base : colors.text.muted} />
                 <TextInput accessibilityLabel={t?.email || 'E-posta adresi'}
                   ref={emailInputRef}
                   value={email}
@@ -195,7 +196,7 @@ export function AuthStep({ ctx }: { ctx: OnboardingCtx }) {
                 onPress={() => passwordInputRef.current?.focus()}
                 style={[styles.inputBox, focusedField === 'password' && styles.inputBoxFocused]}
               >
-                <Lock size={18} color={focusedField === 'password' ? colors.gold.base : colors.text.muted} />
+                <Lock size={18} color={focusedField === 'password' ? colors.accent.base : colors.text.muted} />
                 <TextInput accessibilityLabel={authTab === 'register' ? 'Şifre (en az 8 karakter)' : 'Şifre'}
                   ref={passwordInputRef}
                   value={password}

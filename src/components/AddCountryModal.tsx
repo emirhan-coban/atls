@@ -4,15 +4,8 @@ import Sheet from './ui/Sheet';
 import Button from './ui/Button';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  Alert,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import {
   X,
@@ -264,7 +257,7 @@ export default function AddCountryModal({
                           <Text style={styles.catalogContinent}>{displayContinent}</Text>
                         </View>
                       </View>
-                      <Plus size={16} color={colors.gold.base} strokeWidth={2.5} />
+                      <Plus size={16} color={colors.accent.base} strokeWidth={2.5} />
                     </TouchableOpacity>
                   );
                 })}
@@ -305,7 +298,7 @@ export default function AddCountryModal({
                   style={styles.changeCountryBtn}
                   activeOpacity={0.7}
                 >
-                  <RotateCcw size={11} color={colors.gold.base} />
+                  <RotateCcw size={11} color={colors.accent.base} />
                   <Text style={styles.changeCountryBtnText}>
                     {t.changeCountry || (tAddCountryModal('change', currentLang))}
                   </Text>
@@ -314,7 +307,7 @@ export default function AddCountryModal({
 
               {existingCountries.some((ec) => ec.id === selectedCountry.id && ec.status === 'want') && (
                 <View style={styles.convertNoticeBox}>
-                  <Sparkles size={14} color={colors.gold.base} />
+                  <Sparkles size={14} color={colors.accent.base} />
                   <Text style={styles.convertNoticeText}>
                     {tAddCountryModal('this_country_is_in_your_wishlist_y', currentLang)}
                   </Text>
@@ -410,7 +403,7 @@ export default function AddCountryModal({
               {selectedStatus !== 'want' && (
                 <View style={styles.datePickerSection}>
                   <View style={styles.dateSectionHeaderRow}>
-                    <Calendar size={13} color={colors.gold.base} />
+                    <Calendar size={13} color={colors.accent.base} />
                     <Text style={styles.sectionLabel}>
                       {t.travelDate || (tAddCountryModal('travel_date_month_year', currentLang))}
                     </Text>
@@ -464,7 +457,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     alignItems: 'baseline',
   },
   title: {
-    fontSize: 28,
+    fontSize: 23,
     color: colors.text.primary,
     letterSpacing: -0.5,
     fontFamily: fonts.display,
@@ -472,7 +465,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   titleDot: {
     fontSize: 22,
     fontWeight: '900',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   subtitle: {
     fontSize: 11,
@@ -545,9 +538,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   selectedCountrySub: {
     fontSize: 10.5,
     fontWeight: '700',
-    color: colors.gold.light,
+    color: colors.accent.light,
     marginTop: 2,
-    textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   changeCountryBtn: {
@@ -563,7 +555,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   changeCountryBtnText: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   catalogItem: {
     flexDirection: 'row',
@@ -575,7 +567,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 4,
   },
   catalogItemSelected: {
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
   },
   catalogItemLeft: {
     flexDirection: 'row',
@@ -600,14 +592,13 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     flexShrink: 1,
   },
   catalogNameSelected: {
-    color: colors.gold.base,
+    color: colors.accent.base,
     fontWeight: '800',
   },
   catalogContinent: {
     fontSize: 10,
     fontWeight: '600',
     color: colors.text.secondary,
-    textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
   wishlistTagBadge: {
@@ -639,7 +630,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   },
   convertNoticeText: {
     fontSize: 11.5,
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontWeight: '700',
     flex: 1,
   },
@@ -647,10 +638,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     maxHeight: 460,
   },
   sectionLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.secondary,
-    letterSpacing: 0.8,
     marginBottom: 8,
   },
   statusButtonsRow: {
@@ -677,8 +667,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     borderColor: colors.status.lived.color,
   },
   statusBtnActiveWant: {
-    backgroundColor: colors.gold.glow,
-    borderColor: colors.gold.base,
+    backgroundColor: colors.accent.glow,
+    borderColor: colors.accent.base,
   },
   statusBtnText: {
     fontSize: 11,

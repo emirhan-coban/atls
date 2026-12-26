@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
 import { FileText, Image as ImageIcon, Lock, X } from 'lucide-react-native';
@@ -104,7 +105,7 @@ export default function DocumentVault({ planId, currentLang }: DocumentVaultProp
           accessibilityRole="button"
           accessibilityLabel={doc.name}
         >
-          {doc.kind === 'image' ? <ImageIcon size={18} color={colors.gold.base} /> : <FileText size={18} color={colors.gold.base} />}
+          {doc.kind === 'image' ? <ImageIcon size={18} color={colors.accent.base} /> : <FileText size={18} color={colors.accent.base} />}
           <Text style={styles.name} numberOfLines={1}>{doc.name}</Text>
           <Lock size={13} color={colors.text.muted} />
         </TouchableOpacity>
@@ -133,7 +134,7 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     card: { padding: 16, borderRadius: 20, gap: 10, backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline, marginBottom: 12 },
     header: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    label: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary },
+    label: { fontSize: 12, fontWeight: '800', color: colors.text.secondary },
     empty: { fontSize: 13, color: colors.text.muted },
     row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
     name: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text.primary },

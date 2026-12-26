@@ -3,15 +3,8 @@ import Sheet from './ui/Sheet';
 import Button from './ui/Button';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  Alert,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import {
   X,
@@ -198,7 +191,7 @@ export default function CountryStatusModal({
             {wasWishlist && (
               <View style={styles.convertBanner}>
                 <View style={styles.convertBannerHeader}>
-                  <Sparkles size={16} color={colors.gold.base} />
+                  <Sparkles size={16} color={colors.accent.base} />
                   <Text style={styles.convertBannerTitle}>
                     {tCountryStatusModal('fulfill_your_dream_destination', currentLang)}
                   </Text>
@@ -299,7 +292,7 @@ export default function CountryStatusModal({
             {selectedStatus !== 'want' && (
               <View style={styles.inputGroup}>
                 <View style={styles.labelRow}>
-                  <Calendar size={12} color={colors.gold.base} />
+                  <Calendar size={12} color={colors.accent.base} />
                   <Text style={styles.sectionLabel}>
                     {tCountryStatusModal('travel_date_month_year', currentLang)}
                   </Text>
@@ -322,7 +315,7 @@ export default function CountryStatusModal({
             {/* Notes Input */}
             <View style={styles.inputGroup}>
               <View style={styles.labelRow}>
-                <FileText size={12} color={colors.gold.base} />
+                <FileText size={12} color={colors.accent.base} />
                 <Text style={styles.sectionLabel}>
                   {tCountryStatusModal('travel_memory_notes', currentLang)}
                 </Text>
@@ -420,7 +413,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     backgroundColor: colors.status.lived.light,
   },
   badgeWant: {
-    backgroundColor: colors.gold.tint,
+    backgroundColor: colors.accent.tint,
   },
   currentStatusBadgeText: {
     fontSize: 9.5,
@@ -434,7 +427,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     color: colors.status.lived.bright,
   },
   badgeTextWant: {
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   countryContinent: {
     fontSize: 11,
@@ -471,11 +464,11 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   convertBannerTitle: {
     fontSize: 13,
     fontWeight: '800',
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   convertBannerDesc: {
     fontSize: 12,
-    color: colors.gold.light,
+    color: colors.accent.light,
     lineHeight: 17,
     fontWeight: '500',
   },
@@ -488,10 +481,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     gap: 6,
   },
   sectionLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.secondary,
-    letterSpacing: 0.8,
   },
   statusSegment: {
     flexDirection: 'row',
@@ -520,9 +512,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     borderColor: colors.status.lived.color,
   },
   statusOptionActiveWant: {
-    backgroundColor: colors.gold.glow,
+    backgroundColor: colors.accent.glow,
     borderWidth: 1,
-    borderColor: colors.gold.base,
+    borderColor: colors.accent.base,
   },
   statusOptionText: {
     fontSize: 12,
@@ -538,7 +530,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     fontWeight: '800',
   },
   statusOptionTextActiveWant: {
-    color: colors.gold.light,
+    color: colors.accent.light,
     fontWeight: '800',
   },
   textInput: {
@@ -562,9 +554,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginTop: 8,
   },
   convertSaveBtn: {
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     borderWidth: 1,
-    borderColor: colors.gold.light,
+    borderColor: colors.accent.light,
   },
   yearRow: {
     flexDirection: 'row',

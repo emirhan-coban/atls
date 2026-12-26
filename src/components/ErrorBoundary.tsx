@@ -1,6 +1,7 @@
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text } from './ui/Text';
 import { ShieldAlert, RotateCcw } from 'lucide-react-native';
 import { theme } from '../theme';
 import { reportError } from '../services/crashReporting';
@@ -110,11 +111,11 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: colors.gold.base,
+    backgroundColor: colors.accent.base,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: theme.borderRadius.full,
-    shadowColor: colors.gold.base,
+    shadowColor: colors.accent.base,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35,
     shadowRadius: 10,

@@ -5,6 +5,7 @@ import CountryStatusModal from './CountryStatusModal';
 import { usePassportScreen } from './passport/usePassportScreen';
 import { PassportHeader } from './passport/PassportHeader';
 import { SegmentTabs } from './passport/SegmentTabs';
+import { PostcardsPanel } from './passport/PostcardsPanel';
 import { StatsPanel } from './passport/StatsPanel';
 import { CountryFilter } from './passport/CountryFilter';
 import { TripsPanel } from './passport/TripsPanel';
@@ -30,8 +31,9 @@ function PassportScreen({
   currentLang,
   onToggleLang,
   isAccountModalOpen: isAccountModalOpenExternal,
+  onOpenAccountModal,
   onCloseAccountModal: onCloseAccountModalExternal }: PassportScreenProps) {
-  const ctx = usePassportScreen({ profile, countries, onRemoveCountry, onUpdateCountry, onOpenAddModal, onOpenShareModal, onUpdateProfile, onLogout, onDeleteAccount, onCreateAccount, onOpenJourney, onOpenPlanner, onSelectCountry, t, currentLang, onToggleLang, isAccountModalOpen: isAccountModalOpenExternal, onCloseAccountModal: onCloseAccountModalExternal });
+  const ctx = usePassportScreen({ profile, countries, onRemoveCountry, onUpdateCountry, onOpenAddModal, onOpenShareModal, onUpdateProfile, onLogout, onDeleteAccount, onCreateAccount, onOpenJourney, onOpenPlanner, onSelectCountry, t, currentLang, onToggleLang, isAccountModalOpen: isAccountModalOpenExternal, onOpenAccountModal, onCloseAccountModal: onCloseAccountModalExternal });
   const { isEditProfileOpen, segment, selectedCountryToEdit, setIsEditProfileOpen, setSelectedCountryToEdit, styles } = ctx;
 
   return (
@@ -45,7 +47,8 @@ function PassportScreen({
           <PassportHeader ctx={ctx} />
           <SegmentTabs ctx={ctx} />
 
-          {segment === 'stats' && <StatsPanel ctx={ctx} />}
+          {segment === 'postcards' && <PostcardsPanel ctx={ctx} />}
+          {segment === 'map' && <StatsPanel ctx={ctx} />}
           {segment === 'countries' && (
             <>
               <CountryFilter ctx={ctx} />

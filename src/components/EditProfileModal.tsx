@@ -3,15 +3,8 @@ import Sheet from './ui/Sheet';
 import Button from './ui/Button';
 import { makeStyles, useTheme } from '../theme/ThemeContext';
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  Alert,
-} from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import {
   X,
@@ -203,7 +196,7 @@ export default function EditProfileModal({
             {/* Full Name */}
             <View style={styles.inputGroup}>
               <View style={styles.labelRow}>
-                <User size={12} color={colors.gold.base} />
+                <User size={12} color={colors.accent.base} />
                 <Text style={styles.label}>
                   {tEditProfileModal('full_name', currentLang)}
                 </Text>
@@ -220,7 +213,7 @@ export default function EditProfileModal({
             {/* Home Country (With Flag) */}
             <View style={styles.inputGroup}>
               <View style={styles.labelRow}>
-                <Globe size={12} color={colors.gold.base} />
+                <Globe size={12} color={colors.accent.base} />
                 <Text style={styles.label}>
                   {t.homeCountryLabel || 'YAŞADIĞIN ÜLKE'}
                 </Text>
@@ -343,7 +336,7 @@ export default function EditProfileModal({
             {/* Home City / Region (Optional) */}
             <View style={styles.inputGroup}>
               <View style={styles.labelRow}>
-                <MapPin size={12} color={colors.gold.base} />
+                <MapPin size={12} color={colors.accent.base} />
                 <Text style={styles.label}>
                   {t.homeCityLabel || 'ŞEHİR / BÖLGE (İSTEĞE BAĞLI)'}
                 </Text>
@@ -360,7 +353,7 @@ export default function EditProfileModal({
             {/* Live Passport Preview */}
             <View style={styles.previewBox}>
               <View style={styles.previewHeader}>
-                <Sparkles size={12} color={colors.gold.base} />
+                <Sparkles size={12} color={colors.accent.base} />
                 <Text style={styles.previewLabel}>{t.previewLabel || 'PASAPORT GÖRÜNÜMÜ'}</Text>
               </View>
               <View style={styles.previewPill}>
@@ -377,7 +370,7 @@ export default function EditProfileModal({
                 activeOpacity={0.7}
                 style={styles.resetBtn}
               >
-                <RotateCcw size={12} color={colors.gold.base} />
+                <RotateCcw size={12} color={colors.accent.base} />
                 <Text style={styles.resetBtnText}>
                   {t.resetToAuto || 'Otomatik Konuma Dön'}
                 </Text>
@@ -435,7 +428,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    fontSize: 25,
+    fontSize: 20,
     color: colors.text.primary,
     letterSpacing: -0.5,
     fontFamily: fonts.display,
@@ -467,10 +460,9 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
     gap: 6,
   },
   label: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: colors.text.secondary,
-    letterSpacing: 0.8,
   },
   input: {
     backgroundColor: colors.glass.fill,
@@ -535,7 +527,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   countryCodeBadge: {
     fontSize: 10,
     fontWeight: '700',
-    color: colors.gold.light,
+    color: colors.accent.light,
     marginTop: 1,
   },
   countryActions: {
@@ -553,7 +545,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   changeCountryText: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.gold.light,
+    color: colors.accent.light,
   },
   clearCountryBtn: {
     backgroundColor: colors.dangerTint,
@@ -636,7 +628,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   previewLabel: {
     fontSize: 9.5,
     fontWeight: '800',
-    color: colors.gold.base,
+    color: colors.accent.base,
     letterSpacing: 0.5,
   },
   previewPill: {
@@ -662,7 +654,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   resetBtnText: {
     fontSize: 12,
     fontWeight: '700',
-    color: colors.gold.base,
+    color: colors.accent.base,
   },
   modalDeleteAccountBtn: {
     flexDirection: 'row',

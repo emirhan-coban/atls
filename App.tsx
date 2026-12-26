@@ -4,7 +4,10 @@ import { StyleSheet, View, Alert, LogBox, AppState } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import { useFonts } from 'expo-font';
-import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif';
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { translations } from './src/localization/translations';
 import { useAppStore, useCountryStore, useProfileStore, usePlanStore, useTripStore } from './src/stores';
@@ -21,7 +24,6 @@ import PassportShareModal from './src/components/PassportShareModal';
 import CountryDetailModal from './src/components/CountryDetailModal';
 import CountryStatusModal from './src/components/CountryStatusModal';
 import CelebrationLayer from './src/components/CelebrationLayer';
-import { useCelebrationStore } from './src/stores/useCelebrationStore';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
 import JourneyModal from './src/components/JourneyModal';
 import PlannerModal from './src/components/PlannerModal';
@@ -55,7 +57,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ duration: 350, fade: true });
 
 function AppContent() {
-  const [fontsLoaded, fontError] = useFonts({ InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic });
+  const [fontsLoaded, fontError] = useFonts({ BricolageGrotesque_700Bold, DMSans_400Regular, DMSans_500Medium, DMSans_700Bold });
   const styles = useStyles();
   const isLoaded = useAppStore((state) => state.isLoaded);
   const currentLang = useAppStore((state) => state.currentLang);
@@ -98,7 +100,6 @@ function AppContent() {
   const setGameOpen = useGameStore((s) => s.setOpen);
   const trips = useTripStore((state) => state.trips);
   const checkUnlocks = useProgressStore((state) => state.checkUnlocks);
-  const badgeQueue = useProgressStore((state) => state.queue);
 
   // Load saved state on mount (offline-first & Supabase sync via Zustand AppStore)
   useEffect(() => {
@@ -114,18 +115,12 @@ function AppContent() {
     }
   }, [countries, tripsHydrated, ensureLegacyTrips]);
 
-  // Unlock badges when countries or trips change; a new badge shows a banner with confetti
+  // Unlock badges when countries or trips change; a new badge shows a banner
   useEffect(() => {
     if (tripsHydrated) {
       checkUnlocks(countries, profile, trips);
     }
   }, [countries, trips, profile, tripsHydrated, checkUnlocks]);
-
-  useEffect(() => {
-    if (badgeQueue.length > 0) {
-      useCelebrationStore.getState().burstConfetti();
-    }
-  }, [badgeQueue.length]);
 
   // The flat SVG map is only used by onboarding now (Home is the globe), so only warm it up while onboarding is showing
   useEffect(() => {
@@ -163,12 +158,8 @@ function AppContent() {
   }, [toggleLang]);
 
   const handleOpenProfile = useCallback(() => {
-    if (activeTab !== 'passport') {
-      setActiveTab('passport');
-    } else {
-      setIsAccountModalOpen(true);
-    }
-  }, [activeTab, setActiveTab]);
+    setActiveTab('passport');
+  }, [setActiveTab]);
 
   const handleCompleteOnboarding = async (onboardingPayload: any = {}) => {
     await completeOnboarding(onboardingPayload);
@@ -177,8 +168,7 @@ function AppContent() {
   const handleAddCountry = useCallback((newCountry: any) => {
     addCountry(newCountry);
     if (newCountry?.id && newCountry.status !== 'want') {
-      useCelebrationStore.getState().burstConfetti();
-      // third country onwards the user has felt the app work: ask for a rating after the stamp animation
+      // third country onwards the user has felt the app work: ask for a rating after the flag animation
       const marked = useCountryStore.getState().countries.filter((c) => c.status === 'visited' || c.status === 'lived').length;
       if (marked >= 3) setTimeout(() => maybeAskForReview(), 4000);
     }
@@ -262,6 +252,7 @@ function AppContent() {
   const openJourney = useCallback(() => setIsJourneyOpen(true), []);
   const openPlanner = useCallback(() => setIsPlannerOpen(true), [setIsPlannerOpen]);
   const openGame = useCallback(() => setGameOpen(true), [setGameOpen]);
+  const openAccountModal = useCallback(() => setIsAccountModalOpen(true), []);
   const closeAccountModal = useCallback(() => setIsAccountModalOpen(false), []);
 
   // Wait for storage and the display font so headings never flash in the fallback face; the native splash stays up meanwhile
@@ -316,12 +307,9 @@ function AppContent() {
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
           <StatusBar style="auto" />
 
-          {/* Universal Sticky Top Header Bar (100% Fixed & Consistent Across All Tabs) */}
-          <AppHeader
-            currentLang={currentLang}
-            onToggleLang={handleToggleLang}
-            onOpenProfile={handleOpenProfile}
-          />
+          {activeTab !== 'passport' && (
+            <AppHeader currentLang={currentLang} initials={profile.avatarInitials} onOpenProfile={handleOpenProfile} />
+          )}
 
         {/* Viewport with instant tab switching (Keep-Alive) */}
         <View style={styles.screenContainer}>
@@ -380,12 +368,13 @@ function AppContent() {
               currentLang={currentLang}
               onToggleLang={handleToggleLang}
               isAccountModalOpen={isAccountModalOpen}
+              onOpenAccountModal={openAccountModal}
               onCloseAccountModal={closeAccountModal}
             />
           </View>
         </View>
 
-        {/* Floating Capsule Bottom Dock */}
+        {/* Tab bar */}
         <BottomNav activeTab={activeTab} onTabChange={handleTabChange} t={t} />
 
         {/* Modal: Add Country */}
@@ -470,7 +459,7 @@ function AppContent() {
           currentLang={currentLang}
         />
 
-        {/* Badge banner and confetti (modals mount their own layer, see CelebrationLayer) */}
+        {/* Badge banner (modals mount their own layer, see CelebrationLayer) */}
         <CelebrationLayer hostId="app" currentLang={currentLang} />
       </SafeAreaView>
     </SafeAreaProvider>

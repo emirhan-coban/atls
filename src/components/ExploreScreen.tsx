@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from './ui/Text';
 import { Compass } from 'lucide-react-native';
 import Chip from './ui/Chip';
 import Heading from './ui/Heading';
@@ -39,7 +40,7 @@ function ExploreScreen({ countries, onAddToWishlist, currentLang, onSelectCountr
       >
         <View style={styles.header}>
           <View style={styles.eyebrowRow}>
-            <Compass size={14} color={colors.gold.base} />
+            <Compass size={14} color={colors.accent.base} />
             <Text style={styles.eyebrow}>{rt('eyebrow', currentLang)}</Text>
           </View>
           <Heading style={styles.title}>{rt('title', currentLang)}</Heading>
@@ -68,8 +69,8 @@ const useStyles = makeStyles((colors) =>
     contentContainer: { paddingHorizontal: layout.screen, paddingTop: 8, paddingBottom: layout.tabBarClearance },
     header: { marginBottom: 14, gap: 4 },
     eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    eyebrow: { fontSize: 11, fontWeight: '800', color: colors.gold.base, letterSpacing: 1.2 },
-    title: { fontSize: 46, lineHeight: 50, color: colors.text.primary, fontFamily: fonts.display },
+    eyebrow: { fontSize: 12, fontWeight: '800', color: colors.accent.base },
+    title: { fontSize: 38, lineHeight: 45, color: colors.text.primary, fontFamily: fonts.display },
     subtitle: { fontSize: 14, lineHeight: 20, color: colors.text.secondary },
     modeRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
   })

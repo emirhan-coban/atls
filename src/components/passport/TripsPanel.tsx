@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import { Text } from '../ui/Text';
 import { BookOpen } from 'lucide-react-native';
 import Button from '../ui/Button';
 import { getLocalizedCountryName } from '../../data/travelData';

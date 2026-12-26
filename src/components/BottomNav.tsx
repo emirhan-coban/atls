@@ -1,9 +1,10 @@
-import { makeStyles, useTheme } from '../theme/ThemeContext';
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
-import GlassCard from './GlassCard';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { Home, Compass, User } from 'lucide-react-native';
+import { Globe, Compass, IdCard } from 'lucide-react-native';
+import { Text } from './ui/Text';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 
 interface BottomNavProps {
   activeTab: string;
@@ -11,9 +12,18 @@ interface BottomNavProps {
   t?: Record<string, string>;
 }
 
+const BAR = 56;
+
+/** Height of the tab bar including the home indicator strip; screens keep this much clear at the bottom. */
+export function useTabBarHeight() {
+  const { bottom } = useSafeAreaInsets();
+  return BAR + Math.max(bottom - 6, 4);
+}
+
 function BottomNav({ activeTab, onTabChange, t }: BottomNavProps) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const styles = useStyles();
+  const height = useTabBarHeight();
   // Optimistic tab state for instantaneous visual reaction without waiting for parent tree re-render
   const [selectedTab, setSelectedTab] = useState(activeTab);
 
@@ -22,21 +32,9 @@ function BottomNav({ activeTab, onTabChange, t }: BottomNavProps) {
   }, [activeTab]);
 
   const tabs = [
-    { 
-      id: 'home', 
-      icon: Home, 
-      label: t ? t.navHome : 'Home',
-    },
-    { 
-      id: 'explore', 
-      icon: Compass, 
-      label: t ? t.navExplore : 'Explore',
-    },
-    { 
-      id: 'profile', 
-      icon: User, 
-      label: t ? (t.navPassport || t.navProfile) : 'Passport',
-    },
+    { id: 'home', icon: Globe, label: t ? t.navHome : 'My World', active: selectedTab === 'home' },
+    { id: 'explore', icon: Compass, label: t ? t.navExplore : 'Explore', active: selectedTab === 'explore' },
+    { id: 'profile', icon: IdCard, label: t ? t.navPassport || t.navProfile : 'Passport', active: selectedTab === 'profile' || selectedTab === 'passport' },
   ];
 
   const handlePress = (id: string) => {
@@ -46,104 +44,42 @@ function BottomNav({ activeTab, onTabChange, t }: BottomNavProps) {
   };
 
   return (
-    <View style={styles.container} pointerEvents="box-none">
-      <GlassCard style={styles.dockOuter} intensity={60} tintOpacity={Platform.OS === 'ios' ? (scheme === 'light' ? 0.7 : 0.45) : 0.9}>
-        <View style={styles.blurContainer}>
-          <View style={styles.dockInner}>
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = 
-                (tab.id === 'home' && selectedTab === 'home') ||
-                (tab.id === 'explore' && selectedTab === 'explore') ||
-                (tab.id === 'profile' && (selectedTab === 'profile' || selectedTab === 'passport'));
-
-              return (
-                <TouchableOpacity
-                  key={tab.id}
-                  onPress={() => handlePress(tab.id)}
-                  delayPressIn={0}
-                  activeOpacity={0.7}
-                  accessibilityRole="tab"
-                  accessibilityLabel={tab.label}
-                  accessibilityState={{ selected: isActive }}
-                  style={[
-                    styles.tabButton,
-                    isActive && styles.tabButtonActive,
-                  ]}
-                >
-                  <Icon
-                    size={17}
-                    color={isActive ? colors.gold.base : colors.text.secondary}
-                    strokeWidth={isActive ? 2.5 : 2}
-                  />
-                  <Text
-                    style={[
-                      styles.tabLabel,
-                      isActive && styles.tabLabelActive,
-                    ]}
-                  >
-                    {tab.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
-      </GlassCard>
+    <View style={[styles.bar, { height }]} accessibilityRole="tablist">
+      {tabs.map(({ id, icon: Icon, label, active }) => (
+        <TouchableOpacity
+          key={id}
+          onPress={() => handlePress(id)}
+          delayPressIn={0}
+          activeOpacity={0.7}
+          accessibilityRole="tab"
+          accessibilityLabel={label}
+          accessibilityState={{ selected: active }}
+          style={styles.tab}
+        >
+          <Icon size={23} color={active ? colors.accent.base : colors.text.muted} strokeWidth={active ? 2.3 : 2} />
+          <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
+        </TouchableOpacity>
+      ))}
     </View>
   );
 }
 
 const useStyles = makeStyles((colors) => StyleSheet.create({
-  container: {
+  bar: {
     position: 'absolute',
-    bottom: Platform.OS === 'ios' ? 28 : 20,
     left: 0,
     right: 0,
-    alignItems: 'center',
+    bottom: 0,
     zIndex: 100,
-  },
-  dockOuter: {
-    borderRadius: 36,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.45,
-    shadowRadius: 20,
-    elevation: 10,
-  },
-  blurContainer: {
-    paddingHorizontal: 6,
-    paddingVertical: 6,
-  },
-  dockInner: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
+    paddingHorizontal: 20,
+    backgroundColor: colors.canvas.surface,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.glass.border,
   },
-  tabButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 9,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: 'transparent',
-  },
-  tabButtonActive: {
-    backgroundColor: colors.glass.fillStrong,
-    borderColor: colors.gold.border,
-  },
-  tabLabel: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: colors.text.secondary,
-    letterSpacing: 0.2,
-  },
-  tabLabelActive: {
-    color: colors.text.primary,
-    fontWeight: '800',
-  },
+  tab: { flex: 1, height: BAR, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  label: { fontSize: 11, fontWeight: '500', color: colors.text.muted },
+  labelActive: { color: colors.accent.base, fontWeight: '700' },
 }));
 
 export default React.memo(BottomNav);

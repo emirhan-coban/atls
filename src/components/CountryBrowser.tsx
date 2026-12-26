@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './ui/Text';
 import * as Haptics from 'expo-haptics';
 import { ChevronRight, Search } from 'lucide-react-native';
 import Chip from './ui/Chip';
@@ -101,7 +102,7 @@ export default function CountryBrowser({ countries, currentLang, onSelectCountry
   }, [query, continent, visa, schengenOnly, notVisitedOnly, statusById, currentLang]);
 
   const visaColor = (group: VisaGroup | null) =>
-    group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.gold.base : group === 'required' ? colors.danger : colors.text.muted;
+    group === 'free' ? colors.status.visited.color : group === 'easy' ? colors.accent.base : group === 'required' ? colors.danger : colors.text.muted;
 
   const statusDot = (id: string) => {
     const status = statusById.get(id);
@@ -272,7 +273,7 @@ const useStyles = makeStyles((colors) =>
       marginBottom: 14,
     },
     searchInput: { flex: 1, fontSize: 15, color: colors.text.primary },
-    filterLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.text.secondary, marginBottom: 8 },
+    filterLabel: { fontSize: 12, fontWeight: '800', color: colors.text.secondary, marginBottom: 8 },
     chips: { gap: 8, paddingBottom: 12 },
     counter: { fontSize: 13, fontWeight: '600', color: colors.text.secondary, marginBottom: 12, paddingHorizontal: 2 },
     list: { gap: 10 },

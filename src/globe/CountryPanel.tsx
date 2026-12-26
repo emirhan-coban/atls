@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Dimensions, FlatList, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, FlatList, Modal, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/ui/Text';
 import Animated, { Easing, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { X } from 'lucide-react-native';
-import { darkColors as colors } from '../theme/colors';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 import { fonts } from '../theme/typography';
 import { availableCatalog } from '../data/travelData';
 import { COUNTRY_FACTS, type VisaStatus } from '../data/countryFacts';
@@ -20,10 +21,10 @@ import { Image } from 'expo-image';
 import { tCountryPanel } from '../localization/screens/CountryPanel';
 type Lang = 'tr' | 'en';
 
-const TIER_TEXT: Record<RarityTier, { en: string; tr: string; emoji: string }> = {
-  legendary: { en: 'Legendary', tr: 'Efsanevi', emoji: '💎' },
-  rare: { en: 'Rare', tr: 'Nadir', emoji: '✨' },
-  uncommon: { en: 'Uncommon', tr: 'Seçkin', emoji: '🔹' },
+const TIER_TEXT: Record<RarityTier, { en: string; tr: string }> = {
+  legendary: { en: 'Legendary', tr: 'Efsanevi' },
+  rare: { en: 'Rare', tr: 'Nadir' },
+  uncommon: { en: 'Uncommon', tr: 'Seçkin' },
 };
 
 const VISA: Record<VisaStatus, { en: string; tr: string }> = {
@@ -62,6 +63,7 @@ export function resolveCountry(iso: string): CountryInfo | null {
 
 /** Plays a lift-and-fade out. */
 function Leaving({ children }: { children: React.ReactNode }) {
+  const styles = useStyles();
   const t = useSharedValue(0);
   useEffect(() => {
     t.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) });
@@ -95,6 +97,8 @@ interface Props {
 }
 
 export default function CountryPanel({ iso, countries, lang, onClose, onEditStatus, onMoreDetails }: Props) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const [shown, setShown] = useState(iso);
   const [outgoing, setOutgoing] = useState<string | null>(null);
   const shownRef = useRef(iso);
@@ -132,6 +136,8 @@ export default function CountryPanel({ iso, countries, lang, onClose, onEditStat
 }
 
 function Details({ iso, countries, lang, onEditStatus, onMoreDetails }: Omit<Props, 'onClose'>) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const info = resolveCountry(iso);
   const mine = countries.find((c) => c.id === iso);
   const facts = COUNTRY_FACTS[iso];
@@ -160,13 +166,13 @@ function Details({ iso, countries, lang, onEditStatus, onMoreDetails }: Omit<Pro
 
   return (
     <View style={styles.details}>
-      {info?.continent ? <Text style={styles.continent}>{(lang === 'tr' ? info.continentTr : info.continent).toUpperCase()}</Text> : null}
+      {info?.continent ? <Text style={styles.continent}>{lang === 'tr' ? info.continentTr : info.continent}</Text> : null}
       <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
-        {shortenName(name).toUpperCase()}
+        {shortenName(name)}
       </Text>
 
       <View style={styles.statusRow}>
-        <View style={[styles.dot, { backgroundColor: status === 'lived' ? colors.status.lived.color : status === 'visited' ? colors.status.visited.color : status === 'want' ? colors.gold.base : colors.text.faint }]} />
+        <View style={[styles.dot, { backgroundColor: status === 'lived' ? colors.status.lived.color : status === 'visited' ? colors.status.visited.color : status === 'want' ? colors.status.want.color : colors.text.faint }]} />
         <Text style={styles.statusText}>{STATUS_TEXT[status][lang]}</Text>
         <TouchableOpacity style={styles.cta} onPress={edit} activeOpacity={0.8}>
           <Text style={styles.ctaText}>{status === 'none' ? (tCountryPanel('mark', lang)) : tCountryPanel('edit', lang)}</Text>
@@ -176,7 +182,7 @@ function Details({ iso, countries, lang, onEditStatus, onMoreDetails }: Omit<Pro
       {rarity?.tier ? (
         <View style={styles.rarity}>
           <Text style={styles.rarityText}>
-            {`${TIER_TEXT[rarity.tier].emoji} ${TIER_TEXT[rarity.tier][lang]} · `}
+            {`${TIER_TEXT[rarity.tier][lang]} · `}
             {rarity.percent === 0
               ? tCountryPanel('no_atls_traveler_has_been_here_yet', lang)
               : tCountryPanel('of_atls_travelers_have_been_here', lang, { p1: formatPercent(rarity.percent) })}
@@ -210,6 +216,7 @@ const W = Dimensions.get('window').width;
 const CARD_W = W - 40;
 
 function HighlightsBlock({ iso, name, lang }: { iso: string; name: string; lang: Lang }) {
+  const styles = useStyles();
   const h = getHighlights(iso, lang);
   const [page, setPage] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
@@ -257,6 +264,7 @@ function HighlightsBlock({ iso, name, lang }: { iso: string; name: string; lang:
 }
 
 function HighlightRow({ index, active, title, city }: { index: number; active: boolean; title: string; city: string }) {
+  const styles = useStyles();
   const o = useSharedValue(active ? 1 : 0.5);
   useEffect(() => {
     o.value = withTiming(active ? 1 : 0.5, { duration: 850, easing: Easing.out(Easing.cubic) });
@@ -274,6 +282,7 @@ function HighlightRow({ index, active, title, city }: { index: number; active: b
 const AnimatedImage = Animated.createAnimatedComponent(Image);
 
 function Viewer({ visible, photo, place, country, lang, onClose }: { lang: Lang; visible: boolean; photo?: { url: string; credit?: string }; place?: { title: string; city: string; blurb: string }; country: string; onClose: () => void }) {
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const zoom = useSharedValue(1.15);
   const fade = useSharedValue(0);
@@ -300,7 +309,7 @@ function Viewer({ visible, photo, place, country, lang, onClose }: { lang: Lang;
         </TouchableOpacity>
         <View style={[styles.viewerText, { paddingBottom: insets.bottom + 36 }]}>
           <Animated.Text entering={FadeInDown.delay(300).duration(500)} style={styles.eyebrow}>
-            {[country, place?.city].filter(Boolean).join(' · ').toUpperCase()}
+            {[country, place?.city].filter(Boolean).join(' · ')}
           </Animated.Text>
           {place ? (
             <>
@@ -315,43 +324,43 @@ function Viewer({ visible, photo, place, country, lang, onClose }: { lang: Lang;
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   close: { position: 'absolute', right: 0, top: 0, zIndex: 5, width: 34, height: 34, borderRadius: 17, backgroundColor: colors.glass.fillStrong, alignItems: 'center', justifyContent: 'center' },
   leaving: { position: 'absolute', top: 0, left: 0, right: 0 },
   details: { gap: 14 },
-  continent: { color: colors.text.secondary, fontSize: 11, letterSpacing: 2.4, fontWeight: '700' },
-  title: { color: colors.text.primary, fontFamily: fonts.display, fontSize: 44, lineHeight: 48, paddingRight: 40, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 2 } },
+  continent: { color: colors.text.secondary, fontSize: 14 },
+  title: { color: colors.text.primary, fontFamily: fonts.display, fontSize: 34, lineHeight: 41, paddingRight: 44, marginTop: -12 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   statusText: { color: colors.text.soft, fontSize: 14, flex: 1 },
-  cta: { backgroundColor: colors.gold.base, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
-  ctaText: { color: colors.gold.onGold, fontWeight: '800', fontSize: 13 },
-  rarity: { alignSelf: 'flex-start', backgroundColor: colors.gold.tint, borderWidth: 1, borderColor: colors.gold.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  rarityText: { color: colors.gold.light, fontSize: 12, fontWeight: '700' },
+  cta: { backgroundColor: colors.accent.base, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 16 },
+  ctaText: { color: colors.accent.onAccent, fontWeight: '800', fontSize: 13 },
+  rarity: { alignSelf: 'flex-start', backgroundColor: colors.accent.tint, borderWidth: 1, borderColor: colors.accent.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
+  rarityText: { color: colors.accent.light, fontSize: 12, fontWeight: '700' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { backgroundColor: colors.glass.fill, borderWidth: 1, borderColor: colors.glass.hairline, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, maxWidth: '100%' },
-  chipK: { color: colors.text.muted, fontSize: 10, letterSpacing: 0.8, fontWeight: '700', textTransform: 'uppercase' },
-  chipV: { color: colors.text.primary, fontSize: 13, marginTop: 2 },
+  chip: { backgroundColor: colors.glass.fill, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, maxWidth: '100%' },
+  chipK: { color: colors.text.muted, fontSize: 12 },
+  chipV: { color: colors.text.primary, fontSize: 14, fontWeight: '700', marginTop: 1 },
   hl: { gap: 10 },
   card: { width: CARD_W, aspectRatio: 16 / 10, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.canvas.surface },
   cardImg: { width: '100%', height: '100%' },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 5 },
-  pageDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.3)' },
-  pageDotOn: { backgroundColor: colors.gold.base },
+  pageDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.glass.borderStrong },
+  pageDotOn: { backgroundColor: colors.accent.base },
   row: { flexDirection: 'row', alignItems: 'baseline', gap: 10, paddingVertical: 4 },
-  rowNum: { color: colors.gold.base, fontSize: 12, fontWeight: '700', width: 22 },
+  rowNum: { color: colors.accent.base, fontSize: 12, fontWeight: '700', width: 22 },
   rowTitle: { color: colors.text.primary, fontSize: 15, flexShrink: 1 },
   rowCity: { color: colors.text.muted, fontSize: 12, flex: 1, textAlign: 'right' },
-  empty: { color: colors.text.muted, fontFamily: fonts.displayItalic, fontSize: 17 },
+  empty: { color: colors.text.muted, fontSize: 14 },
   trivia: { color: colors.text.secondary, fontSize: 13, lineHeight: 20 },
   more: { alignSelf: 'flex-start', paddingVertical: 6 },
-  moreText: { color: colors.gold.light, fontSize: 13, fontWeight: '700' },
+  moreText: { color: colors.accent.light, fontSize: 13, fontWeight: '700' },
   viewer: { flex: 1, backgroundColor: '#000' },
   viewerShade: { backgroundColor: 'rgba(0,0,0,0.35)' },
   viewerClose: { position: 'absolute', right: 20, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center' },
   viewerText: { position: 'absolute', left: 24, right: 24, bottom: 0, gap: 8 },
-  eyebrow: { color: 'rgba(255,255,255,0.75)', fontSize: 11, letterSpacing: 2.4, fontWeight: '700' },
-  viewerTitle: { color: '#fff', fontFamily: fonts.display, fontSize: 38, lineHeight: 42 },
-  viewerBlurb: { color: 'rgba(255,255,255,0.85)', fontSize: 15, lineHeight: 22 },
+  eyebrow: { color: 'rgba(255,255,255,0.8)', fontFamily: fonts.bodyMedium, fontSize: 13 },
+  viewerTitle: { color: '#fff', fontFamily: fonts.display, fontSize: 31, lineHeight: 38 },
+  viewerBlurb: { color: 'rgba(255,255,255,0.88)', fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
   credit: { color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 6 },
-});
+}));
